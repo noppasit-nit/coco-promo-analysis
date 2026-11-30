@@ -53,3 +53,13 @@ Adding 330 / 350 ml later: widen the size filter in the ETL; every record alread
 
 ## v6
 - Default competitor ("best calendar match") = highest Jaccard overlap of **price-cut days** (same definition as v5) per retailer + channel + pack over the last 12 months; zero-overlap fallback rule unchanged. Only Tops Daily · CVS changed (UFC → Coco Max).
+
+## v7
+- Verdict is a strategic read of the historical file: "Strategic takeaways" with a per-lane pattern and strategy question (no price-point actions, no ACT/WATCH). Tags: "Pricier than target most of the year" (≥50% of comparable days above band), "Mostly within target" (≥50% within), otherwise "Mixed". Lane types: promo problem (list price at parity vs the average competitor, competitors cut more often/deeper), competitor-specific gap (pricier vs main competitor ≥35% but <35% vs the average competitor), list-price problem (regular index vs average ≥104 and average index ≥106). Note: day-to-day actions will come with online monitoring.
+- Scorecard: Malee vs the simple average of all competitors per lane, coloured with the approved cut-offs (cut-days gap ≥+5/−8..+5/<−8; depth gap ≥0/−5..0/<−5; windows ratio ≥1.25/0.75–1.25/<0.75; regular index <102.5/102.5–104/≥104; average index <104/104–106/≥106; pricier vs average <15%/15–35%/≥35%). "few competitors" when ≤2. Mechanic uncoloured.
+- Price & index: weekly average index vs the main competitor over the shaded target band; out-of-band weeks shaded and marked, hover shows the main reason.
+- Mechanic mix: per-brand most-used mechanics as % of promo days (retailer × day).
+
+## v7.1
+- Mechanic mix: removed the written per-brand summary. Labels now sit on the bars: the biggest mechanic shows "NN% Name", and other mechanics at ≥20% get a smaller label. On phones the smaller labels show the % only. EN+TH.
+- Data & method: added EN+TH sections on the price-cut definition and best match, the strategic takeaway tags and problem types, the scorecard vs the average competitor (metrics, G/A/R cut-offs and direction, "few competitors" tag), the weekly index line, and the mechanic-mix labels.
