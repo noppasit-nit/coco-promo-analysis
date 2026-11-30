@@ -37,7 +37,7 @@
 8999,7-Eleven (CPALL),CVS,Unif,1000,single,1,All,2026-09-24,2026-10-23,Price Off,price_off,Price Off,cut,60.0,,,,60.0,60.0,6.0,,False,False,False,Blank RSP,rsp,False,True,,True,Actual
 8443,7-Eleven (CPALL),CVS,if,1000,single,1,All,2026-07-24,2026-08-23,Price Off,price_off,Price Off,cut,61.0,,,70.0,61.0,61.0,6.1,12.9,False,False,False,,,True,True,,True,Actual
 6254,7-Eleven (CPALL),Delivery,Malee,1000,single,1,All,2026-01-04,2026-01-23,Multi-buy (N for ฿),nfor,2 For xx,multi,129.0,,,74.0,64.5,64.5,6.45,12.8,True,False,False,,,True,True,,True,Actual
-9001,7-Eleven (CPALL),Delivery,Malee,1000,single,1,All,2026-09-24,2026-10-23,Pre-order,preorder,Preorder,nocut,NH 882 per carton / Coco 441 per carton,,,79.0,,,,,False,False,False,"Carton price, not a shelf price",price,False,False,,False,Actual
+9001,7-Eleven (CPALL),Delivery,Malee,1000,single,1,All,2026-09-24,2026-10-23,Pre-order,preorder,Preorder,nocut,NH 882 per carton / Coco 441 per carton,,,79.0,,,,,False,False,False,"Carton price, not a shelf price",price,True,False,,False,Actual
 3295,7-Eleven (CPALL),Delivery,Unif,1000,single,1,All,2025-03-24,2025-04-23,Multi-buy (N for ฿),nfor,2 For xx,multi,115.0,,,69.0,57.5,57.5,5.75,16.7,True,False,False,,,True,True,,True,Actual
 5300,7-Eleven (CPALL),Delivery,Unif,1000,single,1,All,2025-09-24,2025-10-23,Multi-buy (N for ฿),nfor,2 For xx,multi,114.0,,,69.0,57.0,57.0,5.7,17.4,True,False,False,,,True,True,,True,Actual
 8456,7-Eleven (CPALL),Delivery,Unif,1000,single,1,All,2026-07-24,2026-08-23,Price Off,price_off,Price Off,cut,114.0,,,69.0,114.0,114.0,11.4,,False,False,False,Promo price 114 above RSP 69,price,True,False,,False,Actual
