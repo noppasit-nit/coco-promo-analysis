@@ -363,7 +363,10 @@ const fewTag = a => a && a.few ? ` <span class="flag few" data-tip="${esc(t('few
 function scCell(a, k) {
   const v = a[k]; if (v == null) return `<td><div class="rag na">${t('na')}</div></td>`;
   const sg = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(0);
-  const main = { gCut: sg(v) + ' ' + t('pts'), gDep: sg(v) + ' ' + t('pts'), rWin: '×' + v.toFixed(2), rsp: v.toFixed(1), avg: v.toFixed(1), pricier: Math.round(v) + '%' }[k];
+  // v7.5: gaps shown = difference of the rounded values shown underneath
+  const r1 = x => Math.round(x * 1000) / 10, r0 = x => Math.round(x * 100);
+  const shownGap = k === 'gCut' && a.mCut != null && a.cCut != null ? r0(a.mCut) - r0(a.cCut) : k === 'gDep' && a.mDep != null && a.cDep != null ? r1(a.mDep) - r1(a.cDep) : v;
+  const main = { gCut: sg(shownGap) + ' ' + t('pts'), gDep: sg(shownGap) + ' ' + t('pts'), rWin: '×' + v.toFixed(2), rsp: v.toFixed(1), avg: v.toFixed(1), pricier: Math.round(v) + '%' }[k];
   const sub = { gCut: pct(a.mCut) + ' ' + t('vs') + ' ' + pct(a.cCut / 1), gDep: pct(a.mDep, 1) + ' ' + t('vs') + ' ' + pct(a.cDep, 1), rWin: a.mWin + ' ' + t('vs') + ' ' + a.cWin.toFixed(1), rsp: t('scIdxSub'), avg: t('scIdxSub'), pricier: t('scPrSub') }[k];
   return `<td><div class="rag ${RAG[k](v)}"><b>${main}</b><small>${esc(sub)}</small></div></td>`;
 }
@@ -528,7 +531,7 @@ function renderOverview() {
     const msgs = []; let sev = 9;
     if (x.cs && x.ms && x.cst) {
       const md = x.ms.depth, cd = x.cst.depth;
-      if (cd != null && x.cst.cut >= 7 && (md == null || cd - md >= 0.02)) { msgs.push(t('aDeeper', { c: esc(x.cp.brand), cd: pct(cd, 1), md: pct(md, 1), d: md == null ? '–' : ((cd - md) * 100).toFixed(1) })); sev = Math.min(sev, 0); }
+      if (cd != null && x.cst.cut >= 7 && (md == null || cd - md >= 0.02)) { msgs.push(md == null ? t('aDeeperNoM', { c: esc(x.cp.brand), cd: pct(cd, 1) }) : t('aDeeper', { c: esc(x.cp.brand), cd: pct(cd, 1), md: pct(md, 1), d: (Math.round(cd * 1000) / 10 - Math.round(md * 1000) / 10).toFixed(1) })); sev = Math.min(sev, 0); }
       if (x.avgIdx != null && x.ix.length >= 14 && x.avgIdx >= 105) { msgs.push(t('aDearer', { i: x.avgIdx.toFixed(1), c: esc(x.cp.brand) })); sev = Math.min(sev, 1); }
       if (x.cst.pd != null && x.ms.pd != null && x.cst.pd - x.ms.pd >= 0.15) { msgs.push(t('aMore', { c: esc(x.cp.brand), cp: pct(x.cst.pd), mp: pct(x.ms.pd) })); sev = Math.min(sev, 2); }
     }
@@ -720,7 +723,7 @@ function renderPrice() {
 // ---------- mix & depth ----------
 function renderMix() {
   const ws = W.filter(w => wFilter(w));
-  const lanes = lanesWithPack(); const compBrands = new Set(lanes.map(l => compFor(l)).filter(c => c.ok).map(c => c.brand));
+  const lanes = lanesWithPack(); const compBrands = new Set(lanes.filter(l => { const [r, c] = l.split('|'); return getS(r, c, 'Malee', st.pack); }).map(l => compFor(l)).filter(c => c.ok).map(c => c.brand));
   const rank = b => b === 'Malee' ? 0 : compBrands.has(b) ? 1 : 2;
   const brands = [...new Set(ws.map(w => w.brand))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   const keys = Object.keys(MECH_COLORS).filter(k => ws.some(w => w.mechanic_key === k));
@@ -732,7 +735,7 @@ function renderMix() {
   const bins = [[0, 5], [5, 10], [10, 15], [15, 20], [20, 25], [25, 101]];
   const cnt = sel => bins.map(([a, b]) => ws.filter(w => sel(w) && w.depth_pct !== '' && w.depth_pct != null && w.depth_pct > 0 && w.depth_pct >= a && w.depth_pct < b).length);
   const lanesSet = new Set(lanes);
-  const cm = cnt(w => w.brand === 'Malee'), cc = cnt(w => { const l = w.retailer + '|' + w.channel; if (!lanesSet.has(l)) return false; const cp = compFor(l); return cp.ok && cp.brand === w.brand; });
+  const cm = cnt(w => w.brand === 'Malee'), cc = cnt(w => { const l = w.retailer + '|' + w.channel; if (!lanesSet.has(l) || !getS(w.retailer, w.channel, 'Malee', st.pack)) return false; const cp = compFor(l); return cp.ok && cp.brand === w.brand; });
   const mx = Math.max(1, ...cm, ...cc), Wd = 640, H = 236, L = 46, B = 44, T = 10, bw = (Wd - L - 10) / bins.length;
   let svg = `<svg viewBox="0 0 ${Wd} ${H}">`;
   bins.forEach((bin, i) => { const x0 = L + i * bw; [[cm[i], MALEE, bn('Malee')], [cc[i], COMP, t('compCap')]].forEach(([v, col, nm], j) => { const h = v / mx * (H - T - B); svg += `<rect x="${x0 + 8 + j * (bw - 16) / 2}" y="${H - B - h}" width="${(bw - 20) / 2}" height="${h}" fill="${col}" rx="3" data-tip="${esc(`<b>${nm}</b><br>${bin[1] > 100 ? bin[0] + '%+' : bin[0] + '–' + bin[1] + '%'}: ${nt(v, 'windowsN')}`)}"/>${v ? `<text x="${x0 + 8 + j * (bw - 16) / 2 + (bw - 20) / 4}" y="${H - B - h - 3}" text-anchor="middle" font-size="11" fill="#5f6b7d">${v}</text>` : ''}`; });

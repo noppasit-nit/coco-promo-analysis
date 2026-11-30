@@ -37,7 +37,7 @@ en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(ear
  whyCompPromo:'{c} cut price while Malee didn\'t on {p}% of days ({c} cut price on {cp} of days vs Malee {mp})', whyMech:'; mostly {m} at ฿{u}/bottle',
  whyShallow:'when both cut price, Malee\'s cut was shallower on {p}% of days (average cut Malee {md} vs {c} {cd})',
  whyListUp:'regular-price gap on {p}% of days: Malee\'s list price rose ฿{a}→฿{b} while {c} stayed at ฿{cb}',
- whyListChg:'regular-price gap on {p}% of days: Malee list ฿{a}→฿{b}, {c} ฿{ca}→฿{cb}', whyList:'regular-price gap on {p}% of days: Malee list ฿{b} เทียบ {c} ฿{cb}',
+ whyListChg:'regular-price gap on {p}% of days: Malee list ฿{a}→฿{b}, {c} ฿{ca}→฿{cb}', whyList:'regular-price gap on {p}% of days: Malee list ฿{b} vs {c} ฿{cb}',
  whyMShallow:'Malee\'s own price cuts were not deep enough on {p}% of days',
  actCompPromo:'Cut Malee\'s price when {c} does: within target needs ≤ ฿{x}/bottle when {c} is at ฿{u}.',
  actShallow:'Deepen Malee\'s cut when both cut price: ≤ ฿{x}/bottle against {c} at ฿{u}.',
@@ -94,7 +94,7 @@ en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(ear
  secMix:'Mechanic mix', secMixSub:'Share of promo windows by mechanic in the selected retailers and dates.',
  secDepth:'Depth distribution', secDepthSub:'Number of promo windows by discount depth versus RSP. Mechanics with no unit price cut (stamps, gifts, points) are left out.', windowsN:'windows',
  secAnom:'Anomalies and excluded rows', anomSub:'{a} Actual rows were flagged and kept out of the index and the RSP carry-forward (date problems remove the whole row; RSP or price problems remove just that value). Planned and cancelled rows are dropped and only counted here.',
- exPlan:'Planned rows dropped', exCancel:'Cancelled rows dropped', exDup:'Duplicate rows merged', exAnom:'Flagged rows', exAnomNote:'Excluded from index', exPlanNote:'Not shown: future plans are not public', exDupNote:'Identical rows counted once', exCancelNote:'Promos that did not run',
+ exPlan:'Planned rows dropped', exCancel:'Cancelled rows dropped', exDup:'Duplicate rows merged', exAnom:'Flagged rows', exAnomNote:'Excluded from index', exPlanNote:'Not shown: future plans are not public', exDupNote:'Same retailer, pack, dates, RSP and mechanic: counted once', exCancelNote:'Promos that did not run',
  secAnomList:'Flagged rows', thRow:'File row', thBrand:'Brand', thPack:'Pack', thStart:'Start', thEnd:'End', thMechRaw:'Mechanic', thDetail:'Detail', thRSP:'RSP', thIssue:'Issue', thUsed:'Effect',
  effRow:'Whole row excluded', effRsp:'RSP not used', effPrice:'Promo price not used',
  secData:'Promo windows', dataSub:'Windows matching the filters (Actual, valid dates, duplicates merged): {n}.', search:'Search retailer, brand, mechanic…',
@@ -201,7 +201,7 @@ th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่
  secMix:'รูปแบบโปรโมชั่น', secMixSub:'สัดส่วนรอบโปรฯ แยกตามกลไก ในห้างและช่วงวันที่เลือก',
  secDepth:'การกระจายของส่วนลด', secDepthSub:'จำนวนรอบโปรฯ แยกตาม % ส่วนลดจาก RSP ไม่รวมกลไกที่ไม่ลดราคาต่อหน่วย (แสตมป์ ของแถม แต้ม)', windowsN:'รอบ',
  secAnom:'ข้อมูลผิดปกติและแถวที่ตัดออก', anomSub:'มี {a} แถวที่เกิดขึ้นจริงซึ่งถูกทำเครื่องหมายและไม่นำไปคิดดัชนีหรือใช้ต่อราคา RSP (ปัญหาวันที่ตัดทั้งแถว ปัญหา RSP หรือราคาตัดเฉพาะค่านั้น) แถวแผนและแถวที่ยกเลิกถูกตัดออกและแสดงเป็นจำนวนเท่านั้น',
- exPlan:'แถวแผนที่ตัดออก', exCancel:'แถวยกเลิกที่ตัดออก', exDup:'แถวซ้ำที่รวมแล้ว', exAnom:'แถวที่ผิดปกติ', exAnomNote:'ไม่นำไปคิดดัชนี', exPlanNote:'ไม่แสดง เพราะแผนในอนาคตไม่ใช่ข้อมูลสาธารณะ', exDupNote:'แถวที่เหมือนกันนับเพียงครั้งเดียว', exCancelNote:'โปรฯ ที่ไม่ได้เกิดขึ้นจริง',
+ exPlan:'แถวแผนที่ตัดออก', exCancel:'แถวยกเลิกที่ตัดออก', exDup:'แถวซ้ำที่รวมแล้ว', exAnom:'แถวที่ผิดปกติ', exAnomNote:'ไม่นำไปคิดดัชนี', exPlanNote:'ไม่แสดง เพราะแผนในอนาคตไม่ใช่ข้อมูลสาธารณะ', exDupNote:'ห้าง แพ็ก วันที่ RSP และกลไกเดียวกัน: นับเพียงครั้งเดียว', exCancelNote:'โปรฯ ที่ไม่ได้เกิดขึ้นจริง',
  secAnomList:'แถวที่ผิดปกติ', thRow:'แถวในไฟล์', thBrand:'แบรนด์', thPack:'แพ็ก', thStart:'เริ่ม', thEnd:'สิ้นสุด', thMechRaw:'กลไก', thDetail:'รายละเอียด', thRSP:'RSP', thIssue:'ปัญหา', thUsed:'ผลกระทบ',
  effRow:'ตัดทั้งแถว', effRsp:'ไม่ใช้ RSP', effPrice:'ไม่ใช้ราคาโปรฯ',
  secData:'รอบโปรโมชั่น', dataSub:'{n} รอบตรงกับตัวกรอง (โปรฯ ที่เกิดขึ้นจริง วันที่ถูกต้อง รวมแถวซ้ำแล้ว)', search:'ค้นหาห้าง แบรนด์ กลไก…',
@@ -221,7 +221,7 @@ window.METHOD_HTML = {
 en:`<h3>Source</h3><ul>
 <li>Internal MT promotion file extract ("MT Promotion data Oct 26"), import dates up to 8 Oct 2026. The raw file is not part of this site; only the cleaned fields below are.</li>
 <li>Scope: Product Group = Coco, size 1000 ml (single, x2, x3). Malee rows tagged "All" cover both Green (coconut) and White (Namhom); rows tagged Green or Namhom are the same line. All coconut-water brands in the file at 1000 ml are competitors.</li>
-<li>Only rows with Status = Actual and a start date on or before 30 Nov 2026. Plan and Cancel rows are dropped. Brochure, display, order-loading, file path and remark columns are not used (remark only to detect tourist deals).</li>
+<li>Only rows with Status = Actual and a start date on or before 8 Oct 2026 (file extract date; e.g. a row starting 26 Nov 2026 is dropped). Plan and Cancel rows are dropped. Brochure, display, order-loading, file path and remark columns are not used (remark only to detect tourist deals).</li>
 <li><b>Data ends 8 Oct 2026</b> (the file's last import date). Every series and view stops there; nothing is carried past it. Early October may still be missing promos that were not yet loaded.</li></ul>
 <h3>Prices</h3><ul>
 <li>Price Off, Lock, Knock, 7-day and member price: the Tier 1 detail is the promo price.</li>
@@ -237,7 +237,7 @@ en:`<h3>Source</h3><ul>
 <li>Missing or impossible dates, end before start, end year 2015, windows longer than 120 days: whole row excluded.</li>
 <li>RSP blank or outside the plausible band (฿{lo}–{hi} per 1000 ml bottle, scaled for packs), or more than {pct}% away from both the previous and the next RSPs of the same line (catches one-off values like a stamp-month RSP): RSP not used.</li>
 <li>Promo price above RSP, under half of RSP, missing, or a carton price: promo price not used.</li>
-<li>Tourist-only deals are labelled separately and excluded from the index unless "Include tourist deals" is ticked. Identical duplicate rows are merged.</li></ul>
+<li>Tourist-only deals are labelled separately and excluded from the index unless "Include tourist deals" is ticked. Rows with the same retailer, channel, brand, pack, dates, RSP and Tier-1 mechanic/detail are counted once (22 rows).</li></ul>
 <h3>Index band and zones (provisional, derived from regular prices until Marketing sets a target)</h3><ul>
 <li>For each retailer + channel + pack + competitor, the baseline is Malee's regular-price index vs that competitor: the median of (Malee RSP ÷ competitor RSP per 100 ml × 100) over days in the <b>selected date range</b> where both have a clean RSP (observed or carried); if there are fewer than 30 such days, the full history is used and the hover says so. The baseline, band, zones and KPIs recalculate whenever the dates change. Band = baseline ± {h} index points. In baht, the band is the Malee price per bottle that keeps the index in band: competitor price × band edge ÷ 100.</li>
 <li>Every day where both brands have a known price (promo price or carried RSP) gets a daily index, including days when only one brand cut price. Days are: <b>within target</b> (green), <b>pricier than target</b> (above band, red) or <b>cheaper than target</b> (below band, blue); light = up to 5 points beyond the edge, dark = more than 5. Days without both prices are "no comparison" (grey hatch).</li>
@@ -271,7 +271,7 @@ en:`<h3>Source</h3><ul>
 th:`<h3>แหล่งข้อมูล</h3><ul>
 <li>ไฟล์โปรโมชั่นช่องทางโมเดิร์นเทรดภายใน (ไฟล์ข้อมูลโปรโมชั่น ต.ค. 26) วันที่นำเข้าล่าสุด 8 ต.ค. 2026 ไม่มีไฟล์ต้นฉบับอยู่ในเว็บนี้ มีเฉพาะข้อมูลที่ทำความสะอาดแล้วด้านล่าง</li>
 <li>ขอบเขต: กลุ่มสินค้าน้ำมะพร้าว ขนาด 1000 มล. (ขวดเดี่ยว แพ็ก 2 และแพ็ก 3) แถวมะลิที่ระบุ "ทุกรสชาติ" ครอบคลุมทั้งสูตรเขียว (มะพร้าว) และสูตรขาว (น้ำหอม) แถวที่ระบุ "เขียว" หรือ "น้ำหอม" ถือเป็นสินค้าเดียวกัน คู่แข่งคือน้ำมะพร้าวทุกแบรนด์ในไฟล์ขนาด 1000 มล.</li>
-<li>ใช้เฉพาะแถวที่มีสถานะ "เกิดขึ้นจริง" ที่เริ่มไม่เกิน 30 พ.ย. 2026 ตัดแถวสถานะ "แผน" และ "ยกเลิก" ออก ไม่ใช้คอลัมน์โบรชัวร์ ดิสเพลย์ การลงออเดอร์ ที่อยู่ไฟล์ และหมายเหตุ (ใช้หมายเหตุเพื่อหาดีลนักท่องเที่ยวเท่านั้น)</li>
+<li>ใช้เฉพาะแถวที่มีสถานะ "เกิดขึ้นจริง" ที่เริ่มไม่เกิน 8 ต.ค. 2026 (วันที่ดึงข้อมูลของไฟล์ เช่น แถวที่เริ่ม 26 พ.ย. 2026 ถูกตัดออก) ตัดแถวสถานะ "แผน" และ "ยกเลิก" ออก ไม่ใช้คอลัมน์โบรชัวร์ ดิสเพลย์ การลงออเดอร์ ที่อยู่ไฟล์ และหมายเหตุ (ใช้หมายเหตุเพื่อหาดีลนักท่องเที่ยวเท่านั้น)</li>
 <li><b>ข้อมูลสิ้นสุด 8 ต.ค. 2026</b> (วันที่นำเข้าล่าสุดของไฟล์) ทุกชุดข้อมูลหยุดที่วันนี้ ไม่มีการใช้ราคาต่อหลังจากนั้น ต้นเดือนตุลาคมอาจยังขาดโปรฯ ที่ยังไม่ได้บันทึก</li></ul>
 <h3>ราคา</h3><ul>
 <li>ลดราคา ล็อกราคา น็อกราคา โปรฯ 7 วัน และราคาสมาชิก: ใช้รายละเอียดขั้นที่ 1 เป็นราคาโปรฯ</li>
@@ -287,7 +287,7 @@ th:`<h3>แหล่งข้อมูล</h3><ul>
 <li>วันที่ว่างหรือเป็นไปไม่ได้ วันสิ้นสุดก่อนวันเริ่ม ปีสิ้นสุด 2015 รอบโปรฯ ยาวเกิน 120 วัน: ตัดทั้งแถว</li>
 <li>RSP ว่าง หรืออยู่นอกช่วงที่สมเหตุสมผล (฿{lo}–{hi} ต่อขวด 1000 มล. ปรับตามแพ็ก) หรือต่างจาก RSP ก่อนหน้าและถัดไปของสินค้าเดียวกันเกิน {pct}% (เช่น RSP เดือนแสตมป์): ไม่ใช้ RSP นั้น</li>
 <li>ราคาโปรฯ สูงกว่า RSP ต่ำกว่าครึ่งหนึ่งของ RSP ไม่มีราคา หรือเป็นราคายกลัง: ไม่ใช้ราคาโปรฯ นั้น</li>
-<li>ดีลเฉพาะนักท่องเที่ยวแยกป้ายไว้ และไม่นำมาคิดดัชนี เว้นแต่จะติ๊ก "รวมดีลนักท่องเที่ยว" แถวที่ซ้ำกันทุกค่าถูกรวมเป็นแถวเดียว</li></ul>
+<li>ดีลเฉพาะนักท่องเที่ยวแยกป้ายไว้ และไม่นำมาคิดดัชนี เว้นแต่จะติ๊ก "รวมดีลนักท่องเที่ยว" แถวที่มีห้าง ช่องทาง แบรนด์ แพ็ก วันที่ RSP และกลไก/รายละเอียดขั้นที่ 1 เดียวกัน นับเพียงครั้งเดียว (22 แถว)</li></ul>
 <h3>กรอบดัชนีและโซน (ชั่วคราว คำนวณจากราคาปกติ จนกว่าฝ่ายการตลาดจะกำหนดเป้าหมาย)</h3><ul>
 <li>ในแต่ละห้าง + ช่องทาง + แพ็ก + คู่แข่ง ค่ากลางคือดัชนีราคาปกติของมะลิเทียบคู่แข่งรายนั้น: มัธยฐานของ (RSP มะลิ ÷ RSP คู่แข่ง ต่อ 100 มล. × 100) ในวันที่ทั้งคู่มี RSP ที่ถูกต้อง (จริงหรือใช้ต่อ) <b>ภายในช่วงวันที่ที่เลือก</b> ถ้าน้อยกว่า 30 วันจะใช้ข้อมูลทั้งหมดและแจ้งในกล่องข้อความ ค่ากลาง กรอบ โซน และตัวชี้วัดคำนวณใหม่ทุกครั้งที่เปลี่ยนช่วงวันที่ กรอบ = ค่ากลาง ± {h} จุด ในหน่วยบาท กรอบคือราคามะลิต่อขวดที่ทำให้ดัชนีอยู่ในกรอบเป้าหมาย: ราคาคู่แข่ง × ขอบกรอบ ÷ 100</li>
 <li>ทุกวันที่ทั้งสองแบรนด์มีราคา (ราคาโปรฯ หรือ RSP ที่ใช้ต่อ) จะคำนวณดัชนีรายวัน รวมวันที่มีแบรนด์เดียวลดราคา แบ่งเป็น <b>อยู่ในกรอบเป้าหมาย</b> (เขียว) <b>แพงกว่าเป้าหมาย</b> (เหนือกรอบ แดง) หรือ <b>ถูกกว่าเป้าหมาย</b> (ใต้กรอบ น้ำเงิน) สีอ่อน = เกินขอบไม่เกิน 5 จุด สีเข้ม = เกิน 5 จุด วันที่ไม่มีราคาทั้งคู่ = "เทียบไม่ได้" (ลายเส้นสีเทา)</li>
@@ -383,7 +383,7 @@ Object.assign(window.I18N.th, {
   vRule2: 'ป้าย (เทียบคู่แข่งหลัก สัดส่วนจากวันที่เทียบได้): "แพงกว่าเป้าหมายเกือบตลอดช่วง" = อยู่เหนือกรอบเป้าหมายอย่างน้อย 50% · "แพงกว่าเป้าหมายบ่อย" = เหนือกรอบ 35–49% · "ส่วนใหญ่อยู่ในกรอบเป้าหมาย" = อยู่ในกรอบอย่างน้อย 50% · นอกนั้น "ผสม" ปัญหาด้านโปรโมชั่นและช่องว่างเฉพาะคู่แข่งรายเดียวครอบคลุมเฉพาะห้าง-ช่องทางที่ติดป้าย "เกือบตลอดช่วง" หรือ "บ่อย" ส่วนปัญหาราคาป้ายครอบคลุมห้าง-ช่องทางที่ต่ำกว่า 35% แต่ราคาป้ายสูง ปัดเศษแบบเศษเหลือมากสุด ไม่ได้ถ่วงน้ำหนักตามยอดขาย',
   laneHead: 'แพงกว่าเป้าหมาย {p}% ของวัน เทียบ {c} (คู่แข่งหลัก) สาเหตุหลัก: {r}',
   laneHeadOk: 'อยู่ในกรอบเป้าหมาย {p}% ของวัน เทียบ {c} (คู่แข่งหลัก)',
-  patPromo: 'ราคาป้ายใกล้เคียงค่าเฉลี่ยคู่แข่ง (ดัชนีราคาปกติเทียบค่าเฉลี่ย {rsp}) แต่ {c} ลดราคา {cp} ของวัน เทียบกับมะลิ {mp} มะลิจึงแพงกว่าเป้าหมาย {p}% ของวันเมื่อเทียบ {c}',
+  patPromo: 'ราคาป้ายใกล้เคียงค่าเฉลี่ยคู่แข่ง (ดัชนีราคาปกติเทียบค่าเฉลี่ย {rsp}) แต่ {c} ลดราคา {cp} ของวัน เทียบกับมะลิ {mp} มะลิจึงแพงกว่าเป้าหมายใน {p}% ของวัน',
   asOf: 'ข้อมูล ณ {d}',
   vFiltNote: 'ข้อสรุป สกอร์การ์ด การแจ้งเตือน และตารางรายห้าง-ช่องทาง ใช้โปรฯ ที่เกิดขึ้นจริงทั้งหมด (อิงการลดราคา ไม่รวมดีลสำหรับนักท่องเที่ยว) ตัวกรองกลไกโปรฯ และดีลนักท่องเที่ยวไม่มีผลกับส่วนนี้',
   filtNote: 'ตัวกรองกลไกโปรฯ มีผลกับแถบในปฏิทินโปรฯ รูปแบบโปรโมชั่น และตารางข้อมูล ตัวเลือกดีลนักท่องเที่ยวมีผลกับปฏิทินโปรฯ ราคาและดัชนี รูปแบบโปรโมชั่น และตารางข้อมูล หน้าภาพรวมไม่ใช้ทั้งสองตัวกรอง',
@@ -444,7 +444,7 @@ window.TH_DATA = {
   ],
   detail: [
     [/(\d+)\s*get\s*(\d+)\s*THB/gi, 'ซื้อ $1 รับ $2 บาท'], [/Buy (\d+) pcs get stamp (\d+) THB/gi, 'ซื้อ $1 ชิ้น รับแสตมป์ $2 บาท'], [/Buy (\d+) get (\d+) coins/gi, 'ซื้อ $1 รับ $2 เหรียญ'],
-    [/(\d+)\s*get\s*(\d+)/gi, 'ซื้อ $1 แถม $2'], [/per (ctn|carton)/gi, 'ต่อลัง'], [/(\d+)\s*Points?\b/gi, '$1 แต้ม'], [/\bPoints?\b/gi, 'แต้ม'], [/\bOnly Member\b/gi, 'เฉพาะสมาชิก'], [/\bOnly\b/gi, 'เฉพาะ'], [/\bpacks?\b/gi, 'แพ็ก'], [/\bcoins?\b/gi, 'เหรียญ'], [/\bTHB\b/g, 'บาท']
+    [/(\d+)\s*get\s*(\d+)/gi, 'ซื้อ $1 แถม $2'], [/per (ctn|carton)/gi, 'ต่อลัง'], [/(\d+)\s*Points?\b/gi, '$1 แต้ม'], [/\bPoints?\b/gi, 'แต้ม'], [/\bNH (\d)/g, 'NH (สูตรน้ำหอม) $1'], [/\/ Coco (\d)/g, '/ Coco (สูตรมะพร้าว) $1'], [/(\d)L\b/g, '$1 ลิตร'], [/CZY/g, 'CZY (แบรนด์แก้ว)'], [/\bOnly Member\b/gi, 'เฉพาะสมาชิก'], [/\bOnly\b/gi, 'เฉพาะ'], [/\bpacks?\b/gi, 'แพ็ก'], [/\bcoins?\b/gi, 'เหรียญ'], [/\bTHB\b/g, 'บาท']
   ]
 };
 /* v7.4 method additions */
@@ -454,11 +454,28 @@ window.METHOD_HTML.en += `<h3>v7.4 changes</h3><ul>
 <li><b>Two baselines:</b> lane cards and the by-retailer table compare Malee with the lane's <b>main competitor</b>; the scorecard compares Malee with the <b>average of all competitors</b> in the lane. The regular-price index (RSP only) and the average price index (including promos) are different measures. That is why the same lane can show different numbers; each number is labelled with its baseline.</li>
 <li><b>Promo overlap</b> (formerly "J"): share of days on which either brand cut price that both cut price (Jaccard). Shown only when there is a matched competitor with some overlap.</li>
 <li><b>Filter scope:</b> the mechanic and tourist filters apply to the Calendar, Price &amp; index, Mechanic mix, Anomalies and Data tabs. The Overview (verdict, scorecard, table) always uses all mechanics and excludes tourist-only deals, so the strategic read does not change with those filters.</li>
-<li><b>Cache version:</b> files load with <code>?v=7.4</code> so browsers fetch the new version after an update.</li></ul>`;
+<li><b>Cache version:</b> files load with a version tag (now <code>?v=7.5</code>) so browsers fetch the new version after an update.</li></ul>`;
 window.METHOD_HTML.th += `<h3>ส่วนที่เปลี่ยนใน v7.4</h3><ul>
 <li><b>ช่วงเวลาในข้อสรุป:</b> ประโยคข้อสรุปจะระบุช่วงที่เลือก (3 / 6 / 12 เดือนล่าสุด ข้อมูลทั้งหมด หรือช่วงวันที่กำหนดเอง) พร้อมวันที่ ข้อมูล ณ 8 ต.ค. 2026</li>
 <li><b>ป้ายสถานะ:</b> แพงกว่าเป้า = แพงกว่าเป้าหมาย ≥50% ของวันที่เทียบได้ · <b>แพงกว่าเป้าบ่อย</b> = 35–49% · อยู่ในกรอบ = อยู่ในกรอบ ≥50% · นอกนั้น = ผสม ห้าง-ช่องทางที่ได้ป้ายแพงกว่าเป้าหรือแพงกว่าเป้าบ่อย คือกลุ่มเดียวกับที่มีประเภทปัญหาด้านโปรฯ หรือเฉพาะคู่แข่ง ป้าย รายการปัญหา และตัวเลขจึงตรงกันเสมอ</li>
 <li><b>ฐานการเทียบสองแบบ:</b> การ์ดห้าง-ช่องทางและตารางรายห้างเทียบมะลิกับ<b>คู่แข่งหลัก</b>ของห้าง-ช่องทางนั้น ส่วนสกอร์การ์ดเทียบกับ<b>ค่าเฉลี่ยของคู่แข่งทั้งหมด</b> ดัชนีราคาปกติ (ใช้ RSP อย่างเดียว) กับดัชนีราคาเฉลี่ย (รวมโปรฯ) เป็นคนละตัววัด ห้าง-ช่องทางเดียวกันจึงอาจแสดงตัวเลขต่างกัน ทุกตัวเลขมีป้ายบอกฐานการเทียบ</li>
 <li><b>ความซ้อนทับของโปรฯ</b> (เดิมคือ "J"): สัดส่วนวันที่ทั้งสองแบรนด์ลดราคาพร้อมกัน จากวันที่แบรนด์ใดแบรนด์หนึ่งลดราคา (ดัชนี Jaccard) แสดงเฉพาะเมื่อมีคู่แข่งที่จับคู่ได้และมีวันซ้อนทับ</li>
 <li><b>ขอบเขตตัวกรอง:</b> ตัวกรองกลไกโปรฯ และดีลนักท่องเที่ยวมีผลกับแท็บปฏิทิน ราคาและดัชนี รูปแบบโปรโมชั่น ข้อมูลผิดปกติ และข้อมูล ส่วนแท็บภาพรวม (ข้อสรุป สกอร์การ์ด ตาราง) ใช้ทุกกลไกและไม่รวมดีลนักท่องเที่ยวเสมอ</li>
-<li><b>เวอร์ชันแคช:</b> ไฟล์โหลดพร้อม <code>?v=7.4</code> เพื่อให้เบราว์เซอร์ดึงเวอร์ชันใหม่หลังอัปเดต</li></ul>`;
+<li><b>เวอร์ชันแคช:</b> ไฟล์โหลดพร้อมแท็กเวอร์ชัน (ตอนนี้คือ <code>?v=7.5</code>) เพื่อให้เบราว์เซอร์ดึงเวอร์ชันใหม่หลังอัปเดต</li></ul>`;
+/* v7.5 */
+Object.assign(window.I18N.en, { aDeeperNoM: '{c} cut {cd} on average; Malee made no price cuts.', 'pack_?': 'Size missing' });
+Object.assign(window.I18N.th, { aDeeperNoM: '{c} ลดเฉลี่ย {cd} ขณะที่มะลิไม่ได้ลดราคาเลย', 'pack_?': 'ไม่ระบุขนาด' });
+window.METHOD_HTML.en += `<h3>v7.5 rules (number check)</h3><ul>
+<li><b>Promo price dropped, list price kept:</b> when a row's promo price is excluded (carton price, missing or implausible promo price) but its RSP is within the plausible band, the RSP is still used as the list price. Example: 7-Eleven Delivery, Malee pre-order 24 Sep–23 Oct 2026, list price ฿79.</li>
+<li><b>Overlapping windows with different list prices:</b> on days covered by both, the RSP of the window that started last is used; if they start on the same day, the higher list price is kept (e.g. Foodland UFC ฿75 rather than ฿72 on 14–27 Apr and 1–13 Sep 2026). After the windows end, the list price last in force is carried forward (Foodland UFC ฿72, the longer window).</li>
+<li><b>RSP out of line:</b> each RSP is compared with the median of the 3 previous and the 3 next clean RSPs of the same line. Because a median of 3 ignores one odd value, a run of up to 2 consecutive rows with the same odd list price counts as one block and both rows are flagged (e.g. Big C Hyper Malee ฿79 twice between ฿74s). That is why 77 rows are flagged; a strict one-row-at-a-time reading would give 75.</li>
+<li><b>Band in baht:</b> competitor median RSP per bottle × the band edge shown (baseline rounded to 1 decimal ± {h}) ÷ 100. The page and coco_1000_bands.csv use the same formula.</li>
+<li><b>Gaps in pts</b> are the difference of the two rounded values shown next to them (e.g. 17.4% vs 7.2% = 10.2 pts).</li>
+<li><b>Depth chart:</b> main-competitor windows are counted only in lanes where Malee is sold.</li></ul>`;
+window.METHOD_HTML.th += `<h3>กฎใน v7.5 (ตรวจตัวเลข)</h3><ul>
+<li><b>ไม่ใช้ราคาโปรฯ แต่ยังใช้ราคาป้าย:</b> เมื่อราคาโปรฯ ของแถวถูกตัดออก (ราคายกลัง ราคาโปรฯ ไม่มีหรือผิดปกติ) แต่ RSP อยู่ในช่วงที่สมเหตุสมผล จะยังใช้ RSP นั้นเป็นราคาป้าย ตัวอย่าง: 7-Eleven เดลิเวอรี มะลิสั่งจองล่วงหน้า 24 ก.ย.–23 ต.ค. 2026 ราคาป้าย ฿79</li>
+<li><b>รอบโปรฯ ซ้อนกันแต่ราคาป้ายต่างกัน:</b> ในวันที่ซ้อนกัน ใช้ RSP ของรอบที่เริ่มทีหลัง ถ้าเริ่มวันเดียวกันจะใช้ราคาป้ายที่สูงกว่า (เช่น Foodland UFC ใช้ ฿75 แทน ฿72 ในช่วง 14–27 เม.ย. และ 1–13 ก.ย. 2026) หลังรอบจบจะใช้ราคาป้ายที่มีผลล่าสุดต่อไป (Foodland UFC ฿72 ของรอบที่ยาวกว่า)</li>
+<li><b>RSP ผิดแนว:</b> เทียบ RSP แต่ละแถวกับค่ากลางของ RSP ที่ใช้ได้ 3 แถวก่อนหน้าและ 3 แถวถัดไปของสินค้าเดียวกัน ค่ากลางของ 3 ค่าจะไม่สนใจค่าผิดปกติ 1 ค่า จึงนับแถวติดกันไม่เกิน 2 แถวที่มีราคาป้ายผิดปกติเท่ากันเป็นกลุ่มเดียว และตั้งข้อสังเกตทั้งสองแถว (เช่น Big C ไฮเปอร์มาร์เก็ต มะลิ ฿79 สองครั้งระหว่าง ฿74) จึงมี 77 แถวที่ถูกตั้งข้อสังเกต ถ้าดูทีละแถวอย่างเคร่งครัดจะได้ 75</li>
+<li><b>กรอบในหน่วยบาท:</b> ค่ากลาง RSP ต่อขวดของคู่แข่ง × ขอบกรอบที่แสดง (ค่ากลางปัดทศนิยม 1 ตำแหน่ง ± {h}) ÷ 100 หน้าเว็บและไฟล์ coco_1000_bands.csv ใช้สูตรเดียวกัน</li>
+<li><b>ส่วนต่างเป็นจุด</b> คำนวณจากค่าที่ปัดแล้วซึ่งแสดงอยู่ข้างกัน (เช่น 17.4% เทียบ 7.2% = 10.2 จุด)</li>
+<li><b>กราฟความลึกส่วนลด:</b> นับรอบโปรฯ ของคู่แข่งหลักเฉพาะห้าง-ช่องทางที่มีมะลิขาย</li></ul>`;
