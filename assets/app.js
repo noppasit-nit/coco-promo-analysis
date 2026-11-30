@@ -175,7 +175,11 @@ function status(li) {
   if (li.avgIdx <= 95) return ['green', 'stCheaper'];
   return ['green', 'stOk'];
 }
-const laneLabel = l => { const [r, c] = l.split('|'); return `${esc(r)} <span class="hint">· ${esc(c)}</span>`; };
+const LOGOS = { 'Tops': 'tops', 'Tops Daily': 'tops', 'Big C': 'bigc', 'Big C Mini': 'bigc-mini', 'CJ Express': 'cj', "Lotus's": 'lotuss', "Lotus's Go Fresh": 'lotuss', '7-Eleven (CPALL)': '7-eleven', 'Makro': 'makro', 'Villa': 'villa', 'The Mall': 'themall', 'Foodland': 'foodland', 'Max Valu': 'maxvalu', 'CFW': 'cfw', 'Jiffy': 'jiffy', 'PT': 'pt' };
+const rAbbr = r => r.replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase();
+const rLogo = r => LOGOS[r] ? `<img class="rlogo" src="assets/logos/${LOGOS[r]}.png" alt="" aria-hidden="true" loading="lazy" data-b="${rAbbr(r)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'rbadge',textContent:this.dataset.b}))">` : `<span class="rbadge">${rAbbr(r)}</span>`;
+const retName = r => `<span class="rname">${rLogo(r)}${esc(r)}</span>`;
+const laneLabel = l => { const [r, c] = l.split('|'); return `${retName(r)} <span class="hint">· ${esc(c)}</span>`; };
 const brandTag = (b, col) => `<span class="brand-dot" style="background:${col}"></span>${esc(b)}`;
 const nsFlag = why => `<span class="flag ns" data-tip="${esc(t('notSoldTip'))}">${esc(t(why || 'notSold'))}</span>`;
 
@@ -185,6 +189,7 @@ let note = '';
 function buildFilters() {
   const rets = [...new Set(LANES.map(l => l.split('|')[0]))];
   opt($('fRetailer'), [['__all', t('allRetailers')], ...rets.map(r => [r, r])], st.retailer);
+  { const pv = $('fRetLogo'); if (pv) pv.innerHTML = st.retailer === '__all' ? '' : rLogo(st.retailer); }
   const chans = [...new Set(LANES.filter(l => st.retailer === '__all' || l.startsWith(st.retailer + '|')).map(l => l.split('|')[1]))].sort();
   if (st.channel !== '__all' && !chans.includes(st.channel)) { note = t('noteChanReset', { c: st.channel }); st.channel = '__all'; }
   opt($('fChannel'), [['__all', t('allChannels')], ...chans.map(c => [c, c])], st.channel);
@@ -210,7 +215,7 @@ function wire() {
   const dateCh = () => { const a = parse($('fFrom').value || iso(MIN_D)), b = parse($('fTo').value || iso(MAX_D)); st.from = Math.max(MIN_D, Math.min(a, b)); st.to = Math.min(MAX_D, Math.max(a, b)); document.querySelectorAll('#fPreset button').forEach(x => x.classList.remove('on')); refresh(); };
   $('fFrom').addEventListener('change', dateCh); $('fTo').addEventListener('change', dateCh);
   document.querySelectorAll('#fPreset button').forEach(b => b.addEventListener('click', () => { setPreset(+b.dataset.m); document.querySelectorAll('#fPreset button').forEach(x => x.classList.toggle('on', x === b)); refresh(); }));
-  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { st.tab = b.dataset.tab; document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + st.tab)); render(); }));
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { st.tab = b.dataset.tab; document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + st.tab)); render(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }));
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('cocoLang', lang); } catch (e) { } refresh(); }));
   $('search').addEventListener('input', e => { st.search = e.target.value.toLowerCase(); st.page = 0; renderData(); });
   const tip = $('tip');
@@ -674,7 +679,7 @@ function renderAnom() {
   $('exclCards').innerHTML = c('exAnom', D.meta.n_anomalies, 'exAnomNote') + c('exDup', D.meta.n_duplicates, 'exDupNote') + c('exPlan', ex['status=Plan'] || 0, 'exPlanNote') + c('exCancel', ex['status=Cancel'] || 0, 'exCancelNote');
   const eff = w => { const ty = w.anomaly_type || ''; return [/date|size/.test(ty) && t('effRow'), /rsp/.test(ty) && t('effRsp'), /price/.test(ty) && t('effPrice')].filter(Boolean).join(' · '); };
   const head = ['thRow', 'fRetailer', 'fChannel', 'thBrand', 'thPack', 'thStart', 'thEnd', 'thMechRaw', 'thDetail', 'thRSP', 'thIssue', 'thUsed'];
-  $('anomTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + all.sort((a, b) => (a.retailer + a.brand).localeCompare(b.retailer + b.brand)).map(w => `<tr><td class="num">${w.row_id}</td><td>${esc(w.retailer)}</td><td>${esc(w.channel)}</td><td>${esc(w.brand)}</td><td>${esc(t('pack_' + w.pack_type) || w.pack_type)}</td><td class="small-cell">${esc(w.start || t('na'))}</td><td class="small-cell">${esc(w.end || t('na'))}</td><td>${esc(w.mechanic_raw)}</td><td class="wrap">${esc(String(w.detail ?? '').slice(0, 80))}</td><td class="num">${esc(w.rsp ?? '')}</td><td class="wrap"><span class="flag anom">${esc(w.anomaly)}</span></td><td class="small-cell">${esc(eff(w))}</td></tr>`).join('') + `</tbody>`;
+  $('anomTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + all.sort((a, b) => (a.retailer + a.brand).localeCompare(b.retailer + b.brand)).map(w => `<tr><td class="num">${w.row_id}</td><td>${retName(w.retailer)}</td><td>${esc(w.channel)}</td><td>${esc(w.brand)}</td><td>${esc(t('pack_' + w.pack_type) || w.pack_type)}</td><td class="small-cell">${esc(w.start || t('na'))}</td><td class="small-cell">${esc(w.end || t('na'))}</td><td>${esc(w.mechanic_raw)}</td><td class="wrap">${esc(String(w.detail ?? '').slice(0, 80))}</td><td class="num">${esc(w.rsp ?? '')}</td><td class="wrap"><span class="flag anom">${esc(w.anomaly)}</span></td><td class="small-cell">${esc(eff(w))}</td></tr>`).join('') + `</tbody>`;
 }
 
 // ---------- data table ----------
@@ -686,7 +691,7 @@ function renderData() {
   const per = 50, pages = Math.max(1, Math.ceil(ws.length / per)); st.page = Math.min(st.page, pages - 1);
   const head = ['fRetailer', 'fChannel', 'thBrand', 'thPack', 'thVariant', 'thStart', 'thEnd', 'fMech', 'thRSP', 'thPromo', 'thUnit', 'thP100', 'thDepthPct', 'thFlags'];
   const flags = w => [w.tourist && `<span class="flag tourist">${esc(t('fgTourist'))}</span>`, w.implied && `<span class="flag implied">${esc(t('fgImplied'))}</span>`, w.member_only && `<span class="flag member">${esc(t('fgMember'))}</span>`, w.anomaly && `<span class="flag anom" data-tip="${esc(w.anomaly)}">${esc(t('fgAnom'))}</span>`].filter(Boolean).join('');
-  $('dataTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + ws.slice(st.page * per, st.page * per + per).map(w => `<tr><td>${esc(w.retailer)}</td><td>${esc(w.channel)}</td><td>${brandTag(w.brand, w.brand === 'Malee' ? MALEE : '#b4bcc8')}</td><td>${esc(t('pack_' + w.pack_type))}</td><td>${esc(w.variant)}</td><td class="small-cell">${esc(w.start)}</td><td class="small-cell">${esc(w.end)}</td><td><span class="mech-chip" style="background:${MECH_COLORS[w.mechanic_key]}" data-tip="${esc(w.mechanic_raw + (w.detail && isNaN(w.detail) ? ': ' + w.detail : ''))}">${esc(ml(w.mechanic_key))}</span></td><td class="num">${w.rsp === '' || w.rsp == null ? t('na') : w.rsp}</td><td class="num">${n2(w.promo_pack_price)}</td><td class="num">${n2(w.unit_price)}</td><td class="num">${n2(w.per100ml)}</td><td class="num">${w.depth_pct === '' || w.depth_pct == null ? t('na') : w.depth_pct + '%'}</td><td>${flags(w)}</td></tr>`).join('') + '</tbody>';
+  $('dataTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + ws.slice(st.page * per, st.page * per + per).map(w => `<tr><td>${retName(w.retailer)}</td><td>${esc(w.channel)}</td><td>${brandTag(w.brand, w.brand === 'Malee' ? MALEE : '#b4bcc8')}</td><td>${esc(t('pack_' + w.pack_type))}</td><td>${esc(w.variant)}</td><td class="small-cell">${esc(w.start)}</td><td class="small-cell">${esc(w.end)}</td><td><span class="mech-chip" style="background:${MECH_COLORS[w.mechanic_key]}" data-tip="${esc(w.mechanic_raw + (w.detail && isNaN(w.detail) ? ': ' + w.detail : ''))}">${esc(ml(w.mechanic_key))}</span></td><td class="num">${w.rsp === '' || w.rsp == null ? t('na') : w.rsp}</td><td class="num">${n2(w.promo_pack_price)}</td><td class="num">${n2(w.unit_price)}</td><td class="num">${n2(w.per100ml)}</td><td class="num">${w.depth_pct === '' || w.depth_pct == null ? t('na') : w.depth_pct + '%'}</td><td>${flags(w)}</td></tr>`).join('') + '</tbody>';
   $('pager').innerHTML = `<button id="pPrev" ${st.page ? '' : 'disabled'}>${esc(t('prev'))}</button><span>${esc(t('page', { p: st.page + 1, n: pages }))}</span><button id="pNext" ${st.page < pages - 1 ? '' : 'disabled'}>${esc(t('next'))}</button>`;
   $('pPrev').onclick = () => { st.page--; renderData(); }; $('pNext').onclick = () => { st.page++; renderData(); };
   const m = D.meta;
