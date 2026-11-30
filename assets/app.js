@@ -634,6 +634,31 @@ function lineChart(pts, keys, opts) {
     hov += `<rect x="${x(i) - (Wd - L - R) / pts.length * step / 2}" y="${T}" width="${(Wd - L - R) / pts.length * step}" height="${H - T - B}" fill="transparent" data-tip="${esc(tip)}"/>`; }
   return `<svg viewBox="0 0 ${Wd} ${H}" role="img">${yt}${bandR}${area}${ref}${paths}${strip}${xt}${hov}</svg>`;
 }
+
+// ---------- v7.3 packshot price header ----------
+const fB = v => '฿' + (Math.abs(v - Math.round(v)) < 0.005 ? Math.round(v) : v.toFixed(2));
+function rspInfo(s) {
+  if (!s) return null; const bot = BOTTLES[st.pack] || 1, ch = []; let last = null, lastD = null;
+  for (let d = Math.max(st.from, s.sd); d <= Math.min(st.to, s.ed); d += DAY) {
+    const r = s.rsp[Math.round((d - s.sd) / DAY)]; if (!r) continue; const v = r / bot;
+    if (last != null && Math.abs(v - last) > 0.004) ch.push({ a: last, b: v, d });
+    last = v; lastD = d;
+  }
+  return last == null ? null : { last, lastD, ch };
+}
+function packCard(brand, s, col) {
+  const inf = rspInfo(s), per = D.meta.size_ml / 100, img = (PACK_IMG[brand] || [])[0];
+  const pic = img ? `<img class="pk-img" src="assets/packshots/${img}.webp" alt="${esc(brand)}" loading="lazy">` : `<span class="pk-ph" title="${esc(t('pkNoShot'))}"><img src="assets/packshots/placeholder.svg" alt=""><em>${esc(t('pkNoShot'))}</em></span>`;
+  let body;
+  if (!inf) body = `<div class="pk-note">${esc(t('pkNoRsp'))}</div>`;
+  else {
+    const c = inf.ch, lastC = c[c.length - 1];
+    body = `<div class="pk-price"><span class="nw"><b>${fB(inf.last)}</b><span class="pk-u">/${esc(t('pkBottle'))}</span></span> <span class="pk-sep">·</span> <span class="nw">฿${(inf.last / per).toFixed(2)}<span class="pk-u">/100 ${esc(t('pkMl'))}</span></span></div>` +
+      (lastC ? `<div class="pk-note chg">${esc(t('pkChange', { a: fB(lastC.a), b: fB(lastC.b), d: fmtD(lastC.d) }))}${c.length > 1 ? ' ' + esc(t('pkMore', { n: c.length - 1 })) : ''}</div>` : `<div class="pk-note">${esc(t('pkStable'))}</div>`);
+  }
+  return `<div class="pk-card" style="--pk:${col}">${pic}<div class="pk-txt"><div class="pk-brand">${brandTag(brand, col)}</div>${body}</div></div>`;
+}
+const packHead = (m, cs, cb) => `<div class="pk-head" title="${esc(t('pkTip'))}">${packCard('Malee', m, MALEE)}${cb ? packCard(cb, cs, COMP) : ''}</div>`;
 function renderPrice() {
   const lanes = lanesWithPack();
   const html = lanes.map(l => {
@@ -642,7 +667,7 @@ function renderPrice() {
     const band = cs ? bandFor(r, c, st.pack, cp.brand) : null;
     const body = cs ? weeklyChart(l, m, cs, band, cp.brand) : '';
     return `<div class="chart wide"><div class="chart-title"><span>${laneLabel(l)} <span class="hint">vs</span> ${cs ? brandTag(cp.brand, COMP) + fbTag(cp) : (cp.brand ? esc(cp.brand) + ' ' : '') + nsFlag(cp.why)}</span>${band ? bandChip(band) : ''}</div>
-      ${body || `<div class="empty">${esc(t('noPrice'))}</div>`}</div>`;
+      ${packHead(m, cs, cs ? cp.brand : null)}${body || `<div class="empty">${esc(t('noPrice'))}</div>`}</div>`;
   }).join('');
   $('priceCharts').innerHTML = (html ? `<div class="legend wk-legend"><span><i style="background:rgba(46,157,91,.35)"></i>${esc(t('bandProv'))}</span><span><i style="background:#1d2433;height:3px"></i>${esc(t('wkLine'))}</span><span><i style="background:#d64545;border-radius:50%"></i>${esc(t('wkAbove'))}</span><span><i style="background:#3d7be0;border-radius:50%"></i>${esc(t('wkBelow'))}</span><span><i style="background:#9aa3b2;height:2px"></i>${esc(t('wkParity'))}</span></div>` : '') + (html || `<div class="empty">${esc(t('noPrice'))}</div>`);
 }
