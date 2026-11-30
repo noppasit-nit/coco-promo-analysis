@@ -1,0 +1,80 @@
+﻿retailer,channel,pack_type,competitor,base,lo,hi,n,basis,comp_rsp,malee_rsp,baht_lo,baht_hi
+Tops,Super,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Tops,Super,single,Tipco,93.7,88.7,98.7,365,12m,79.0,74.0,70.05,77.95
+Big C,Hyper,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Makro,Wholesale,x3,Coco Dee,95.1,90.1,100.1,758,all,75.0,71.33,67.58,75.08
+Makro,Wholesale,x3,UFC,106.5,101.5,111.5,35,12m,67.0,71.33,67.98,74.68
+Big C,Hyper,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Big C,Hyper,single,Tipco,93.7,88.7,98.7,365,12m,79.0,74.0,70.05,77.95
+7-Eleven (CPALL),CVS,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Makro,Wholesale,x3,Tipco,95.1,90.1,100.1,777,all,75.0,71.33,67.58,75.08
+CJ Express,Super,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Big C,Hyper,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Tops,Super,single,Chaba,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Tops,Super,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Tops,Super,single,Coco Love,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Tops,Super,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Big C,Hyper,single,Chaba,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Big C,Hyper,single,Coco Love,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Big C Mini,CVS,single,Coco Max,104.2,99.2,109.2,141,12m,71.0,74.0,70.45,77.55
+Tops Daily,CVS,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Tops Daily,CVS,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Big C,Hyper,single,Unif,107.2,102.2,112.2,43,12m,69.0,74.0,70.55,77.45
+CJ Express,Super,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+7-Eleven (CPALL),CVS,single,Unif,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Lotus's,Hyper,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Lotus's,Hyper,single,Tipco,93.7,88.7,98.7,365,12m,79.0,74.0,70.05,77.95
+Max Valu,Super,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Foodland,Super,single,Chaba,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Foodland,Super,single,Coco Love,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Foodland,Super,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Lotus's,Hyper,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+The Mall,Super,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Big C Mini,CVS,single,Coco Love,108.8,103.8,113.8,204,12m,68.0,74.0,70.6,77.4
+CFW,Wholesale,single,Chaba,106.8,101.8,111.8,365,12m,74.0,79.0,75.3,82.7
+CJ Express,Super,single,Unif,113.8,108.8,118.8,259,12m,65.0,74.0,70.75,77.25
+7-Eleven (CPALL),Delivery,single,Unif,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Foodland,Super,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Max Valu,Super,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Lotus's,Hyper,single,Chaba,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Lotus's,Hyper,single,Coco Love,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Villa,Super,single,Tipco,98.8,93.8,103.8,365,12m,80.0,79.0,75.0,83.0
+CFW,Wholesale,x3,Coco Dee,117.6,112.6,122.6,365,12m,60.67,71.33,68.3,74.37
+CFW,Wholesale,x3,UFC,104.4,99.4,109.4,365,12m,68.33,71.33,67.92,74.75
+The Mall,Super,single,Koh Coconut,94.9,89.9,99.9,365,12m,78.0,74.0,70.1,77.9
+Villa,Super,single,Chaba,105.3,100.3,110.3,365,12m,75.0,79.0,75.25,82.75
+Villa,Super,single,Coco Love,105.3,100.3,110.3,365,12m,75.0,79.0,75.25,82.75
+CJ Express,Super,single,Coco Love,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+The Mall,Super,single,Chaba,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Villa,Super,single,Coco Max,105.3,100.3,110.3,365,12m,75.0,79.0,75.25,82.75
+Big C Mini,CVS,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Max Valu,Super,single,Unif,107.2,102.2,112.2,352,12m,69.0,74.0,70.55,77.45
+CJ Express,Super,single,Chaba,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+CJ Express,Super,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Max Valu,Super,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+Villa,Super,single,UFC,109.7,104.7,114.7,365,12m,72.0,79.0,75.4,82.6
+Lotus's,CVS,single,Unif,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Lotus's,Hyper,single,Unif,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+The Mall,Super,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+The Mall,Super,single,Coco Love,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+The Mall,Super,single,Coco Max,98.7,93.7,103.7,365,12m,75.0,74.0,70.25,77.75
+The Mall,Super,single,Tipco,93.7,88.7,98.7,365,12m,79.0,74.0,70.05,77.95
+Makro,Wholesale,x3,Coco Max,100.0,95.0,105.0,365,12m,71.67,71.33,68.08,75.25
+7-Eleven (CPALL),CVS,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Lotus's Go Fresh,CVS,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+The Mall,Super,single,Unif,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+Foodland,Super,single,Tipco,92.5,87.5,97.5,365,12m,80.0,74.0,70.0,78.0
+Max Valu,Super,single,Chaokoh,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+CFW,Wholesale,x3,Unif,117.6,112.6,122.6,365,12m,60.67,71.33,68.3,74.37
+Foodland,Super,single,Coco Dee,107.2,102.2,112.2,365,12m,69.0,74.0,70.55,77.45
+Makro,Wholesale,x3,if,107.0,102.0,112.0,365,12m,66.67,71.33,68.0,74.67
+Lotus's,Hyper,single,if,105.7,100.7,110.7,365,12m,70.0,74.0,70.5,77.5
+Lotus's Go Fresh,CVS,single,if,105.7,100.7,110.7,365,12m,70.0,74.0,70.5,77.5
+Lotus's Go Fresh,CVS,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+7-Eleven (CPALL),CVS,single,if,105.7,100.7,110.7,365,12m,70.0,74.0,70.5,77.5
+7-Eleven (CPALL),Delivery,single,if,105.7,100.7,110.7,365,12m,70.0,74.0,70.5,77.5
+Lotus's Go Fresh,CVS,single,Coco Love,96.1,91.1,101.1,365,12m,77.0,74.0,70.15,77.85
+Big C Mini,CVS,single,UFC,102.8,97.8,107.8,365,12m,72.0,74.0,70.4,77.6
+CFW,Wholesale,single,UFC,109.7,104.7,114.7,365,12m,72.0,79.0,75.4,82.6
+CFW,Wholesale,single,Coco Love,105.3,100.3,110.3,365,12m,75.0,79.0,75.25,82.75
+Villa,Super,single,Koh Coconut,101.3,96.3,106.3,365,12m,78.0,79.0,75.1,82.9

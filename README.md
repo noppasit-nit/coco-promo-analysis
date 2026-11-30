@@ -1,1 +1,55 @@
-# coco-promo-analysis
+# Malee Coco 1000 ml – Promo Analysis (v3)
+
+Static dashboard (no backend). Open `index.html` through any static web server (e.g. `python3 -m http.server`) or GitHub Pages.
+EN / ไทย toggle at the top right.
+
+## Contents
+- `index.html`, `assets/` (styles.css reused from the Top-SKU tracker, app.js, i18n.js)
+- `data/coco_data.js` – embedded data used by the page (windows, daily series, default competitors, metadata)
+- `data/coco_1000_promo.csv` – cleaned promo windows (one row per Actual row in the file, with flags)
+- `data/coco_1000_daily.csv` – daily price series per retailer + channel + brand + pack (ends 8 Oct 2026)
+- `data/coco_1000_bands.csv` – provisional index band per retailer + channel + pack + competitor
+- `data/coco_1000_zones_default.csv` – daily index, zone and reason vs each lane's default main competitor
+- `assets/packshots/` – 240 px webp packshots (placeholder.svg for brands without one)
+
+## Source and rules (summary – full text in the "Data & method" tab)
+- Source: internal MT promotion file extract (import dates up to 8 Oct 2026). The raw file is **not** included.
+- Scope: Product Group = Coco, 1000 ml (single, x2, x3), every account and format in the file. Malee "All" = Green + Namhom.
+- Status = Actual and start ≤ 30 Nov 2026 only. Plan / Cancel rows dropped (counted only). Brochure, display,
+  order-loading, file path and remark columns are not exported (remark is only used to detect tourist deals).
+- Unit price: Price Off / Lock / Knock / 7-day / member = Tier 1 detail; N-for = detail ÷ N (implied; on multipacks a
+  detail ≤ pack RSP is read as the per-pack price); slab = per-pack price; Buy X get Y = RSP × X ÷ (X+Y) (implied);
+  multipacks ÷ bottles; per 100 ml = per bottle ÷ 10. Stamps / gifts / points / basket discounts = no unit cut.
+- Data ends 8 Oct 2026 (last import date); nothing is carried past it.
+- Off-promo days: last clean RSP for the same retailer + channel + brand + pack. A line is present within 365 days of any of its rows (before or after, flagged-RSP rows included); RSP = last clean RSP ended ≤365 days ago, else the nearest clean RSP after (≤365 days). Series are built over the full history, then clipped.
+- Index band (provisional, derived from regular prices until Marketing sets a target): baseline = median Malee÷competitor
+  RSP index per 100 ml over the SELECTED dates in the page (clean RSPs only; full history if < 30 shared days), band = ±5 pts.
+  `coco_1000_bands.csv` / `coco_1000_zones_default.csv` are the 12-month reference (9 Oct 2025 – 8 Oct 2026).
+  Every day with both prices is classified in band / too expensive / too cheap (light ≤5 pts outside, dark >5) with a reason.
+- Anomalies (blank / out-of-band / out-of-line RSP, promo price above RSP or under half of it, carton prices, bad dates,
+  windows > 120 days) are excluded from the index and the carry-forward and listed in the Anomalies tab.
+- Tourist-only deals: own label, excluded from the index unless "Include tourist deals" is ticked.
+- Default competitor per retailer + channel + pack: highest Jaccard overlap of promo days with Malee over the last
+  12 months of the file (9 Oct 2025 – 8 Oct 2026); full history if nothing overlaps. Switchable in the filter.
+
+## Rebuild
+`python3 /workspace/coco-promo-build/etl.py` (needs the raw xlsx at /workspace/private-mt-promo/mt_promo.xlsx).
+Adding 330 / 350 ml later: widen the size filter in the ETL; every record already carries `size_ml` and `pack_type`.
+
+## v4 (Big Boss review fixes)
+- Overview opens with a **Verdict**: headline, recommended actions per lane (ACT = pricier than target on ≥50% of comparable days; WATCH = 35–49%), each with a data-driven "why" and "action". No owner/date column. All text is computed per lane from the daily zones (reasons, competitor mechanic active on those days, list-price changes in the selected dates).
+- Labels: "Target band (provisional)", "Pricier than target", "Cheaper than target" (EN/TH). Each lane headline shows its main reason.
+- The blended "days in band" card is removed. Lane table sorted by share of days pricier than target; shares use largest-remainder rounding so each lane sums to 100%.
+- Limits banner: flavors tagged All; data ends 8 Oct 2026; off-promo prices inferred (carry-forward RSP); provisional band; no sell-out data / days not sales-weighted.
+- Filters live in a collapsible panel (with a one-line summary); alerts show the top 3, rest expandable.
+- Default competitor: best promo-calendar match (Jaccard, last 12 months) per retailer + channel + pack. If that lane has zero promo-day overlap with Malee, the competitor with the most listed (priced) days in the same lane is used (ties: more promo rows in the 12 months), labelled "fallback (no promo overlap)".
+
+## v5 (Big Boss v4 re-check fixes)
+- English plurals handled everywhere ("1 lane", "3 lanes", "17 retailer-channels", "1 window").
+- Verdict block carries a one-line note: target band is provisional, derived from Malee's usual regular-price gap, not set by Marketing (EN/TH).
+- One definition of "on promo" = **price cut** (that day's unit price below RSP; multi-buy and buy-X-get-Y count at their implied per-bottle price). All "% of days" stats (verdict, cards, lane table, calendar summary, scorecard, alerts) use it. Reasons renamed ("Competitor cut price, Malee didn't", "Both cut price, Malee shallower", ...). Gifts, stamps and premiums still appear on the calendar with their own label but are not price cuts. The default-competitor match still uses the full promo calendar (all mechanics).
+- Thai typo fixed (กรอบเส้นประสีม่วง); footer reads "Recommendations are analysis, not established fact."
+- Verdict order: headline → band note → action cards (Tops first) → summary line; the limits banner follows the verdict.
+
+## v6
+- Default competitor ("best calendar match") = highest Jaccard overlap of **price-cut days** (same definition as v5) per retailer + channel + pack over the last 12 months; zero-overlap fallback rule unchanged. Only Tops Daily · CVS changed (UFC → Coco Max).
