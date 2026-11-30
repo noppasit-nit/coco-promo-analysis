@@ -1,5 +1,33 @@
 window.I18N = {
-en: {
+en: { secMixSub2:'Share of promo windows by mechanic in the selected retailers and dates. The biggest mechanic per brand is labelled; others at 20% or more get a smaller label.',
+ vTakeaways:'Strategic takeaways', vHead2:'Over the selected 12 months, Malee was pricier than target most of the year in {n} lane(s): {lanes}.', vHeadNone2:'No lane was pricier than target for most of the selected period.',
+ vPromo:'<b>Promo problem</b> (list price at parity; competitors cut price more often or deeper): {lanes}.', vSpecific:'<b>Competitor-specific gap</b> (pricier mainly vs the main competitor, not the wider field): {lanes}.',
+ vList:'<b>List-price problem</b> (mostly within target, but a {lo}–{hi}% list premium over the average competitor): {lanes}.',
+ vOnline:'These are strategic takeaways from historical file data. Day-to-day price actions will come with online price monitoring later.',
+ vRule2:'Tags: "Pricier than target most of the year" = at least 50% of comparable days above the target band; "Mostly within target" = at least 50% within; otherwise "Mixed". Shares use largest-remainder rounding; days are not sales-weighted. Premiums and field comparisons use the simple average of all competitors in the lane.',
+ tag_pricey:'Pricier than target most of the year', tag_within:'Mostly within target', tag_mixed:'Mixed through the year',
+ type_promo:'Promo problem', type_specific:'Competitor-specific gap', type_list:'List-price problem', pattern:'Pattern', stratQ:'Strategy question',
+ patPromo:'List price is at parity with the average competitor (regular index {rsp}), but {c} cut price on {cp} of days vs Malee {mp}, so Malee was pricier than target on {p}% of days.',
+ patDeeper:'Competitors\' cuts are also deeper on average ({cd} vs Malee {md}).', patMech:'{c} mostly used {m} (about ฿{u}/bottle).',
+ patSpecific:'Pricier than target on {p}% of days vs {c}, but only {pa}% vs the average of {n} competitor(s).',
+ patList:'Malee\'s regular price is {x}% above the average of {n} competitor(s) (regular index {rsp}; {avg} including promos). It reads "within target" on {in}% of days only because the target band is anchored to Malee\'s own usual gap.',
+ qFreq:'Should Malee match {c}\'s promo frequency at {r}, or accept being pricier on {c}\'s promo days?',
+ qDepth:'Should Malee answer {c}\'s {m} (about ฿{u}/bottle) at {r} with deeper cuts, or hold depth and protect margin?',
+ qSpecific:'Is {c} the benchmark that matters at {r}, or should Malee price against the wider field?',
+ qList:'Is a {x}% list premium at {r} justified by brand pull, or should the list price be reviewed?',
+ secKpi2:'Scorecard – Malee vs the average competitor', kpiSub2:'{from} to {to} · {pack} · {n} lane(s) · each lane compares Malee with the simple average of all competitors listed there.',
+ scGood:'Good for Malee', scMid:'Middle', scBad:'Weak for Malee', scBasis:'Basis: Malee vs the simple average of all competitors in the lane (selected dates and pack; not sales-weighted). Cut-offs come from the spread across lanes over 12 months. Mechanic is not coloured.',
+ scComps:'Competitors', scMech:'Most-used mechanic M / competitors', scCount:'Lanes green / amber / red', pts:'pts', scIdxSub:'Malee ÷ avg comp. × 100', scPrSub:'days above usual gap + 5 pts',
+ fewComp:'few competitors', fewTip:'Only {n} competitor(s) in this lane, so the average rests on very few brands.',
+ sc_gCut:'Price-cut days gap', sc_gDep:'Cut depth gap', sc_rWin:'Promo windows ratio', sc_rsp:'Regular price index', sc_avg:'Average price index', sc_pricier:'Pricier than target (vs avg)',
+ scDir_gCut:'higher = better', scDir_gDep:'higher = better', scDir_rWin:'higher = better', scDir_rsp:'lower = better', scDir_avg:'lower = better', scDir_pricier:'lower = better',
+ scTip_gCut:'Malee price-cut days % minus competitor average (pts). Green ≥ +5 · amber −8 to +5 · red < −8.', scTip_gDep:'Malee average cut depth minus competitor average (pts; competitors that never cut are left out). Green ≥ 0 · amber −5 to 0 · red < −5.',
+ scTip_rWin:'Malee promo windows ÷ competitor average. Green ≥ 1.25 · amber 0.75–1.25 · red < 0.75.', scTip_rsp:'Median of Malee RSP ÷ average competitor RSP × 100. Green < 102.5 · amber 102.5–104 · red ≥ 104.',
+ scTip_avg:'Average daily price index vs the average competitor, promo prices included. Green < 104 · amber 104–106 · red ≥ 106.', scTip_pricier:'Share of days when Malee\'s index vs the average competitor is more than 5 pts above its usual regular-price index. Green < 15% · amber 15–35% · red ≥ 35%.',
+ secPrice2:'Weekly price index vs the main competitor', secPriceSub2:'Weekly average of Malee\'s daily index (Malee ÷ main competitor per 100 ml × 100) over the shaded target band. Shaded weeks and large dots are outside the band; hover a dot for the week, prices and main reason. Use the filters to switch lane or competitor.',
+ wkAvg:'Weekly average index', wkPerBottle:'avg per bottle', wkCuts:'Price-cut days: Malee {m}, {b} {c} (of {n} day(s))', wkSum:'{a} of {n} week(s) above the band, {b} below.', wkSumR:'Main reason when above: {r}.',
+ wkLine:'Weekly average index', wkAbove:'Week above band', wkBelow:'Week below band', wkParity:'Index 100 (price parity)',
+ secMsSub:'The most-used mechanics for each brand, as a share of that brand\'s promo days in the selected retailers and dates (shares can add up to more than 100% when mechanics overlap).', secMixBars:'Share of promo windows by mechanic', msDays:'{n} day(s) on promo (retailer × day)',
  vBandNote:'Target band is provisional: derived from Malee\'s usual regular-price gap to each competitor, not set by Marketing.',
  secVerdict:'Verdict', verdictSub:'{from} to {to} · {pack} · each lane vs its main competitor · share of comparable days (both brands priced)',
  vHead:'Malee is pricier than target on most comparable days in {n} lane(s): {lanes}.', vHeadNone:'No lane is pricier than target on most comparable days in this view.',
@@ -78,7 +106,35 @@ en: {
  tipDay:'{d}', tipPrice:'{b}: ฿{p}/100 ml ({u} per bottle){promo}', onPromo:' · promo', carried:' · RSP carried',
  days:'days', na:'–'
 },
-th: {
+th: { secMixSub2:'สัดส่วนรอบโปรฯ แยกตามกลไก ในห้างและช่วงวันที่ที่เลือก กลไกที่ใหญ่ที่สุดของแต่ละแบรนด์มีป้ายกำกับ กลไกอื่นที่มี 20% ขึ้นไปมีป้ายขนาดเล็ก',
+ vTakeaways:'ข้อสรุปเชิงกลยุทธ์', vHead2:'ในช่วง 12 เดือนที่เลือก มะลิแพงกว่าเป้าหมายเกือบทั้งปีใน {n} ห้าง-ช่องทาง: {lanes}', vHeadNone2:'ไม่มีห้าง-ช่องทางใดที่แพงกว่าเป้าหมายเกือบตลอดช่วงที่เลือก',
+ vPromo:'<b>ปัญหาด้านโปรโมชั่น</b> (ราคาป้ายใกล้เคียงคู่แข่ง แต่คู่แข่งลดราคาบ่อยกว่าหรือลึกกว่า): {lanes}', vSpecific:'<b>ช่องว่างเฉพาะคู่แข่งรายเดียว</b> (แพงกว่าส่วนใหญ่เฉพาะเมื่อเทียบคู่แข่งหลัก ไม่ใช่ทั้งตลาด): {lanes}',
+ vList:'<b>ปัญหาราคาป้าย</b> (ส่วนใหญ่อยู่ในกรอบเป้าหมาย แต่ราคาป้ายสูงกว่าค่าเฉลี่ยคู่แข่ง {lo}–{hi}%): {lanes}',
+ vOnline:'นี่คือข้อสรุปเชิงกลยุทธ์จากข้อมูลย้อนหลังในไฟล์ การปรับราคารายวันจะทำได้เมื่อมีการติดตามราคาออนไลน์ในภายหลัง',
+ vRule2:'ป้าย: "แพงกว่าเป้าหมายเกือบทั้งปี" = อย่างน้อย 50% ของวันที่เทียบได้อยู่เหนือกรอบเป้าหมาย · "ส่วนใหญ่อยู่ในกรอบเป้าหมาย" = อย่างน้อย 50% อยู่ในกรอบ · นอกนั้น "ผสม" ปัดเศษแบบเศษเหลือมากสุด ไม่ได้ถ่วงน้ำหนักตามยอดขาย การเทียบกับตลาดใช้ค่าเฉลี่ยอย่างง่ายของคู่แข่งทุกรายในห้าง-ช่องทางนั้น',
+ tag_pricey:'แพงกว่าเป้าหมายเกือบทั้งปี', tag_within:'ส่วนใหญ่อยู่ในกรอบเป้าหมาย', tag_mixed:'ผสมตลอดปี',
+ type_promo:'ปัญหาด้านโปรโมชั่น', type_specific:'ช่องว่างเฉพาะคู่แข่งรายเดียว', type_list:'ปัญหาราคาป้าย', pattern:'รูปแบบ', stratQ:'คำถามเชิงกลยุทธ์',
+ patPromo:'ราคาป้ายใกล้เคียงค่าเฉลี่ยคู่แข่ง (ดัชนีราคาปกติ {rsp}) แต่ {c} ลดราคา {cp} ของวัน มะลิ {mp} มะลิจึงแพงกว่าเป้าหมาย {p}% ของวัน',
+ patDeeper:'ส่วนลดของคู่แข่งยังลึกกว่าโดยเฉลี่ย ({cd} vs มะลิ {md})', patMech:'{c} ใช้ {m} เป็นหลัก (ประมาณ ฿{u}/ขวด)',
+ patSpecific:'แพงกว่าเป้าหมาย {p}% ของวันเมื่อเทียบ {c} แต่เพียง {pa}% เมื่อเทียบค่าเฉลี่ยคู่แข่ง {n} ราย',
+ patList:'ราคาปกติของมะลิสูงกว่าค่าเฉลี่ยคู่แข่ง {n} ราย {x}% (ดัชนีราคาปกติ {rsp}; รวมโปรฯ {avg}) ที่ดู "อยู่ในกรอบเป้าหมาย" {in}% ของวันเป็นเพราะกรอบอิงจากส่วนต่างปกติของมะลิเอง',
+ qFreq:'มะลิควรจัดลดราคาให้ถี่เท่า {c} ที่ {r} หรือยอมแพงกว่าในวันที่ {c} ลดราคา?',
+ qDepth:'มะลิควรตอบ {m} ของ {c} (ประมาณ ฿{u}/ขวด) ที่ {r} ด้วยการลดลึกขึ้น หรือคงส่วนลดไว้เพื่อรักษามาร์จิ้น?',
+ qSpecific:'{c} คือคู่เทียบที่สำคัญที่ {r} จริงหรือไม่ หรือมะลิควรตั้งราคาเทียบกับตลาดโดยรวม?',
+ qList:'ราคาป้ายที่สูงกว่า {x}% ที่ {r} คุ้มค่ากับแรงดึงของแบรนด์หรือไม่ หรือควรทบทวนราคาป้าย?',
+ secKpi2:'สกอร์การ์ด – มะลิเทียบค่าเฉลี่ยคู่แข่ง', kpiSub2:'{from} ถึง {to} · {pack} · {n} ห้าง-ช่องทาง · แต่ละแถวเทียบมะลิกับค่าเฉลี่ยอย่างง่ายของคู่แข่งทุกรายในห้าง-ช่องทางนั้น',
+ scGood:'ดีสำหรับมะลิ', scMid:'ปานกลาง', scBad:'อ่อนสำหรับมะลิ', scBasis:'เกณฑ์: มะลิเทียบค่าเฉลี่ยอย่างง่ายของคู่แข่งทุกรายในห้าง-ช่องทาง (ตามวันที่และแพ็กที่เลือก ไม่ถ่วงน้ำหนักยอดขาย) ค่าตัดสีมาจากการกระจายของทุกห้าง-ช่องทางใน 12 เดือน กลไกโปรฯ ไม่ใส่สี',
+ scComps:'จำนวนคู่แข่ง', scMech:'กลไกที่ใช้บ่อย ม. / คู่แข่ง', scCount:'จำนวนห้าง-ช่องทาง เขียว / เหลือง / แดง', pts:'จุด', scIdxSub:'มะลิ ÷ เฉลี่ยคู่แข่ง × 100', scPrSub:'วันที่เกินส่วนต่างปกติ + 5 จุด',
+ fewComp:'คู่แข่งน้อย', fewTip:'มีคู่แข่งเพียง {n} รายในห้าง-ช่องทางนี้ ค่าเฉลี่ยจึงอิงแบรนด์น้อยมาก',
+ sc_gCut:'ส่วนต่างวันลดราคา', sc_gDep:'ส่วนต่างความลึกส่วนลด', sc_rWin:'สัดส่วนรอบโปรฯ', sc_rsp:'ดัชนีราคาปกติ', sc_avg:'ดัชนีราคาเฉลี่ย', sc_pricier:'แพงกว่าเป้าหมาย (เทียบค่าเฉลี่ย)',
+ scDir_gCut:'สูง = ดี', scDir_gDep:'สูง = ดี', scDir_rWin:'สูง = ดี', scDir_rsp:'ต่ำ = ดี', scDir_avg:'ต่ำ = ดี', scDir_pricier:'ต่ำ = ดี',
+ scTip_gCut:'% วันลดราคาของมะลิ ลบค่าเฉลี่ยคู่แข่ง (จุด) เขียว ≥ +5 · เหลือง −8 ถึง +5 · แดง < −8', scTip_gDep:'ความลึกส่วนลดเฉลี่ยของมะลิ ลบค่าเฉลี่ยคู่แข่ง (จุด; ไม่นับคู่แข่งที่ไม่เคยลดราคา) เขียว ≥ 0 · เหลือง −5 ถึง 0 · แดง < −5',
+ scTip_rWin:'รอบโปรฯ มะลิ ÷ ค่าเฉลี่ยคู่แข่ง เขียว ≥ 1.25 · เหลือง 0.75–1.25 · แดง < 0.75', scTip_rsp:'มัธยฐานของ RSP มะลิ ÷ RSP เฉลี่ยคู่แข่ง × 100 เขียว < 102.5 · เหลือง 102.5–104 · แดง ≥ 104',
+ scTip_avg:'ดัชนีราคารายวันเฉลี่ยเทียบค่าเฉลี่ยคู่แข่ง รวมราคาโปรฯ เขียว < 104 · เหลือง 104–106 · แดง ≥ 106', scTip_pricier:'สัดส่วนวันที่ดัชนีของมะลิเทียบค่าเฉลี่ยคู่แข่งสูงกว่าดัชนีราคาปกติเกิน 5 จุด เขียว < 15% · เหลือง 15–35% · แดง ≥ 35%',
+ secPrice2:'ดัชนีราคารายสัปดาห์เทียบคู่แข่งหลัก', secPriceSub2:'ค่าเฉลี่ยรายสัปดาห์ของดัชนีรายวันของมะลิ (มะลิ ÷ คู่แข่งหลัก ต่อ 100 มล. × 100) บนแถบกรอบเป้าหมาย สัปดาห์ที่แรเงาและจุดใหญ่คือนอกกรอบ ชี้ที่จุดเพื่อดูสัปดาห์ ราคา และสาเหตุหลัก เปลี่ยนห้าง-ช่องทางหรือคู่แข่งได้ที่ตัวกรอง',
+ wkAvg:'ดัชนีเฉลี่ยรายสัปดาห์', wkPerBottle:'เฉลี่ยต่อขวด', wkCuts:'วันลดราคา: มะลิ {m}, {b} {c} (จาก {n} วัน)', wkSum:'{a} จาก {n} สัปดาห์อยู่เหนือกรอบ {b} สัปดาห์อยู่ใต้กรอบ', wkSumR:'สาเหตุหลักเมื่ออยู่เหนือกรอบ: {r}',
+ wkLine:'ดัชนีเฉลี่ยรายสัปดาห์', wkAbove:'สัปดาห์เหนือกรอบ', wkBelow:'สัปดาห์ใต้กรอบ', wkParity:'ดัชนี 100 (ราคาเท่ากัน)',
+ secMsSub:'กลไกที่แต่ละแบรนด์ใช้บ่อยที่สุด เป็นสัดส่วนของวันที่มีโปรฯ ของแบรนด์นั้นในห้างและช่วงวันที่ที่เลือก (รวมกันอาจเกิน 100% เมื่อกลไกซ้อนกัน)', secMixBars:'สัดส่วนรอบโปรฯ แยกตามกลไก', msDays:'{n} วันโปรฯ (ห้าง × วัน)',
  vBandNote:'กรอบเป้าหมายเป็นค่าชั่วคราว: คำนวณจากส่วนต่างราคาปกติที่มะลิมักมีเทียบคู่แข่งแต่ละราย ยังไม่ได้กำหนดโดยฝ่ายการตลาด',
  secVerdict:'ข้อสรุป', verdictSub:'{from} ถึง {to} · {pack} · แต่ละห้าง-ช่องทางเทียบคู่แข่งหลัก · สัดส่วนจากวันที่เทียบได้ (มีราคาทั้งสองแบรนด์)',
  vHead:'มะลิแพงกว่าเป้าหมายในวันที่เทียบได้ส่วนใหญ่ใน {n} ห้าง-ช่องทาง: {lanes}', vHeadNone:'ไม่มีห้าง-ช่องทางใดที่แพงกว่าเป้าหมายในวันส่วนใหญ่ในมุมมองนี้',
@@ -190,7 +246,28 @@ en:`<h3>Source</h3><ul>
 <h3>Default competitor</h3><ul>
 <li>For each retailer + channel + pack, the default competitor (“best calendar match”) is the brand with the highest Jaccard overlap of <b>price-cut days</b> with Malee (shared price-cut days ÷ days either brand cut price) over {j0} – {j1}, using the same price-cut definition as everywhere else (unit price below RSP; gifts, stamps, premiums and points don't count). Ties go to more shared days, then more price-cut days. If no brand shares a single price-cut day with Malee in that window, the competitor with the most listed (priced) days in the same lane is used and labelled <b>fallback (no promo overlap)</b>. You can override it in the Competitor filter.</li></ul>
 <h3>Metrics</h3><ul>
-<li>Price-cut days % = days with a price cut ÷ days with a known price. Average depth = day-weighted (1 − promo price ÷ RSP) on days with a price cut. Windows = distinct promo windows overlapping the dates. Index = Malee ÷ competitor per 100 ml × 100, averaged over days both are priced.</li></ul>`,
+<li>Price-cut days % = days with a price cut ÷ days with a known price. Average depth = day-weighted (1 − promo price ÷ RSP) on days with a price cut. Windows = distinct promo windows overlapping the dates. Index = Malee ÷ competitor per 100 ml × 100, averaged over days both are priced.</li></ul>
+<h3>v7 additions: price cuts and best match</h3><ul>
+<li><b>Price cut</b> = a day whose unit price is below the RSP (price off, lock/knock price, member price, multi-buy and buy-X-get-Y at their implied per-bottle price). Gifts, stamps, premiums and points still appear on the calendar with their own label but are not price cuts. Every "price-cut days %" on the site uses this one definition.</li>
+<li><b>Best calendar match</b> (default main competitor) = for each retailer + channel + pack, the brand with the highest Jaccard overlap of price-cut days with Malee over the last 12 months of the file. If no brand shares a single price-cut day with Malee there, the brand with the most listed (priced) days in the lane is used and labelled "fallback (no promo overlap)".</li></ul>
+<h3>Strategic takeaways (verdict)</h3><ul>
+<li>Tags per lane (Malee vs its main competitor, comparable days in the selected dates): <b>Pricier than target most of the year</b> = at least 50% of days above the target band; <b>Mostly within target</b> = at least 50% of days within the band; otherwise <b>Mixed through the year</b>.</li>
+<li>Problem types: <b>Promo problem</b> = pricier than target on 35% or more of days vs the main competitor, and also 35% or more vs the average competitor – a field-wide gap that comes from competitors cutting price more often or deeper (in these lanes Malee's list price is close to parity). <b>Competitor-specific gap</b> = pricier on 35% or more of days vs the main competitor but on less than 35% vs the average of all competitors. <b>List-price problem</b> = regular price index vs the average competitor of 104 or more and average price index of 106 or more, even if the lane reads "within target" (the band is anchored to Malee's own usual gap, so it does not flag a steady premium).</li>
+<li>Takeaways describe historical patterns and pose a strategy question; they are not day-to-day price instructions. Those will come with online price monitoring.</li></ul>
+<h3>Scorecard: Malee vs the average competitor</h3><ul>
+<li>Each lane compares Malee with the <b>simple average of all competitors listed in that lane</b> (selected dates and pack; not sales-weighted).</li>
+<li><b>Price-cut days gap</b> = Malee price-cut days % − competitor average (pts). Higher is better. Green ≥ +5 · amber −8 to +5 · red &lt; −8.</li>
+<li><b>Cut depth gap</b> = Malee average cut depth − competitor average depth (pts; competitors that never cut are left out). Higher is better. Green ≥ 0 · amber −5 to 0 · red &lt; −5.</li>
+<li><b>Promo windows ratio</b> = Malee promo windows ÷ competitor average. Higher is better. Green ≥ 1.25 · amber 0.75–1.25 · red &lt; 0.75.</li>
+<li><b>Regular price index</b> = median of Malee RSP ÷ average competitor RSP × 100. Lower is better. Green &lt; 102.5 · amber 102.5–104 · red ≥ 104.</li>
+<li><b>Average price index</b> = average daily Malee price ÷ average competitor price × 100, promo prices included. Lower is better. Green &lt; 104 · amber 104–106 · red ≥ 106.</li>
+<li><b>Pricier than target (vs average)</b> = share of days when that daily index is more than 5 pts above Malee's usual regular-price index. Lower is better. Green &lt; 15% · amber 15–35% · red ≥ 35%.</li>
+<li>Cut-offs come from the natural breaks in the spread across the 15 lanes over 12 months. The most-used mechanic is shown without colour. <b>Few competitors</b> marks lanes with 2 or fewer competitors, where the average rests on very few brands.</li></ul>
+<h3>Weekly index line (Price &amp; index tab)</h3><ul>
+<li>The line is the weekly (Monday–Sunday) average of Malee's daily index vs the main competitor (Malee ÷ competitor per 100 ml × 100), using promo prices on promo days and the carried RSP otherwise.</li>
+<li>The green band is the provisional target band for that lane. Weeks whose average sits above the band are shaded red with a large red dot; below the band, blue. Hover a dot for the week, average prices, price-cut days and the main reason (the most common daily reason in that week). The dashed line is index 100 (price parity).</li></ul>
+<h3>Mechanic mix labels</h3><ul>
+<li>Each brand's bar shows its share of promo windows by mechanic. The biggest segment is labelled with its share and name; other mechanics at 20% or more get a smaller label (on phones the smaller labels show the share only; the colour legend names the mechanic).</li></ul>`,
 th:`<h3>แหล่งข้อมูล</h3><ul>
 <li>ไฟล์โปรโมชั่น MT ภายใน ("MT Promotion data Oct 26") วันที่นำเข้าล่าสุด 8 ต.ค. 2026 ไม่มีไฟล์ต้นฉบับอยู่ในเว็บนี้ มีเฉพาะข้อมูลที่ทำความสะอาดแล้วด้านล่าง</li>
 <li>ขอบเขต: Product Group = Coco ขนาด 1000 มล. (ขวดเดี่ยว x2 x3) แถวมะลิที่ระบุ "All" ครอบคลุมทั้งสูตรเขียว (มะพร้าว) และสูตรขาว (น้ำหอม) แถวที่ระบุ Green หรือ Namhom ถือเป็นสินค้าเดียวกัน คู่แข่งคือน้ำมะพร้าวทุกแบรนด์ในไฟล์ขนาด 1000 มล.</li>
@@ -219,5 +296,26 @@ th:`<h3>แหล่งข้อมูล</h3><ul>
 <h3>คู่แข่งเริ่มต้น</h3><ul>
 <li>ในแต่ละห้าง + ช่องทาง + แพ็ก คู่แข่งเริ่มต้น (“ปฏิทินตรงกันที่สุด”) คือแบรนด์ที่มีค่าความซ้อนทับ Jaccard ของ<b>วันที่ลดราคา</b>กับมะลิสูงสุด (วันลดราคาที่ตรงกัน ÷ วันที่แบรนด์ใดแบรนด์หนึ่งลดราคา) ช่วง {j0} – {j1} ใช้นิยามการลดราคาเดียวกับส่วนอื่น (ราคาต่อหน่วยต่ำกว่า RSP ของแถม แสตมป์ ของพรีเมียม แต้ม ไม่นับ) ถ้าเท่ากันเลือกแบรนด์ที่มีวันตรงกันมากกว่า แล้วจึงวันลดราคามากกว่า ถ้าไม่มีแบรนด์ใดมีวันลดราคาตรงกับมะลิเลยในช่วงนี้ จะใช้คู่แข่งที่มีวันวางขาย (มีราคา) มากที่สุดในห้าง-ช่องทางเดียวกัน และติดป้าย <b>สำรอง (ไม่มีวันโปรฯ ซ้อนกัน)</b> เปลี่ยนเองได้ที่ตัวกรองคู่แข่ง</li></ul>
 <h3>ตัวชี้วัด</h3><ul>
-<li>% วันที่ลดราคา = วันที่ราคาต่อหน่วยต่ำกว่า RSP ÷ วันที่ทราบราคา ส่วนลดเฉลี่ย = (1 − ราคาโปรฯ ÷ RSP) ถ่วงตามจำนวนวันที่ลดราคา จำนวนรอบ = รอบโปรฯ ที่อยู่ในช่วงวันที่ ดัชนี = ราคามะลิ ÷ คู่แข่ง ต่อ 100 มล. × 100 เฉลี่ยเฉพาะวันที่มีราคาทั้งคู่</li></ul>`
+<li>% วันที่ลดราคา = วันที่ราคาต่อหน่วยต่ำกว่า RSP ÷ วันที่ทราบราคา ส่วนลดเฉลี่ย = (1 − ราคาโปรฯ ÷ RSP) ถ่วงตามจำนวนวันที่ลดราคา จำนวนรอบ = รอบโปรฯ ที่อยู่ในช่วงวันที่ ดัชนี = ราคามะลิ ÷ คู่แข่ง ต่อ 100 มล. × 100 เฉลี่ยเฉพาะวันที่มีราคาทั้งคู่</li></ul>
+<h3>ส่วนที่เพิ่มใน v7: การลดราคาและคู่แข่งที่ตรงกันที่สุด</h3><ul>
+<li><b>การลดราคา</b> = วันที่ราคาต่อหน่วยต่ำกว่า RSP (ลดราคา ล็อก/น็อกราคา ราคาสมาชิก ซื้อหลายชิ้น และซื้อ X แถม Y คิดเป็นราคาต่อขวด) ของแถม แสตมป์ ของพรีเมียม และแต้ม ยังแสดงในปฏิทินพร้อมป้ายของตัวเอง แต่ไม่นับเป็นการลดราคา ทุก "% วันที่ลดราคา" ในเว็บใช้นิยามเดียวนี้</li>
+<li><b>คู่แข่งที่ปฏิทินตรงกันที่สุด</b> (คู่แข่งหลักเริ่มต้น) = ในแต่ละห้าง + ช่องทาง + แพ็ก คือแบรนด์ที่มีค่าความซ้อนทับ Jaccard ของวันที่ลดราคากับมะลิสูงสุดใน 12 เดือนล่าสุดของไฟล์ ถ้าไม่มีแบรนด์ใดลดราคาตรงกับมะลิเลย จะใช้แบรนด์ที่มีวันวางขาย (มีราคา) มากที่สุดในห้าง-ช่องทางนั้น และติดป้าย "สำรอง (ไม่มีวันโปรฯ ซ้อนกัน)"</li></ul>
+<h3>ข้อสรุปเชิงกลยุทธ์ (ข้อสรุป)</h3><ul>
+<li>ป้ายของแต่ละห้าง-ช่องทาง (มะลิเทียบคู่แข่งหลัก วันที่เทียบได้ในช่วงที่เลือก): <b>แพงกว่าเป้าหมายเกือบทั้งปี</b> = อย่างน้อย 50% ของวันอยู่เหนือกรอบเป้าหมาย · <b>ส่วนใหญ่อยู่ในกรอบเป้าหมาย</b> = อย่างน้อย 50% อยู่ในกรอบ · นอกนั้น <b>ผสมตลอดปี</b></li>
+<li>ประเภทปัญหา: <b>ปัญหาด้านโปรโมชั่น</b> = แพงกว่าเป้าหมาย 35% ของวันขึ้นไปเมื่อเทียบคู่แข่งหลัก และ 35% ขึ้นไปเมื่อเทียบค่าเฉลี่ยคู่แข่งด้วย – เป็นช่องว่างทั้งตลาดที่มาจากคู่แข่งลดราคาบ่อยกว่าหรือลึกกว่า (ในห้าง-ช่องทางเหล่านี้ราคาป้ายมะลิใกล้เคียงคู่แข่ง) · <b>ช่องว่างเฉพาะคู่แข่งรายเดียว</b> = แพงกว่า 35% ของวันขึ้นไปเมื่อเทียบคู่แข่งหลัก แต่น้อยกว่า 35% เมื่อเทียบค่าเฉลี่ยคู่แข่งทั้งหมด · <b>ปัญหาราคาป้าย</b> = ดัชนีราคาปกติเทียบค่าเฉลี่ยคู่แข่ง 104 ขึ้นไป และดัชนีราคาเฉลี่ย 106 ขึ้นไป แม้จะดู "อยู่ในกรอบเป้าหมาย" (กรอบอิงส่วนต่างปกติของมะลิเอง จึงไม่จับส่วนต่างราคาที่สูงอย่างสม่ำเสมอ)</li>
+<li>ข้อสรุปอธิบายรูปแบบในอดีตและตั้งคำถามเชิงกลยุทธ์ ไม่ใช่คำสั่งปรับราคารายวัน ซึ่งจะมาพร้อมการติดตามราคาออนไลน์</li></ul>
+<h3>สกอร์การ์ด: มะลิเทียบค่าเฉลี่ยคู่แข่ง</h3><ul>
+<li>แต่ละห้าง-ช่องทางเทียบมะลิกับ<b>ค่าเฉลี่ยอย่างง่ายของคู่แข่งทุกรายในห้าง-ช่องทางนั้น</b> (ตามวันที่และแพ็กที่เลือก ไม่ถ่วงน้ำหนักยอดขาย)</li>
+<li><b>ส่วนต่างวันลดราคา</b> = % วันลดราคาของมะลิ − ค่าเฉลี่ยคู่แข่ง (จุด) สูง = ดี เขียว ≥ +5 · เหลือง −8 ถึง +5 · แดง &lt; −8</li>
+<li><b>ส่วนต่างความลึกส่วนลด</b> = ส่วนลดเฉลี่ยของมะลิ − ค่าเฉลี่ยคู่แข่ง (จุด; ไม่นับคู่แข่งที่ไม่เคยลดราคา) สูง = ดี เขียว ≥ 0 · เหลือง −5 ถึง 0 · แดง &lt; −5</li>
+<li><b>สัดส่วนรอบโปรฯ</b> = รอบโปรฯ มะลิ ÷ ค่าเฉลี่ยคู่แข่ง สูง = ดี เขียว ≥ 1.25 · เหลือง 0.75–1.25 · แดง &lt; 0.75</li>
+<li><b>ดัชนีราคาปกติ</b> = มัธยฐานของ RSP มะลิ ÷ RSP เฉลี่ยคู่แข่ง × 100 ต่ำ = ดี เขียว &lt; 102.5 · เหลือง 102.5–104 · แดง ≥ 104</li>
+<li><b>ดัชนีราคาเฉลี่ย</b> = ราคามะลิรายวันเฉลี่ย ÷ ราคาเฉลี่ยคู่แข่ง × 100 รวมราคาโปรฯ ต่ำ = ดี เขียว &lt; 104 · เหลือง 104–106 · แดง ≥ 106</li>
+<li><b>แพงกว่าเป้าหมาย (เทียบค่าเฉลี่ย)</b> = สัดส่วนวันที่ดัชนีรายวันนั้นสูงกว่าดัชนีราคาปกติของมะลิเกิน 5 จุด ต่ำ = ดี เขียว &lt; 15% · เหลือง 15–35% · แดง ≥ 35%</li>
+<li>ค่าตัดสีมาจากจุดแบ่งตามธรรมชาติของการกระจายใน 15 ห้าง-ช่องทางช่วง 12 เดือน กลไกที่ใช้บ่อยแสดงโดยไม่ใส่สี <b>คู่แข่งน้อย</b> = ห้าง-ช่องทางที่มีคู่แข่ง 2 รายหรือน้อยกว่า ค่าเฉลี่ยจึงอิงแบรนด์น้อยมาก</li></ul>
+<h3>เส้นดัชนีรายสัปดาห์ (แท็บราคาและดัชนี)</h3><ul>
+<li>เส้นคือค่าเฉลี่ยรายสัปดาห์ (จันทร์–อาทิตย์) ของดัชนีรายวันของมะลิเทียบคู่แข่งหลัก (มะลิ ÷ คู่แข่ง ต่อ 100 มล. × 100) ใช้ราคาโปรฯ ในวันที่มีโปรฯ และ RSP ที่ใช้ต่อในวันอื่น</li>
+<li>แถบสีเขียวคือกรอบเป้าหมายชั่วคราวของห้าง-ช่องทางนั้น สัปดาห์ที่ค่าเฉลี่ยอยู่เหนือกรอบจะแรเงาแดงพร้อมจุดแดงใหญ่ ใต้กรอบเป็นสีน้ำเงิน ชี้ที่จุดเพื่อดูสัปดาห์ ราคาเฉลี่ย วันลดราคา และสาเหตุหลัก (สาเหตุรายวันที่พบบ่อยที่สุดในสัปดาห์นั้น) เส้นประคือดัชนี 100 (ราคาเท่ากัน)</li></ul>
+<h3>ป้ายในกราฟรูปแบบโปรโมชั่น</h3><ul>
+<li>แถบของแต่ละแบรนด์แสดงสัดส่วนรอบโปรฯ แยกตามกลไก ส่วนที่ใหญ่ที่สุดมีป้ายบอก % และชื่อกลไก กลไกอื่นที่มี 20% ขึ้นไปมีป้ายขนาดเล็ก (บนมือถือป้ายเล็กแสดงเฉพาะ % ดูชื่อกลไกจากคำอธิบายสี)</li></ul>`
 };

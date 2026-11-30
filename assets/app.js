@@ -302,24 +302,159 @@ function laneHead(d) {
   if (!d) return '';
   return d.sh.above > 0 && d.main ? t('laneHead', { p: d.sh.above, c: esc(d.x.cp.brand), r: esc(t('r_' + d.main)) }) : t('laneHeadOk', { p: d.sh.in, c: esc(d.x.cp.brand) });
 }
+// ---------- v7: average-competitor scorecard ----------
+const acCache = {};
+const meanOf = a => a.length ? a.reduce((p, q) => p + q, 0) / a.length : null;
+function avgComp(l) {
+  const key = [l, st.pack, st.from, st.to, st.tourist, st.variant, st.mech].join('|'); if (key in acCache) return acCache[key];
+  const [r, c] = l.split('|'); const m = getS(r, c, 'Malee', st.pack);
+  const comps = [...new Set(brandsAt(l, st.pack))].filter(b => b !== 'Malee').map(b => ({ b, s: getS(r, c, b, st.pack) })).filter(x => x.s).map(x => Object.assign(x, { st: sStats(x.s) })).filter(x => x.st && x.st.known > 0);
+  if (!m || !comps.length) return (acCache[key] = null);
+  const ms = sStats(m); if (!ms || !ms.known) return (acCache[key] = null);
+  const cCut = meanOf(comps.map(x => x.st.pd).filter(v => v != null));
+  const deps = comps.map(x => x.st.depth).filter(v => v != null && v > 0); const cDep = deps.length ? meanOf(deps) : 0, mDep = ms.depth || 0;
+  const wsOf = b => W.filter(w => w.retailer === r && w.channel === c && w.brand === b && wFilter(w));
+  const mws = wsOf('Malee'), cws = comps.map(x => wsOf(x.b));
+  const mWin = mws.length, cWin = meanOf(cws.map(a => a.length));
+  const get = (s, d) => { const i = Math.round((d - s.sd) / DAY); if (i < 0 || i >= s.u.length) return [null, null]; return [st.tourist ? s.ut[i] : s.u[i], s.rsp[i]]; };
+  const idx = [], ridx = [];
+  for (let d = st.from; d <= st.to; d += DAY) {
+    const [mu, mr] = get(m, d); const cu = [], cr = [];
+    comps.forEach(x => { const [u, rr] = get(x.s, d); if (u != null) cu.push(u); if (rr) cr.push(rr); });
+    if (mu != null && cu.length) idx.push(mu / meanOf(cu) * 100);
+    if (mr && cr.length) ridx.push(mr / meanOf(cr) * 100);
+  }
+  const base = medOf(ridx), pr = idx.length && base != null ? idx.filter(i => i > base + 5).length / idx.length * 100 : null;
+  return (acCache[key] = { n: comps.length, few: comps.length <= 2, brands: comps.map(x => x.b),
+    mCut: ms.pd, cCut, gCut: ms.pd != null && cCut != null ? (ms.pd - cCut) * 100 : null, mDep, cDep, gDep: (mDep - cDep) * 100,
+    mWin, cWin, rWin: cWin ? mWin / cWin : null, rsp: base, avg: meanOf(idx), pricier: pr,
+    mMech: mode(mws.map(w => w.mechanic_key)), cMech: mode(cws.flat().map(w => w.mechanic_key)) });
+}
+const RAG = { gCut: v => v >= 5 ? 'g' : v >= -8 ? 'a' : 'r', gDep: v => v >= 0 ? 'g' : v >= -5 ? 'a' : 'r', rWin: v => v >= 1.25 ? 'g' : v >= 0.75 ? 'a' : 'r',
+  rsp: v => v < 102.5 ? 'g' : v < 104 ? 'a' : 'r', avg: v => v < 104 ? 'g' : v < 106 ? 'a' : 'r', pricier: v => v < 15 ? 'g' : v < 35 ? 'a' : 'r' };
+const SC_COLS = ['gCut', 'gDep', 'rWin', 'rsp', 'avg', 'pricier'];
+const fewTag = a => a && a.few ? ` <span class="flag few" data-tip="${esc(t('fewTip', { n: a.n }))}">${esc(t('fewComp'))}</span>` : '';
+function scCell(a, k) {
+  const v = a[k]; if (v == null) return `<td><div class="rag na">${t('na')}</div></td>`;
+  const sg = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(0);
+  const main = { gCut: sg(v) + ' ' + t('pts'), gDep: sg(v) + ' ' + t('pts'), rWin: '×' + v.toFixed(2), rsp: v.toFixed(1), avg: v.toFixed(1), pricier: Math.round(v) + '%' }[k];
+  const sub = { gCut: pct(a.mCut) + ' ' + t('vs') + ' ' + pct(a.cCut / 1), gDep: pct(a.mDep, 1) + ' ' + t('vs') + ' ' + pct(a.cDep, 1), rWin: a.mWin + ' ' + t('vs') + ' ' + a.cWin.toFixed(1), rsp: t('scIdxSub'), avg: t('scIdxSub'), pricier: t('scPrSub') }[k];
+  return `<td><div class="rag ${RAG[k](v)}"><b>${main}</b><small>${esc(sub)}</small></div></td>`;
+}
+function renderScorecard(infos) {
+  const rows = infos.filter(x => x.m).map(x => ({ x, a: avgComp(x.l) })).filter(o => o.a);
+  const reds = a => SC_COLS.filter(k => a[k] != null && RAG[k](a[k]) === 'r').length;
+  rows.sort((p, q) => reds(q.a) - reds(p.a) || (q.a.pricier || 0) - (p.a.pricier || 0));
+  const cnt = {}; SC_COLS.forEach(k => { cnt[k] = { g: 0, a: 0, r: 0 }; rows.forEach(o => { if (o.a[k] != null) cnt[k][RAG[k](o.a[k])]++; }); });
+  const head = `<tr><th>${esc(t('thLane'))}</th><th>${esc(t('scComps'))}</th>${SC_COLS.map(k => `<th data-tip="${esc(t('scTip_' + k))}">${esc(t('sc_' + k))}<span class="dir">${esc(t('scDir_' + k))}</span></th>`).join('')}<th>${esc(t('scMech'))}</th></tr>`;
+  const body = rows.map(({ x, a }) => `<tr><td>${laneLabel(x.l)}</td><td class="nowrap">${a.n}${fewTag(a)}</td>${SC_COLS.map(k => scCell(a, k)).join('')}
+    <td class="nowrap">${a.mMech ? esc(ml(a.mMech)) : t('na')} <span class="hint">/</span> ${a.cMech ? esc(ml(a.cMech)) : t('na')}</td></tr>`).join('');
+  const foot = `<tr class="sc-foot"><td colspan="2">${esc(t('scCount'))}</td>${SC_COLS.map(k => `<td><span class="cnt g">${cnt[k].g}</span><span class="cnt a">${cnt[k].a}</span><span class="cnt r">${cnt[k].r}</span></td>`).join('')}<td></td></tr>`;
+  $('kpis').innerHTML = `<div class="sc-legend"><span><i class="g"></i>${esc(t('scGood'))}</span><span><i class="a"></i>${esc(t('scMid'))}</span><span><i class="r"></i>${esc(t('scBad'))}</span><span class="hint">${esc(t('scBasis'))}</span></div>
+    <div class="tablewrap"><table class="tbl small sc-tbl">${head}${body || `<tr><td colspan="9" class="empty">${esc(t('noPrice'))}</td></tr>`}${rows.length > 1 ? foot : ''}</table></div>`;
+  $('kpiSub').textContent = t('kpiSub2', { from: fmtD(st.from), to: fmtD(st.to), pack: t('pack_' + st.pack), n: rows.length });
+}
+// ---------- v7: strategic verdict ----------
+function stratTag(d) { return d.sh.above >= 50 ? 'pricey' : d.sh.in >= 50 ? 'within' : 'mixed'; }
+const tagChip = d => { const g = stratTag(d); return `<span class="stag ${g}">${esc(t('tag_' + g))}</span>`; };
+function strat(x) {
+  const d = diag(x); if (!d) return null; const a = avgComp(x.l);
+  const pricey = d.sh.above >= 35, listPrem = !!(a && a.rsp != null && a.rsp >= 104 && a.avg != null && a.avg >= 106);
+  if (!pricey && !listPrem) return Object.assign(d, { type: null, a });
+  const c = esc(x.cp.brand), r = esc(x.r);
+  let type, pat, q;
+  if (pricey && a && a.pricier != null && a.pricier < 35) {
+    type = 'specific';
+    pat = t('patSpecific', { c, p: d.sh.above, pa: Math.round(a.pricier), n: a.n }) + ' ' + cap(d.why.join('; ')) + t('dot');
+    q = t('qSpecific', { c, r });
+  } else if (pricey) {
+    type = 'promo';
+    const above = x.zs.filter(z => z.cls === 'above' && z.cc), mm = compMechOn(x.r, x.c, x.cp.brand, above);
+    pat = t('patPromo', { rsp: a && a.rsp != null ? a.rsp.toFixed(1) : t('na'), c, cp: pct(x.cst && x.cst.pd), mp: pct(x.ms && x.ms.pd), p: d.sh.above });
+    const deep = a && a.gDep < -5;
+    if (deep) pat += ' ' + t('patDeeper', { cd: pct(a.cDep), md: pct(a.mDep) });
+    if (mm) pat += ' ' + t('patMech', { c, m: esc(mm.m), u: bR(mm.u) });
+    q = deep && mm ? t('qDepth', { c, m: esc(mm.m), u: bR(mm.u), r }) : t('qFreq', { c, r });
+  } else {
+    type = 'list';
+    pat = t('patList', { x: (a.rsp - 100).toFixed(1), rsp: a.rsp.toFixed(1), avg: a.avg.toFixed(1), n: a.n, in: d.sh.in });
+    q = t('qList', { x: (a.rsp - 100).toFixed(1), r });
+  }
+  return Object.assign(d, { type, pat, q, a });
+}
 function renderVerdict(infos) {
-  const ds = infos.filter(x => x.m && x.cs).map(diag).filter(Boolean).sort((a, b) => b.sh.above - a.sh.above || b.x.zst.n - a.x.zst.n);
-  const actL = ds.filter(d => d.tier === 'act'), watchL = ds.filter(d => d.tier === 'watch'), okL = ds.filter(d => d.sh.in >= 50);
+  const ds = infos.filter(x => x.m && x.cs).map(strat).filter(Boolean);
+  const pricey = ds.filter(d => stratTag(d) === 'pricey').sort((a, b) => b.sh.above - a.sh.above);
+  const within = ds.filter(d => stratTag(d) === 'within');
+  const ord = { promo: 0, specific: 1, list: 2 };
+  const list = ds.filter(d => d.type).sort((a, b) => ord[a.type] - ord[b.type] || (a.type === 'list' ? b.a.rsp - a.a.rsp : b.sh.above - a.sh.above));
   const names = L => L.map(d => esc(d.x.r) + ' ' + esc(d.x.c)).join(', ');
-  let head = actL.length ? t('vHead', { n: actL.length, lanes: names(actL) }) : t('vHeadNone');
-  if (actL.length) { const agg = {}; actL.forEach(d => AB.forEach(k => agg[k] = (agg[k] || 0) + (d.x.zst.reasons[k] || 0))); const top = AB.slice().sort((a, b) => agg[b] - agg[a])[0]; head += ' ' + t('vDriver', { r: esc(t('r_' + top)) }); }
-  const sub = [okL.length ? t('vOk', { n: okL.length }) : '', watchL.length ? t('vWatchLine', { lanes: names(watchL) }) : ''].filter(Boolean).join(' ');
-  const card = d => `<div class="v-card ${d.tier}"><div class="v-top"><span class="vtag ${d.tier}">${esc(t(d.tier === 'act' ? 'tagAct' : 'tagWatch'))}</span><b>${laneLabel(d.x.l)}</b> <span class="hint">vs</span> ${brandTag(d.x.cp.brand, COMP)}${fbTag(d.x.cp)}
+  const by = ty => list.filter(d => d.type === ty);
+  let head = pricey.length ? t('vHead2', { n: pricey.length, lanes: names(pricey) }) : t('vHeadNone2');
+  const parts = [];
+  if (by('promo').length) parts.push(t('vPromo', { lanes: names(by('promo')) }));
+  if (by('specific').length) parts.push(t('vSpecific', { lanes: names(by('specific')) }));
+  if (by('list').length) { const xs = by('list').map(d => d.a.rsp - 100); parts.push(t('vList', { lanes: names(by('list')), lo: Math.min(...xs).toFixed(0), hi: Math.max(...xs).toFixed(0) })); }
+  const card = d => `<div class="v-card t-${d.type}"><div class="v-top">${tagChip(d)}<b>${laneLabel(d.x.l)}</b> <span class="hint">vs</span> ${brandTag(d.x.cp.brand, COMP)}${fbTag(d.x.cp)}${fewTag(d.a)}
       <span class="zbar" title="${d.sh.in}/${d.sh.above}/${d.sh.below}"><i class="in" style="width:${d.sh.in}%"></i><i class="above" style="width:${d.sh.above}%"></i><i class="below" style="width:${d.sh.below}%"></i></span></div>
-    <div class="v-head">${laneHead(d)}</div>
-    <div class="v-row"><span class="v-k">${esc(t('why'))}</span><span>${cap(d.why.join('; '))}${t('dot')}</span></div>
-    <div class="v-row"><span class="v-k">${esc(t('act'))}</span><span>${d.tier === 'act' ? d.acts.join(' ') : esc(t('watchNote'))}</span></div></div>`;
-  const list = actL.concat(watchL);
+    <div class="v-head">${esc(t('type_' + d.type))} · ${laneHead(d)}</div>
+    <div class="v-row"><span class="v-k">${esc(t('pattern'))}</span><span>${d.pat}</span></div>
+    <div class="v-row"><span class="v-k">${esc(t('stratQ'))}</span><span class="v-q">${d.q}</span></div></div>`;
   $('verdict').innerHTML = `<h2 class="sec">${esc(t('secVerdict'))}</h2><p class="sec-sub">${esc(t('verdictSub', { from: fmtD(st.from), to: fmtD(st.to), pack: t('pack_' + st.pack) }))}</p>
-    <p class="v-lead">${head}</p><p class="v-band">${esc(t('vBandNote'))}</p>
-    ${list.length ? `<h3 class="v-h3">${esc(t('vActions'))}</h3><div class="v-list">${list.map(card).join('')}</div>` : ''}
-    ${sub ? `<p class="v-lead2">${sub}</p>` : ''}
-    <p class="v-rule">${esc(t('vRule'))}</p>`;
+    <p class="v-lead">${head}</p>${parts.length ? `<ul class="v-split">${parts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+    <p class="v-band">${esc(t('vBandNote'))}</p>
+    ${list.length ? `<h3 class="v-h3">${esc(t('vTakeaways'))}</h3><div class="v-list">${list.map(card).join('')}</div>` : ''}
+    ${within.length ? `<p class="v-lead2">${t('vOk', { n: within.length })}</p>` : ''}
+    <p class="v-online">${esc(t('vOnline'))}</p>
+    <p class="v-rule">${esc(t('vRule2'))}</p>`;
+}
+// ---------- v7: weekly index chart ----------
+function weeklyChart(l, m, cs, band, main) {
+  const zs = classifyDays(m, cs, band); if (!zs.length) return '';
+  const dow = new Date(st.from).getUTCDay(), w0 = st.from - ((dow + 6) % 7) * DAY;
+  const wk = [];
+  for (let s = w0; s <= st.to; s += 7 * DAY) {
+    const ds = zs.filter(z => z.d >= s && z.d < s + 7 * DAY && z.i != null);
+    if (!ds.length) { wk.push({ s, v: null }); continue; }
+    const v = meanOf(ds.map(z => z.i)), cls = band ? (v > band.hi ? 'above' : v < band.lo ? 'below' : 'in') : 'in';
+    const rs = {}; ds.filter(z => z.cls === cls && z.reason).forEach(z => rs[z.reason] = (rs[z.reason] || 0) + 1);
+    const top = Object.keys(rs).sort((a, b) => rs[b] - rs[a])[0];
+    wk.push({ s, v, cls, top, n: ds.length, um: meanOf(ds.map(z => z.um)), uc: meanOf(ds.map(z => z.uc)), mc: ds.filter(z => z.mc).length, cc: ds.filter(z => z.cc).length });
+  }
+  const vals = wk.filter(w => w.v != null).map(w => w.v); if (!vals.length) return '';
+  const lo = Math.floor(Math.min(...vals, band ? band.lo - 4 : 95) - 2), hi = Math.ceil(Math.max(...vals, band ? band.hi + 4 : 105) + 2);
+  const Wd = 760, H = 230, L = 38, R = 10, T = 10, B = 26, xs = (Wd - L - R) / Math.max(1, wk.length);
+  const X = i => L + (i + 0.5) * xs, Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let svg = `<svg viewBox="0 0 ${Wd} ${H}" class="wk">`;
+  for (let g = Math.ceil(lo / 5) * 5; g <= hi; g += 5) svg += `<line x1="${L}" x2="${Wd - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="#eef1f5"/><text x="${L - 6}" y="${Y(g) + 4}" text-anchor="end" font-size="11" fill="#8a94a6">${g}</text>`;
+  wk.forEach((w, i) => { if (w.v != null && w.cls !== 'in') svg += `<rect x="${L + i * xs}" y="${T}" width="${xs}" height="${H - T - B}" fill="${w.cls === 'above' ? 'rgba(214,69,69,.10)' : 'rgba(61,123,224,.10)'}"/>`; });
+  if (band) svg += `<rect x="${L}" y="${Y(band.hi)}" width="${Wd - L - R}" height="${Y(band.lo) - Y(band.hi)}" fill="rgba(46,157,91,.16)"/><text x="${L + 6}" y="${Y(band.lo) - 5}" text-anchor="start" font-size="11" fill="#2e7d4f" opacity=".9">${esc(t('bandProv'))} ${band.lo}–${band.hi}</text>`;
+  svg += `<line x1="${L}" x2="${Wd - R}" y1="${Y(100)}" y2="${Y(100)}" stroke="#9aa3b2" stroke-dasharray="4 4"/>`;
+  let path = '', pen = false; wk.forEach((w, i) => { if (w.v == null) { pen = false; return; } path += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(w.v).toFixed(1) + ' '; pen = true; });
+  svg += `<path d="${path}" fill="none" stroke="#1d2433" stroke-width="2"/>`;
+  let lastM = -1; wk.forEach((w, i) => { const dt = new Date(w.s + 3 * DAY); const mo = dt.getUTCMonth(); if (mo !== lastM) { lastM = mo; svg += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8a94a6">${fmtM(w.s + 3 * DAY)}</text>`; } });
+  wk.forEach((w, i) => { if (w.v == null) return;
+    const col = w.cls === 'above' ? '#d64545' : w.cls === 'below' ? '#3d7be0' : '#2e9d5b', rr = w.cls === 'in' ? 3 : 5;
+    const tip = `<b>${fmtD(w.s)} – ${fmtD(w.s + 6 * DAY)}</b><br>${esc(t('wkAvg'))}: ${w.v.toFixed(1)}${band ? ` · ${esc(t('tipBand'))} ${band.lo}–${band.hi}` : ''}<br>Malee ฿${w.um.toFixed(2)} · ${esc(main)} ฿${w.uc.toFixed(2)} (${esc(t('wkPerBottle'))})<br>${esc(t('wkCuts', { m: w.mc, c: w.cc, n: w.n, b: main }))}${w.cls !== 'in' ? `<br><b>${esc(t(w.cls === 'above' ? 'zAbove' : 'zBelow'))}</b>${w.top ? ' – ' + esc(t('r_' + w.top)) : ''}` : ''}`;
+    svg += `<circle cx="${X(i)}" cy="${Y(w.v)}" r="${rr}" fill="${col}" stroke="#fff" stroke-width="1.5" data-tip="${esc(tip)}"/>`; });
+  svg += `</svg>`;
+  const nA = wk.filter(w => w.cls === 'above').length, nB = wk.filter(w => w.cls === 'below').length, nN = vals.length;
+  const rc = {}; wk.filter(w => w.cls === 'above' && w.top).forEach(w => rc[w.top] = (rc[w.top] || 0) + 1); const topA = Object.keys(rc).sort((a, b) => rc[b] - rc[a])[0];
+  const sum = t('wkSum', { a: nA, b: nB, n: nN }) + (topA ? ' ' + t('wkSumR', { r: esc(t('r_' + topA)) }) : '');
+  return `<div class="hint wk-sum">${sum}</div>${svg}`;
+}
+// ---------- v7: mechanic summary per brand ----------
+function mechSummary(ws, brands) {
+  return brands.map(b => {
+    const bw = ws.filter(w => w.brand === b), all = new Set(), per = {}, raw = {};
+    bw.forEach(w => { for (let d = Math.max(w.s, st.from); d <= Math.min(w.e, st.to); d += DAY) { const k = w.retailer + '|' + w.channel + '|' + d; all.add(k); (per[w.mechanic_key] = per[w.mechanic_key] || new Set()).add(k); }
+      (raw[w.mechanic_key] = raw[w.mechanic_key] || []).push(w.mechanic_raw); });
+    if (!all.size) return null;
+    const ks = Object.keys(per).sort((a, c) => per[c].size - per[a].size);
+    const top = ks.filter((k, i) => i === 0 || (i < 3 && per[k].size / all.size >= 0.2));
+    const lab = k => { const r = mode(raw[k]); return esc(ml(k)) + (r && r !== ml(k) && !/xx/i.test(r) ? ` <span class="hint">(${esc(r)})</span>` : ''); };
+    return { b, n: all.size, items: top.map(k => ({ k, p: Math.round(per[k].size / all.size * 100), lab: lab(k) })) };
+  }).filter(Boolean);
 }
 
 function renderVersus(infos) {
@@ -342,12 +477,9 @@ function renderOverview() {
   const allIx = withM.flatMap(x => x.ix);
   const avgI = allIx.length ? allIx.reduce((a, x) => a + x.i, 0) / allIx.length : null;
   const card = (lbl, mv, cv, noteK) => `<div class="stat"><div class="lbl">${esc(t(lbl))}</div><div class="num"><span class="m">${mv}</span></div><div class="vs">${esc(t('vs'))} ${esc(t('comp'))}: <b>${cv}</b></div><div class="note">${esc(t(noteK))}</div></div>`;
-  $('kpiSub').textContent = t('kpiSub', { from: fmtD(st.from), to: fmtD(st.to), pack: t('pack_' + st.pack), n: withM.length });
   renderVerdict(infos);
   renderVersus(infos);
-  $('kpis').innerHTML = card('kPromoDays', pct(am.pd), pct(ac.pd), 'kPromoDaysNote') + card('kDepth', pct(am.depth, 1), pct(ac.depth, 1), 'kDepthNote') +
-    card('kWindows', mW.length, cW.length, 'kWindowsNote') + card('kMech', esc(ml(mode(mW.map(w => w.mechanic_key))) || t('na')), esc(ml(mode(cW.map(w => w.mechanic_key))) || t('na')), 'kMechNote') +
-    `<div class="stat"><div class="lbl">${esc(t('kIndex'))}</div><div class="num"><span class="idxchip ${avgI == null ? '' : avgI >= 105 ? 'red' : avgI <= 95 ? 'green' : 'amber'}">${avgI == null ? t('na') : avgI.toFixed(1)}</span></div><div class="vs">${esc(nt(allIx.length, 'days'))}</div><div class="note">${esc(t('kIndexNote'))}</div></div>`;
+  renderScorecard(infos);
   // alerts: one line per lane (action), plus grouped data-coverage notes
   const act = [], stale = [], noM = [];
   const extract = parse(D.meta.extract_date);
@@ -425,7 +557,6 @@ function laneBullets(r, c, main, m, cs, band) {
   else {
     out.push(t('bInBand', { p: d.sh.in + '%', n: zst.n, c: esc(main), lo: band.lo, hi: band.hi }) + ' ' + t('zAbove') + ' ' + d.sh.above + '% · ' + t('zBelow') + ' ' + d.sh.below + '%.');
     d.why.forEach(w => out.push(cap(w) + t('dot')));
-    if (d.acts.length && d.tier !== 'ok') out.push(`<b>${esc(t('act'))}:</b> ` + d.acts.join(' '));
     if (zst.below) { const tp = BE.map(k => [k, zst.reasons[k] || 0]).sort((a, b) => b[1] - a[1])[0]; out.push(t('bTooCheap', { p: d.sh.below + '%', r: esc(t('r_' + tp[0])), rp: d.sh.r[tp[0]] + '%' })); }
     if (!zst.above && !zst.below) out.push(t('bNeverOut'));
   }
@@ -455,7 +586,7 @@ function renderCalendar() {
       const zs = classifyDays(m, cs, band);
       zones = zoneRuns(zs).map(run => { const x0 = X(run.s), wd = X(run.e + DAY) - x0; return `<div class="zone" style="left:${x0}%;width:${wd}%;background:${zoneBg(run)}" data-tip="${esc(runTip(run, band, main))}"></div>`; }).join('');
       const zst = zoneStats(zs), dd = diag({ r, c, cp: { brand: main }, m, cs, band, zs, zst, ms: sStats(m), cst: sStats(cs) });
-      summary = (dd ? `<div class="lane-head">${dd.tier !== 'ok' ? `<span class="vtag ${dd.tier}">${esc(t(dd.tier === 'act' ? 'tagAct' : 'tagWatch'))}</span> ` : ''}${laneHead(dd)}</div>` : '') + zSummary(zst);
+      summary = (dd ? `<div class="lane-head">${tagChip(dd)} ${laneHead(dd)}</div>` : '') + zSummary(zst);
     } else summary = `<span class="zchip none">${esc(t('zNone'))}</span> <span class="hint">${esc(m ? t('zNoMain') : t('aNoMaleeList'))}</span>`;
     const others = st.lanes === 'all' ? [...new Set(brandsAt(l, st.pack))].filter(b => b !== 'Malee' && b !== main).sort((a, z) => a.localeCompare(z)) : [];
     const axis = `<div class="axis"><div></div><div class="axis-track">${ticks(st.from, st.to).map(mm => `<span style="left:${X(mm)}%">${fmtM(mm)}</span>`).join('')}</div></div>`;
@@ -502,21 +633,13 @@ function renderPrice() {
   const lanes = lanesWithPack();
   const html = lanes.map(l => {
     const [r, c] = l.split('|'); const m = getS(r, c, 'Malee', st.pack), cp = compFor(l), cs = cp.ok ? getS(r, c, cp.brand, st.pack) : null;
-    if (!m && !cs) return '';
-    const band = cs && m ? bandFor(r, c, st.pack, cp.brand) : null; const zs = cs && m ? classifyDays(m, cs, band) : null;
-    const pts = []; for (let d = st.from; d <= st.to; d += DAY) {
-      const g = s => { if (!s) return null; const i = Math.round((d - s.sd) / DAY); if (i < 0 || i >= s.u.length) return null; const u = st.tourist ? s.ut[i] : s.u[i]; return u == null ? null : u / 10; };
-      const pm = g(m), pc = g(cs); pts.push({ d, m: pm, c: pc, i: pm != null && pc != null ? pm / pc * 100 : null, blo: band && pc != null ? pc * band.lo / 100 : null, bhi: band && pc != null ? pc * band.hi / 100 : null });
-    }
-    const keys = [{ k: 'm', col: MALEE, name: 'Malee' }]; if (cs) keys.push({ k: 'c', col: COMP, name: cp.brand });
-    const nIx = pts.filter(p => p.i != null).length;
-    const avg = nIx ? pts.reduce((a, p) => a + (p.i || 0), 0) / nIx : null;
-    return `<div class="chart"><div class="chart-title"><span>${laneLabel(l)}</span><span class="legend"><span>${brandTag('Malee', MALEE)}</span><span>${cs ? brandTag(cp.brand, COMP) : (cp.brand ? esc(cp.brand) + ' ' : '') + nsFlag(cp.why)}</span></span></div>
-      <div class="hint">${esc(t('perML'))}${band ? ' · ' + esc(t('bahtBandNote')) : ''}</div>${lineChart(pts, keys, { h: 180, dec: 2, area: band ? ['blo', 'bhi'] : null })}
-      <div class="hint">${esc(t('index'))}${band ? ' · ' + bandChip(band) : ''}${avg != null ? ` · ${esc(t('kIndex'))} <b class="idxchip ${avg >= 105 ? 'red' : avg <= 95 ? 'green' : 'amber'}">${avg.toFixed(1)}</b> (${esc(nt(nIx, 'days'))})` : ''}</div>
-      ${cs && m ? lineChart(pts, [{ k: 'i', col: '#1d2433', name: t('index') }], { h: 130, ref: 100, dec: 0, band, zones: zs }) : `<div class="empty">${esc(t('noPrice'))}</div>`}</div>`;
+    if (!m) return '';
+    const band = cs ? bandFor(r, c, st.pack, cp.brand) : null;
+    const body = cs ? weeklyChart(l, m, cs, band, cp.brand) : '';
+    return `<div class="chart wide"><div class="chart-title"><span>${laneLabel(l)} <span class="hint">vs</span> ${cs ? brandTag(cp.brand, COMP) + fbTag(cp) : (cp.brand ? esc(cp.brand) + ' ' : '') + nsFlag(cp.why)}</span>${band ? bandChip(band) : ''}</div>
+      ${body || `<div class="empty">${esc(t('noPrice'))}</div>`}</div>`;
   }).join('');
-  $('priceCharts').innerHTML = html || `<div class="empty">${esc(t('noPrice'))}</div>`;
+  $('priceCharts').innerHTML = (html ? `<div class="legend wk-legend"><span><i style="background:rgba(46,157,91,.35)"></i>${esc(t('bandProv'))}</span><span><i style="background:#1d2433;height:3px"></i>${esc(t('wkLine'))}</span><span><i style="background:#d64545;border-radius:50%"></i>${esc(t('wkAbove'))}</span><span><i style="background:#3d7be0;border-radius:50%"></i>${esc(t('wkBelow'))}</span><span><i style="background:#9aa3b2;height:2px"></i>${esc(t('wkParity'))}</span></div>` : '') + (html || `<div class="empty">${esc(t('noPrice'))}</div>`);
 }
 
 // ---------- mix & depth ----------
@@ -526,7 +649,7 @@ function renderMix() {
   const rank = b => b === 'Malee' ? 0 : compBrands.has(b) ? 1 : 2;
   const brands = [...new Set(ws.map(w => w.brand))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   const keys = Object.keys(MECH_COLORS).filter(k => ws.some(w => w.mechanic_key === k));
-  const rows = brands.map(b => { const bw = ws.filter(w => w.brand === b); const segs = keys.map(k => { const n = bw.filter(w => w.mechanic_key === k).length; return n ? `<span style="width:${n / bw.length * 100}%;background:${MECH_COLORS[k]}" data-tip="${esc(`<b>${b}</b><br>${ml(k)}: ${n} (${(n / bw.length * 100).toFixed(0)}%)`)}"></span>` : ''; }).join('');
+  const rows = brands.map(b => { const bw = ws.filter(w => w.brand === b); const cnts = keys.map(k => bw.filter(w => w.mechanic_key === k).length), big = Math.max(...cnts); const segs = keys.map((k, i) => { const n = cnts[i]; if (!n) return ''; const p = Math.round(n / bw.length * 100); const lab = n === big ? `<em class="ml big">${p}% ${esc(ml(k))}</em>` : p >= 20 ? `<em class="ml">${p}%<i class="nm"> ${esc(ml(k))}</i></em>` : ''; return `<span style="width:${n / bw.length * 100}%;background:${MECH_COLORS[k]}" data-tip="${esc(`<b>${b}</b><br>${ml(k)}: ${n} (${p}%)`)}">${lab}</span>`; }).join('');
     return `<div class="mix-row"><div>${brandTag(b, b === 'Malee' ? MALEE : compBrands.has(b) ? COMP : '#b4bcc8')}</div><div class="mix-bar">${segs}</div><div class="hint">${esc(nt(bw.length, 'windowsN'))}</div></div>`; }).join('');
   $('mix').innerHTML = (rows || `<div class="empty">${esc(t('noPrice'))}</div>`) + `<div class="legend" style="margin-top:8px">${keys.map(k => `<span><i style="background:${MECH_COLORS[k]}"></i>${esc(ml(k))}</span>`).join('')}</div>`;
   // depth histogram: Malee vs the competitor(s) in use
