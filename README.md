@@ -63,3 +63,26 @@ Adding 330 / 350 ml later: widen the size filter in the ETL; every record alread
 ## v7.1
 - Mechanic mix: removed the written per-brand summary. Labels now sit on the bars: the biggest mechanic shows "NN% Name", and other mechanics at ≥20% get a smaller label. On phones the smaller labels show the % only. EN+TH.
 - Data & method: added EN+TH sections on the price-cut definition and best match, the strategic takeaway tags and problem types, the scorecard vs the average competitor (metrics, G/A/R cut-offs and direction, "few competitors" tag), the weekly index line, and the mechanic-mix labels.
+
+## v7.2
+- Retailer logos (assets/logos/*.png, 64 px high, transparent PNG) next to retailer names in strategic takeaway cards, alerts, scorecard rows, lane table, calendar lanes, price & index charts, anomaly/data tables, and beside the Retailer filter. A text badge (first letters) shows automatically if a logo file fails to load.
+- Switching tabs now scrolls to the top of the page.
+
+### Logo sources (retrieved 30 Nov 2026)
+| Retailer in file | Logo | Source |
+|---|---|---|
+| Tops, Tops Daily | Tops | Official: https://www.tops.co.th/images/svg/logo/tops.svg (no separate Tops Daily logo found; Tops logo reused) |
+| Lotus's, Lotus's Go Fresh | Lotus's | Official: https://o2o-static.lotuss.com/media/logo/lotus-logo-header.svg (white wordmark, placed on Lotus's site header teal #00AEA7; Go Fresh uses the Lotus's logo) |
+| 7-Eleven (CPALL) | 7-Eleven | Official: https://www.7eleven.co.th/static/imgs/711-logo-2026.svg |
+| Makro | makro | Official: https://www.makro.co.th/makro-2023/th/assets/logo-no-bg.webp |
+| CJ Express | CJ MORE | Official: https://www.cjmore.co.th/img/logo.svg (cjexpress.co.th now redirects to CJ MORE) |
+| The Mall | The Mall Lifestore | Official: https://themalllifestore.com/img/design/site-logo.svg (themall.co.th redirects here) |
+| Foodland | Foodland | Official: https://www.foodland.co.th/img/logo.png |
+| CFW (Central Food Wholesale) | GO Wholesale | Official: https://www.gowholesale.co.th/logo@2x.webp |
+| PT | PT (PTG Energy) | Official: https://www.ptgenergy.co.th/images/logo.png |
+| Big C | Big C | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Big_C_Logo.svg (bigc.co.th blocked automated access with a Cloudflare check) |
+| Big C Mini | Big C mini | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Big_C_mini_logo.webp (same reason) |
+| Villa | Villa Market | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Villa_Market_Logo.svg (villamarket.com refused connections) |
+| Max Valu | MaxValu | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:MaxValu_logo_(2nd).svg (maxvalu.co.th unreachable; aeonthailand.co.th shows no MaxValu logo) |
+| Jiffy | Jiffy | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Jiffy_Logo.svg (official pttrm.com has no logo file) |
+Logos are trademarks of their owners and are used only to identify retailers in this internal analysis.
