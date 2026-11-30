@@ -1,5 +1,5 @@
 window.I18N = {
-en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(+{n} change(s) earlier)',pkStable:'No RSP change in the selected dates',pkNoRsp:'No RSP in the selected dates',pkNoShot:'No packshot',pkTip:'Latest clean RSP (regular shelf price, anomalies excluded) within the selected dates, per bottle and per 100 ml', secMixSub2:'Share of promo windows by mechanic in the selected retailers and dates. The biggest mechanic per brand is labelled; others at 20% or more get a smaller label.',
+en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(earlier changes: {n})',pkStable:'No RSP change in the selected dates',pkNoRsp:'No RSP in the selected dates',pkNoShot:'No packshot',pkTip:'Latest clean RSP (regular shelf price, anomalies excluded) within the selected dates, per bottle and per 100 ml', secMixSub2:'Share of promo windows by mechanic in the selected retailers and dates. The biggest mechanic per brand is labelled; others at 20% or more get a smaller label.',
  vTakeaways:'Strategic takeaways', vHead2:'Over the selected 12 months, Malee was pricier than target most of the year in {n} lane(s): {lanes}.', vHeadNone2:'No lane was pricier than target for most of the selected period.',
  vPromo:'<b>Promo problem</b> (list price at parity; competitors cut price more often or deeper): {lanes}.', vSpecific:'<b>Competitor-specific gap</b> (pricier mainly vs the main competitor, not the wider field): {lanes}.',
  vList:'<b>List-price problem</b> (mostly within target, but a {lo}–{hi}% list premium over the average competitor): {lanes}.',
@@ -37,7 +37,7 @@ en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(+{n
  whyCompPromo:'{c} cut price while Malee didn\'t on {p}% of days ({c} cut price on {cp} of days vs Malee {mp})', whyMech:'; mostly {m} at ฿{u}/bottle',
  whyShallow:'when both cut price, Malee\'s cut was shallower on {p}% of days (average cut Malee {md} vs {c} {cd})',
  whyListUp:'regular-price gap on {p}% of days: Malee\'s list price rose ฿{a}→฿{b} while {c} stayed at ฿{cb}',
- whyListChg:'regular-price gap on {p}% of days: Malee list ฿{a}→฿{b}, {c} ฿{ca}→฿{cb}', whyList:'regular-price gap on {p}% of days: Malee list ฿{b} vs {c} ฿{cb}',
+ whyListChg:'regular-price gap on {p}% of days: Malee list ฿{a}→฿{b}, {c} ฿{ca}→฿{cb}', whyList:'regular-price gap on {p}% of days: Malee list ฿{b} เทียบ {c} ฿{cb}',
  whyMShallow:'Malee\'s own price cuts were not deep enough on {p}% of days',
  actCompPromo:'Cut Malee\'s price when {c} does: within target needs ≤ ฿{x}/bottle when {c} is at ฿{u}.',
  actShallow:'Deepen Malee\'s cut when both cut price: ≤ ฿{x}/bottle against {c} at ฿{u}.',
@@ -83,11 +83,11 @@ en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(+{n
  vs:'vs', comp:'competitor', malee:'Malee',
  thLane:'Retailer · channel', thComp:'Competitor', thWhy:'Calendar match', thPD:'Price-cut days M / C', thDepth:'Depth M / C', thWin:'Windows M / C', thMech:'Top mechanic M / C', thIdx:'Avg index', thDays:'Comparable days', thStatus:'Read',
  notSold:'Not sold here', notSoldTip:'No record of this brand and pack at this retailer in the file', noMatchPack:'No matching pack', noComp:'No competitor in file',
- jacTip:'Jaccard overlap of price-cut days, {w}: {j} ({s} shared day(s))', w12:'last 12 months of the file', wAll:'full history (no overlap in last 12 months)',
+ jacTip:'Jaccard overlap of price-cut days, {w}: {j} (shared days: {s})', w12:'last 12 months of the file', wAll:'full history (no overlap in last 12 months)',
  stDeeper:'Competitor deeper', stMore:'Competitor cuts price more often', stDearer:'Malee dearer', stCheaper:'Malee cheaper', stOk:'Even', stNoData:'No comparable days',
  aDeeper:'{c} cut {cd} on average vs Malee {md} ({d} pts deeper).', aMore:'{c} cut price on {cp} of days vs Malee {mp}.', aDearer:'Malee averaged index {i}: dearer than {c} per 100 ml on comparable days.',
- aStale:'Last Malee record ends {d}; later days have no price (carry-forward limit {n} day(s)).', aNoMalee:'No Malee record for this pack here, but {n} competitor brand(s) are present.', aTourist:'{n} tourist-only deal(s) in range. Excluded from the index unless you tick "Include tourist deals".',
- aNone:'No alerts for this selection.', moreAlerts:'Show {n} more alert(s)', aCoverage:'Data coverage', aStaleList:'Malee price runs out before the end of the dates (last record + {n}-day carry-forward). Last priced day:', aNoMaleeList:'No Malee record for this pack here; competitors only:',
+ aStale:'Last Malee record ends {d}; later days have no price (carry-forward limit {n} day(s)).', aNoMalee:'No Malee record for this pack here, but competitor brands are present: {n}.', aTourist:'Tourist-only deals in range: {n}. Excluded from the index unless you tick "Include tourist deals".',
+ aNone:'No alerts for this selection.', moreAlerts:'Show more alerts ({n})', aCoverage:'Data coverage', aStaleList:'Malee price runs out before the end of the dates (last record + {n}-day carry-forward). Last priced day:', aNoMaleeList:'No Malee record for this pack here; competitors only:',
  secCal:'Promo calendar', secCalSub:'Each block is a promo window that actually ran, coloured by mechanic and labelled with its depth. Dashed purple outline = tourist-only.',
  secPrice:'Daily price per 100 ml and price index', secPriceSub:'Price-cut price on price-cut days, last sensible RSP on other days. Index is drawn only on days where both brands have a price for the same pack.',
  perML:'฿ per 100 ml', index:'Price index', noPrice:'No comparable prices in this range.',
@@ -115,7 +115,7 @@ th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่
  tag_pricey:'แพงกว่าเป้าหมายเกือบทั้งปี', tag_within:'ส่วนใหญ่อยู่ในกรอบเป้าหมาย', tag_mixed:'ผสมตลอดปี',
  type_promo:'ปัญหาด้านโปรโมชั่น', type_specific:'ช่องว่างเฉพาะคู่แข่งรายเดียว', type_list:'ปัญหาราคาป้าย', pattern:'รูปแบบ', stratQ:'คำถามเชิงกลยุทธ์',
  patPromo:'ราคาป้ายใกล้เคียงค่าเฉลี่ยคู่แข่ง (ดัชนีราคาปกติ {rsp}) แต่ {c} ลดราคา {cp} ของวัน มะลิ {mp} มะลิจึงแพงกว่าเป้าหมาย {p}% ของวัน',
- patDeeper:'ส่วนลดของคู่แข่งยังลึกกว่าโดยเฉลี่ย ({cd} vs มะลิ {md})', patMech:'{c} ใช้ {m} เป็นหลัก (ประมาณ ฿{u}/ขวด)',
+ patDeeper:'ส่วนลดของคู่แข่งยังลึกกว่าโดยเฉลี่ย ({cd} เทียบ มะลิ {md})', patMech:'{c} ใช้ {m} เป็นหลัก (ประมาณ ฿{u}/ขวด)',
  patSpecific:'แพงกว่าเป้าหมาย {p}% ของวันเมื่อเทียบ {c} แต่เพียง {pa}% เมื่อเทียบค่าเฉลี่ยคู่แข่ง {n} ราย',
  patList:'ราคาปกติของมะลิสูงกว่าค่าเฉลี่ยคู่แข่ง {n} ราย {x}% (ดัชนีราคาปกติ {rsp}; รวมโปรฯ {avg}) ที่ดู "อยู่ในกรอบเป้าหมาย" {in}% ของวันเป็นเพราะกรอบอิงจากส่วนต่างปกติของมะลิเอง',
  qFreq:'มะลิควรจัดลดราคาให้ถี่เท่า {c} ที่ {r} หรือยอมแพงกว่าในวันที่ {c} ลดราคา?',
@@ -142,16 +142,16 @@ th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่
  vActions:'ข้อเสนอแนะ', vRule:'ลงมือ = แพงกว่าเป้าหมาย ≥50% ของวันที่เทียบได้ · เฝ้าดู = 35–49% · ปัดเศษแบบเศษเหลือมากสุด ทุกห้าง-ช่องทางรวมได้ 100% · ไม่ได้ถ่วงน้ำหนักตามยอดขาย',
  tagAct:'ลงมือ', tagWatch:'เฝ้าดู', laneHead:'แพงกว่าเป้าหมาย {p}% ของวัน เทียบ {c} สาเหตุหลัก: {r}', laneHeadOk:'อยู่ในกรอบเป้าหมาย {p}% ของวัน เทียบ {c}',
  whyCompPromo:'{c} ลดราคาขณะที่มะลิไม่ลด {p}% ของวัน ({c} ลดราคา {cp} ของวัน มะลิ {mp})', whyMech:' ส่วนใหญ่เป็น {m} ที่ ฿{u}/ขวด',
- whyShallow:'เมื่อลดราคาทั้งคู่ มะลิลดน้อยกว่า {p}% ของวัน (ส่วนลดเฉลี่ย มะลิ {md} vs {c} {cd})',
+ whyShallow:'เมื่อลดราคาทั้งคู่ มะลิลดน้อยกว่า {p}% ของวัน (ส่วนลดเฉลี่ย มะลิ {md} เทียบ {c} {cd})',
  whyListUp:'ช่องว่างราคาปกติ {p}% ของวัน: ราคาป้ายมะลิขึ้นจาก ฿{a}→฿{b} ขณะที่ {c} คงที่ ฿{cb}',
- whyListChg:'ช่องว่างราคาปกติ {p}% ของวัน: ราคาป้ายมะลิ ฿{a}→฿{b}, {c} ฿{ca}→฿{cb}', whyList:'ช่องว่างราคาปกติ {p}% ของวัน: ราคาป้ายมะลิ ฿{b} vs {c} ฿{cb}',
+ whyListChg:'ช่องว่างราคาปกติ {p}% ของวัน: ราคาป้ายมะลิ ฿{a}→฿{b}, {c} ฿{ca}→฿{cb}', whyList:'ช่องว่างราคาปกติ {p}% ของวัน: ราคาป้ายมะลิ ฿{b} เทียบ {c} ฿{cb}',
  whyMShallow:'การลดราคาของมะลิเองยังไม่ลึกพอ {p}% ของวัน',
  actCompPromo:'ลดราคามะลิในช่วงเดียวกับ {c}: ต้องไม่เกิน ฿{x}/ขวด เมื่อ {c} ขาย ฿{u} จึงจะอยู่ในกรอบเป้าหมาย',
  actShallow:'ลดราคามะลิให้ลึกขึ้นเมื่อลดราคาพร้อมกัน: ไม่เกิน ฿{x}/ขวด เทียบ {c} ที่ ฿{u}',
  actList:'ทบทวนราคาป้ายมะลิ ฿{b} เทียบ {c} ฿{cb}: ต้องไม่เกิน ฿{x}/ขวด จึงจะอยู่ในกรอบ (หรือปรับเป้าหมายใหม่หากตั้งใจขึ้นราคา)',
  actMShallow:'ลดราคามะลิให้ลึกขึ้นเป็นไม่เกิน ฿{x}/ขวด', watchNote:'ติดตามต่อ ยังไม่ต้องปรับ',
  why:'สาเหตุ', act:'สิ่งที่ควรทำ', thReason:'สาเหตุหลัก (วันที่แพงกว่าเป้า)',
- limitsTag:'ข้อจำกัด', limits:'รสชาติติดป้าย "All" (เขียว + ขาวรวมกัน) · ข้อมูลสิ้นสุด 8 ต.ค. 2026 · ราคานอกช่วงโปรฯ เป็นค่าประมาณ (ใช้ RSP ล่าสุดต่อ) · กรอบเป้าหมายเป็นค่าชั่วคราว · ไม่มีข้อมูลยอดขาย จึงไม่ได้ถ่วงน้ำหนักวันตามยอดขาย',
+ limitsTag:'ข้อจำกัด', limits:'รสชาติติดป้ายรวมทุกรสชาติ (เขียว + ขาวรวมกัน) · ข้อมูลสิ้นสุด 8 ต.ค. 2026 · ราคานอกช่วงโปรฯ เป็นค่าประมาณ (ใช้ RSP ล่าสุดต่อ) · กรอบเป้าหมายเป็นค่าชั่วคราว · ไม่มีข้อมูลยอดขาย จึงไม่ได้ถ่วงน้ำหนักวันตามยอดขาย',
  filtersBtn:'ตัวกรอง', filtersAll:'ทุกห้าง', fallbackTag:'สำรอง (ไม่มีวันโปรฯ ซ้อนกัน)', fallbackTip:'ไม่มีวันลดราคาซ้อนกับมะลิใน 12 เดือนล่าสุดที่นี่ จึงใช้คู่แข่งที่มีวันวางขายมากที่สุดในห้าง-ช่องทางนี้ ({d} วัน)',
  topAlerts:'{n} อันดับแรกจาก {m}', dot:'', promoFreq:'วันที่ลดราคา: {c} {cp} มะลิ {mp}', showMoreAlerts:'ดูเพิ่มอีก {n} รายการ',
  wRange:'ช่วงวันที่ที่เลือก {a} – {b}', wAllFb:'ข้อมูลทั้งหมด เพราะช่วงวันที่ที่เลือกมีวันราคาปกติร่วมกันน้อยกว่า 30 วัน',
@@ -173,7 +173,7 @@ th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่
  title:'มะลิ โคโค่ 1000 มล. – วิเคราะห์โปรโมชั่น',
  subtitle:'โปรโมชั่นที่เกิดขึ้นจริงในโมเดิร์นเทรด มะลิเทียบคู่แข่งน้ำมะพร้าว ดัชนีราคา = ราคามะลิ ÷ ราคาคู่แข่ง ต่อ 100 มล. × 100',
  bannerTag:'แหล่งข้อมูล',
- banner:'ข้อมูลย้อนหลังจากไฟล์โปรโมชั่น MT ภายใน สิ้นสุด 8 ต.ค. 2026 (ข้อมูลจริงล่าสุด) ใช้เฉพาะโปรฯ ที่เกิดขึ้นจริง วันที่ไม่มีโปรฯ ใช้ RSP ล่าสุดที่สมเหตุสมผล กรอบดัชนีเป็นค่าชั่วคราว',
+ banner:'ข้อมูลย้อนหลังจากไฟล์โปรโมชั่นช่องทางโมเดิร์นเทรดภายใน สิ้นสุด 8 ต.ค. 2026 (ข้อมูลจริงล่าสุด) ใช้เฉพาะโปรฯ ที่เกิดขึ้นจริง วันที่ไม่มีโปรฯ ใช้ RSP ล่าสุดที่สมเหตุสมผล กรอบดัชนีเป็นค่าชั่วคราว',
  srcNote:'ไฟล์ดึงข้อมูล {d} · {n} แถวโปรฯ',
  tabOverview:'ภาพรวม', tabCalendar:'ปฏิทินโปรโมชั่น', tabPrice:'ราคาและดัชนี', tabMix:'รูปแบบโปรโมชั่น', tabAnom:'ข้อมูลผิดปกติ', tabData:'ข้อมูลและวิธีคำนวณ',
  fRetailer:'ห้าง/ร้านค้า', fChannel:'ช่องทาง', fPack:'แพ็ก', fComp:'คู่แข่งหลัก', fVariant:'สูตร', fMech:'กลไกโปรฯ', fTourist:'รวมดีลนักท่องเที่ยว', fDate:'ช่วงวันที่', all:'ทั้งหมด',
@@ -190,7 +190,7 @@ th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่
  vs:'เทียบ', comp:'คู่แข่ง', malee:'มะลิ',
  thLane:'ห้าง · ช่องทาง', thComp:'คู่แข่ง', thWhy:'ความตรงกันของปฏิทิน', thPD:'วันลดราคา ม. / ค.', thDepth:'ส่วนลด ม. / ค.', thWin:'รอบโปรฯ ม. / ค.', thMech:'กลไกหลัก ม. / ค.', thIdx:'ดัชนีเฉลี่ย', thDays:'วันที่เทียบได้', thStatus:'สรุป',
  notSold:'ไม่มีขายที่นี่', notSoldTip:'ไม่พบข้อมูลแบรนด์และแพ็กนี้ที่ห้างนี้ในไฟล์', noMatchPack:'ไม่มีแพ็กที่เทียบกันได้', noComp:'ไม่มีคู่แข่งในไฟล์',
- jacTip:'ค่าความซ้อนทับ Jaccard ของวันที่ลดราคา ({w}): {j} ({s} วันที่ตรงกัน)', w12:'12 เดือนล่าสุดของไฟล์', wAll:'ข้อมูลทั้งหมด (12 เดือนล่าสุดไม่ซ้อนทับ)',
+ jacTip:'ค่าความซ้อนทับของวันที่ลดราคา ({w}): {j} ({s} วันที่ตรงกัน)', w12:'12 เดือนล่าสุดของไฟล์', wAll:'ข้อมูลทั้งหมด (12 เดือนล่าสุดไม่ซ้อนทับ)',
  stDeeper:'คู่แข่งลดลึกกว่า', stMore:'คู่แข่งลดราคาบ่อยกว่า', stDearer:'มะลิแพงกว่า', stCheaper:'มะลิถูกกว่า', stOk:'ใกล้เคียงกัน', stNoData:'ไม่มีวันที่เทียบได้',
  aDeeper:'{c} ลดเฉลี่ย {cd} เทียบมะลิ {md} (ลึกกว่า {d} จุด)', aMore:'{c} ลดราคา {cp} ของจำนวนวัน เทียบมะลิ {mp}', aDearer:'ดัชนีเฉลี่ยของมะลิ {i}: แพงกว่า {c} ต่อ 100 มล. ในวันที่เทียบได้',
  aStale:'ข้อมูลมะลิล่าสุดสิ้นสุด {d} วันหลังจากนั้นไม่มีราคา (ใช้ราคาเดิมต่อได้ไม่เกิน {n} วัน)', aNoMalee:'ไม่พบข้อมูลมะลิแพ็กนี้ที่นี่ แต่มีคู่แข่ง {n} แบรนด์', aTourist:'มีดีลเฉพาะนักท่องเที่ยว {n} รายการในช่วงนี้ ไม่นำมาคิดดัชนี เว้นแต่จะติ๊ก "รวมดีลนักท่องเที่ยว"',
@@ -200,11 +200,11 @@ th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่
  perML:'บาท ต่อ 100 มล.', index:'ดัชนีราคา', noPrice:'ไม่มีราคาที่เทียบกันได้ในช่วงนี้',
  secMix:'รูปแบบโปรโมชั่น', secMixSub:'สัดส่วนรอบโปรฯ แยกตามกลไก ในห้างและช่วงวันที่เลือก',
  secDepth:'การกระจายของส่วนลด', secDepthSub:'จำนวนรอบโปรฯ แยกตาม % ส่วนลดจาก RSP ไม่รวมกลไกที่ไม่ลดราคาต่อหน่วย (แสตมป์ ของแถม แต้ม)', windowsN:'รอบ',
- secAnom:'ข้อมูลผิดปกติและแถวที่ตัดออก', anomSub:'มี {a} แถว Actual ที่ถูกทำเครื่องหมายและไม่นำไปคิดดัชนีหรือใช้ต่อราคา RSP (ปัญหาวันที่ตัดทั้งแถว ปัญหา RSP หรือราคาตัดเฉพาะค่านั้น) แถวแผนและแถวที่ยกเลิกถูกตัดออกและแสดงเป็นจำนวนเท่านั้น',
+ secAnom:'ข้อมูลผิดปกติและแถวที่ตัดออก', anomSub:'มี {a} แถวที่เกิดขึ้นจริงซึ่งถูกทำเครื่องหมายและไม่นำไปคิดดัชนีหรือใช้ต่อราคา RSP (ปัญหาวันที่ตัดทั้งแถว ปัญหา RSP หรือราคาตัดเฉพาะค่านั้น) แถวแผนและแถวที่ยกเลิกถูกตัดออกและแสดงเป็นจำนวนเท่านั้น',
  exPlan:'แถวแผนที่ตัดออก', exCancel:'แถวยกเลิกที่ตัดออก', exDup:'แถวซ้ำที่รวมแล้ว', exAnom:'แถวที่ผิดปกติ', exAnomNote:'ไม่นำไปคิดดัชนี', exPlanNote:'ไม่แสดง เพราะแผนในอนาคตไม่ใช่ข้อมูลสาธารณะ', exDupNote:'แถวที่เหมือนกันนับเพียงครั้งเดียว', exCancelNote:'โปรฯ ที่ไม่ได้เกิดขึ้นจริง',
  secAnomList:'แถวที่ผิดปกติ', thRow:'แถวในไฟล์', thBrand:'แบรนด์', thPack:'แพ็ก', thStart:'เริ่ม', thEnd:'สิ้นสุด', thMechRaw:'กลไก', thDetail:'รายละเอียด', thRSP:'RSP', thIssue:'ปัญหา', thUsed:'ผลกระทบ',
  effRow:'ตัดทั้งแถว', effRsp:'ไม่ใช้ RSP', effPrice:'ไม่ใช้ราคาโปรฯ',
- secData:'รอบโปรโมชั่น', dataSub:'{n} รอบตรงกับตัวกรอง (Actual วันที่ถูกต้อง รวมแถวซ้ำแล้ว)', search:'ค้นหาห้าง แบรนด์ กลไก…',
+ secData:'รอบโปรโมชั่น', dataSub:'{n} รอบตรงกับตัวกรอง (โปรฯ ที่เกิดขึ้นจริง วันที่ถูกต้อง รวมแถวซ้ำแล้ว)', search:'ค้นหาห้าง แบรนด์ กลไก…',
  dlWin:'ดาวน์โหลด CSV รอบโปรฯ', dlDaily:'ดาวน์โหลด CSV รายวัน',
  thVariant:'สูตร', thPromo:'ราคาโปรฯ', thUnit:'ต่อขวด', thP100:'บาท/100 มล.', thDepthPct:'ส่วนลด', thFlags:'หมายเหตุ',
  fgTourist:'นักท่องเที่ยว', fgImplied:'คำนวณ', fgMember:'สมาชิก', fgAnom:'ผิดปกติ', prev:'‹ ก่อนหน้า', next:'ถัดไป ›', page:'หน้า {p} จาก {n}',
@@ -269,12 +269,12 @@ en:`<h3>Source</h3><ul>
 <h3>Mechanic mix labels</h3><ul>
 <li>Each brand's bar shows its share of promo windows by mechanic. The biggest segment is labelled with its share and name; other mechanics at 20% or more get a smaller label (on phones the smaller labels show the share only; the colour legend names the mechanic).</li></ul>`,
 th:`<h3>แหล่งข้อมูล</h3><ul>
-<li>ไฟล์โปรโมชั่น MT ภายใน ("MT Promotion data Oct 26") วันที่นำเข้าล่าสุด 8 ต.ค. 2026 ไม่มีไฟล์ต้นฉบับอยู่ในเว็บนี้ มีเฉพาะข้อมูลที่ทำความสะอาดแล้วด้านล่าง</li>
-<li>ขอบเขต: Product Group = Coco ขนาด 1000 มล. (ขวดเดี่ยว x2 x3) แถวมะลิที่ระบุ "All" ครอบคลุมทั้งสูตรเขียว (มะพร้าว) และสูตรขาว (น้ำหอม) แถวที่ระบุ Green หรือ Namhom ถือเป็นสินค้าเดียวกัน คู่แข่งคือน้ำมะพร้าวทุกแบรนด์ในไฟล์ขนาด 1000 มล.</li>
-<li>ใช้เฉพาะแถว Status = Actual ที่เริ่มไม่เกิน 30 พ.ย. 2026 ตัดแถว Plan และ Cancel ออก ไม่ใช้คอลัมน์โบรชัวร์ ดิสเพลย์ การลงออเดอร์ ที่อยู่ไฟล์ และหมายเหตุ (ใช้หมายเหตุเพื่อหาดีลนักท่องเที่ยวเท่านั้น)</li>
+<li>ไฟล์โปรโมชั่นช่องทางโมเดิร์นเทรดภายใน (ไฟล์ข้อมูลโปรโมชั่น ต.ค. 26) วันที่นำเข้าล่าสุด 8 ต.ค. 2026 ไม่มีไฟล์ต้นฉบับอยู่ในเว็บนี้ มีเฉพาะข้อมูลที่ทำความสะอาดแล้วด้านล่าง</li>
+<li>ขอบเขต: กลุ่มสินค้าน้ำมะพร้าว ขนาด 1000 มล. (ขวดเดี่ยว แพ็ก 2 และแพ็ก 3) แถวมะลิที่ระบุ "ทุกรสชาติ" ครอบคลุมทั้งสูตรเขียว (มะพร้าว) และสูตรขาว (น้ำหอม) แถวที่ระบุ "เขียว" หรือ "น้ำหอม" ถือเป็นสินค้าเดียวกัน คู่แข่งคือน้ำมะพร้าวทุกแบรนด์ในไฟล์ขนาด 1000 มล.</li>
+<li>ใช้เฉพาะแถวที่มีสถานะ "เกิดขึ้นจริง" ที่เริ่มไม่เกิน 30 พ.ย. 2026 ตัดแถวสถานะ "แผน" และ "ยกเลิก" ออก ไม่ใช้คอลัมน์โบรชัวร์ ดิสเพลย์ การลงออเดอร์ ที่อยู่ไฟล์ และหมายเหตุ (ใช้หมายเหตุเพื่อหาดีลนักท่องเที่ยวเท่านั้น)</li>
 <li><b>ข้อมูลสิ้นสุด 8 ต.ค. 2026</b> (วันที่นำเข้าล่าสุดของไฟล์) ทุกชุดข้อมูลหยุดที่วันนี้ ไม่มีการใช้ราคาต่อหลังจากนั้น ต้นเดือนตุลาคมอาจยังขาดโปรฯ ที่ยังไม่ได้บันทึก</li></ul>
 <h3>ราคา</h3><ul>
-<li>ลดราคา ล็อกราคา น็อกราคา โปรฯ 7 วัน และราคาสมาชิก: ใช้รายละเอียด Tier 1 เป็นราคาโปรฯ</li>
+<li>ลดราคา ล็อกราคา น็อกราคา โปรฯ 7 วัน และราคาสมาชิก: ใช้รายละเอียดขั้นที่ 1 เป็นราคาโปรฯ</li>
 <li>ซื้อ 2 / 3 ชิ้นราคาพิเศษ: ราคา ÷ จำนวนชิ้น (ระบุว่า "คำนวณ") สำหรับแพ็กรวม ถ้าราคาไม่เกิน RSP ของแพ็ก จะถือเป็นราคาต่อแพ็ก</li>
 <li>ราคาขั้นบันได: ราคาต่อแพ็กในขั้นนั้น ซื้อ X แถม Y: RSP × X ÷ (X+Y) (คำนวณ)</li>
 <li>แพ็กรวม: ราคาแพ็ก ÷ จำนวนขวด = ราคาต่อขวด ราคาต่อ 100 มล. = ราคาต่อขวด ÷ 10 เทียบเฉพาะแพ็กเดียวกัน ถ้าคู่แข่งไม่มีแพ็กเดียวกันจะแสดง "ไม่มีแพ็กที่เทียบกันได้"</li>
@@ -319,3 +319,146 @@ th:`<h3>แหล่งข้อมูล</h3><ul>
 <h3>ป้ายในกราฟรูปแบบโปรโมชั่น</h3><ul>
 <li>แถบของแต่ละแบรนด์แสดงสัดส่วนรอบโปรฯ แยกตามกลไก ส่วนที่ใหญ่ที่สุดมีป้ายบอก % และชื่อกลไก กลไกอื่นที่มี 20% ขึ้นไปมีป้ายขนาดเล็ก (บนมือถือป้ายเล็กแสดงเฉพาะ % ดูชื่อกลไกจากคำอธิบายสี)</li></ul>`
 };
+
+// ---------- v7.4 additions / overrides ----------
+Object.assign(window.I18N.en, {
+  perYear: 'year', perPeriod: 'period',
+  per_m3: 'the last 3 months', per_m6: 'the last 6 months', per_m12: 'the last 12 months', per_all: 'the full file period', per_custom: 'the selected period',
+  vHead3: 'Over {per} ({dr}), Malee was pricier than target on at least half of comparable days in {n} lane(s), each vs its main competitor: {lanes}.',
+  vHeadNone3: 'Over {per} ({dr}), no lane was pricier than target on at least half of comparable days vs its main competitor.',
+  vHeadOften: 'Malee was also often pricier than target (35–49% of days) in {n} lane(s): {lanes}.', vHeadOften2: 'Malee was often pricier than target (35–49% of days) in {n} lane(s): {lanes}.',
+  vCount: '{t} lane(s) compared: {p} pricier on ≥50% of days · {o} pricier on 35–49% · {l} list-price premium only · {r} with no problem flagged.',
+  vList: '<b>List-price problem</b> (pricier than target on under 35% of days vs the main competitor, but a {lo}–{hi}% list premium over the average competitor): {lanes}.',
+  vRest: 'Other lanes with no problem flagged: {n} ({w} mostly within target, {m} mixed).',
+  tag_pricey: 'Pricier than target most of the {per}', tag_often: 'Often pricier than target (35–49% of days)', tag_within: 'Mostly within target', tag_mixed: 'Mixed through the {per}',
+  vRule2: 'Tags (vs the main competitor, share of comparable days): "Pricier than target most of the period" = at least 50% above the target band; "Often pricier" = 35–49% above; "Mostly within target" = at least 50% within; otherwise "Mixed". Promo and competitor-specific problems cover exactly the lanes tagged "most of the period" or "often"; list-price problems cover lanes below 35% with a list premium. Shares use largest-remainder rounding; days are not sales-weighted.',
+  laneHead: 'Pricier than target on {p}% of days vs {c} (main competitor), main reason: {r}.',
+  laneHeadOk: 'Within target on {p}% of days vs {c} (main competitor).',
+  patPromo: 'List price is at parity with the average competitor (regular-price index vs average {rsp}), but {c} cut price on {cp} of days vs Malee {mp}, so Malee was pricier than target on {p}% of days vs {c}.',
+  asOf: 'Data as of {d}',
+  vFiltNote: 'The verdict, scorecard, alerts and lane table use all actual promos (price-cut based, tourist-only deals excluded); the Mechanic and Tourist filters do not change them.',
+  filtNote: 'Mechanic filter applies to the Promo calendar bars, Mechanic mix and Data table. Tourist deals apply to the Promo calendar, Price & index, Mechanic mix and Data table. The Overview ignores both.',
+  reconTitle: 'Why the same lane shows different numbers',
+  recon: 'The verdict and the lane table compare Malee with the lane\'s main competitor; the scorecard compares it with the simple average of all competitors there. The regular-price index uses list prices (RSP) only; the average price index includes promo prices.',
+  reconEx: 'Example – {lane}: pricier than target on {p}% of days vs {c} (main competitor) but {pa}% vs the average of {n} competitor(s); regular-price index {rsp} and average price index {avg} vs the average; average price index {ai} vs {c}.',
+  reconSc: 'Every number here is vs the average of all competitors in the lane. The verdict and lane table use the main competitor instead, so their % and index values differ.',
+  reconTbl: 'Shares, reasons and the index here are vs the lane\'s main competitor (index = average daily price per 100 ml incl. promos). The scorecard above uses the average of all competitors, so its values differ.',
+  vsAvgShort: 'vs avg of competitors', vsMainShort: 'vs main competitor',
+  sc_gCut: 'Price-cut days gap', sc_gDep: 'Cut depth gap', sc_rWin: 'Promo windows ratio', sc_rsp: 'Regular-price index (RSP)', sc_avg: 'Average price index (incl. promos)', sc_pricier: 'Pricier than target',
+  thZones: 'Within / pricier / cheaper than target (vs main)', thIdx: 'Avg price index vs main (incl. promos)', thPD: 'Price-cut days M / C', thReason: 'Main reason (pricier days)',
+  colsAll: 'Show all columns', colsKey: 'Show key columns only',
+  olap: 'Promo overlap {p}%',
+  olapTip: 'Promo overlap = days when both Malee and {c} cut price, as a share of days when either did (Jaccard), {w}: {p}% (shared price-cut days: {s}). The best calendar match is the competitor with the highest overlap.',
+  tip_thLane: 'Lane = one retailer + channel (for example Tops · Super).',
+  tip_thComp: 'Main competitor for the lane: best price-cut calendar match (highest promo overlap) unless you pick one in the filters.',
+  tip_thBand: 'Provisional target band: Malee\'s usual regular-price index vs this competitor ± 5 pts, also shown in ฿ per bottle.',
+  tip_thZones: 'Share of comparable days (both brands priced) within, above (pricier) and below (cheaper) the target band, vs the main competitor.',
+  tip_thReason: 'Most common reason on days Malee was pricier than target, and its share of all comparable days.',
+  tip_thPD: 'Share of days with a price cut (unit price below RSP): Malee / main competitor.',
+  tip_thDepth: 'Average cut depth below RSP on price-cut days: Malee / main competitor.',
+  tip_thWin: 'Number of promo windows that ran in the dates: Malee / main competitor.',
+  tip_thMech: 'Most used promo mechanic: Malee / main competitor.',
+  tip_thIdx: 'Average daily price index vs the main competitor: Malee ÷ competitor per 100 ml × 100, promo prices included. Above 100 = Malee dearer.',
+  tip_thDays: 'Days when both brands had a price for the same pack.',
+  tip_thStatus: 'Quick read of the lane from the numbers to the left.',
+  glTitle: 'Glossary',
+  gl: '<b>M / C</b> = Malee / main competitor · <b>pts</b> = percentage points · <b>RSP</b> = regular shelf (list) price · <b>CVS</b> = convenience store · <b>Hyper</b> = hypermarket · <b>Super</b> = supermarket · <b>Lane</b> = one retailer + channel · <b>Index</b> = Malee ÷ competitor price per 100 ml × 100 (above 100 = Malee dearer) · <b>Promo overlap</b> = share of price-cut days the two brands have in common',
+  mixDots: 'Brand dots:', dotMalee: 'Malee', dotMain: 'Main competitor in a selected lane', dotOther: 'Other competitor',
+  compCap: 'Main competitors', depthY: 'Number of promo windows', depthX: 'Discount depth vs RSP',
+  depthN: 'Windows with a unit price cut in the selected retailers and dates: Malee {m}, main competitors {c}.',
+  tipLane: 'Lane',
+  aDearer: 'Malee average price index {i} vs {c} (promo prices included): dearer per 100 ml on comparable days.',
+  ch_note: ''
+});
+Object.assign(window.I18N.th, {
+  perYear: 'ทั้งปี', perPeriod: 'ช่วงที่เลือก',
+  per_m3: 'ช่วง 3 เดือนล่าสุด', per_m6: 'ช่วง 6 เดือนล่าสุด', per_m12: 'ช่วง 12 เดือนล่าสุด', per_all: 'ตลอดช่วงข้อมูลในไฟล์', per_custom: 'ช่วงวันที่ที่เลือก',
+  vHead3: 'ใน{per} ({dr}) มะลิแพงกว่าเป้าหมายอย่างน้อยครึ่งหนึ่งของวันที่เทียบได้ใน {n} ห้าง-ช่องทาง (แต่ละแห่งเทียบคู่แข่งหลัก): {lanes}',
+  vHeadNone3: 'ใน{per} ({dr}) ไม่มีห้าง-ช่องทางใดที่แพงกว่าเป้าหมายอย่างน้อยครึ่งหนึ่งของวันที่เทียบได้เมื่อเทียบคู่แข่งหลัก',
+  vHeadOften: 'และยังแพงกว่าเป้าหมายบ่อย (35–49% ของวัน) อีก {n} ห้าง-ช่องทาง: {lanes}', vHeadOften2: 'แต่มะลิแพงกว่าเป้าหมายบ่อย (35–49% ของวัน) ใน {n} ห้าง-ช่องทาง: {lanes}',
+  vCount: 'เทียบทั้งหมด {t} ห้าง-ช่องทาง: แพงกว่าเป้า ≥50% ของวัน {p} · แพงกว่าเป้า 35–49% {o} · ราคาป้ายสูงอย่างเดียว {l} · ไม่พบปัญหา {r}',
+  vList: '<b>ปัญหาราคาป้าย</b> (แพงกว่าเป้าหมายน้อยกว่า 35% ของวันเมื่อเทียบคู่แข่งหลัก แต่ราคาป้ายสูงกว่าค่าเฉลี่ยคู่แข่ง {lo}–{hi}%): {lanes}',
+  vRest: 'ไม่พบปัญหาในอีก {n} ห้าง-ช่องทาง (ส่วนใหญ่อยู่ในกรอบเป้าหมาย {w} · ผสม {m})',
+  tag_pricey: 'แพงกว่าเป้าหมายเกือบตลอด{per}', tag_often: 'แพงกว่าเป้าหมายบ่อย (35–49% ของวัน)', tag_within: 'ส่วนใหญ่อยู่ในกรอบเป้าหมาย', tag_mixed: 'ผสมตลอด{per}',
+  vRule2: 'ป้าย (เทียบคู่แข่งหลัก สัดส่วนจากวันที่เทียบได้): "แพงกว่าเป้าหมายเกือบตลอดช่วง" = อยู่เหนือกรอบเป้าหมายอย่างน้อย 50% · "แพงกว่าเป้าหมายบ่อย" = เหนือกรอบ 35–49% · "ส่วนใหญ่อยู่ในกรอบเป้าหมาย" = อยู่ในกรอบอย่างน้อย 50% · นอกนั้น "ผสม" ปัญหาด้านโปรโมชั่นและช่องว่างเฉพาะคู่แข่งรายเดียวครอบคลุมเฉพาะห้าง-ช่องทางที่ติดป้าย "เกือบตลอดช่วง" หรือ "บ่อย" ส่วนปัญหาราคาป้ายครอบคลุมห้าง-ช่องทางที่ต่ำกว่า 35% แต่ราคาป้ายสูง ปัดเศษแบบเศษเหลือมากสุด ไม่ได้ถ่วงน้ำหนักตามยอดขาย',
+  laneHead: 'แพงกว่าเป้าหมาย {p}% ของวัน เทียบ {c} (คู่แข่งหลัก) สาเหตุหลัก: {r}',
+  laneHeadOk: 'อยู่ในกรอบเป้าหมาย {p}% ของวัน เทียบ {c} (คู่แข่งหลัก)',
+  patPromo: 'ราคาป้ายใกล้เคียงค่าเฉลี่ยคู่แข่ง (ดัชนีราคาปกติเทียบค่าเฉลี่ย {rsp}) แต่ {c} ลดราคา {cp} ของวัน เทียบกับมะลิ {mp} มะลิจึงแพงกว่าเป้าหมาย {p}% ของวันเมื่อเทียบ {c}',
+  asOf: 'ข้อมูล ณ {d}',
+  vFiltNote: 'ข้อสรุป สกอร์การ์ด การแจ้งเตือน และตารางรายห้าง-ช่องทาง ใช้โปรฯ ที่เกิดขึ้นจริงทั้งหมด (อิงการลดราคา ไม่รวมดีลสำหรับนักท่องเที่ยว) ตัวกรองกลไกโปรฯ และดีลนักท่องเที่ยวไม่มีผลกับส่วนนี้',
+  filtNote: 'ตัวกรองกลไกโปรฯ มีผลกับแถบในปฏิทินโปรฯ รูปแบบโปรโมชั่น และตารางข้อมูล ตัวเลือกดีลนักท่องเที่ยวมีผลกับปฏิทินโปรฯ ราคาและดัชนี รูปแบบโปรโมชั่น และตารางข้อมูล หน้าภาพรวมไม่ใช้ทั้งสองตัวกรอง',
+  reconTitle: 'ทำไมห้าง-ช่องทางเดียวกันจึงมีตัวเลขต่างกัน',
+  recon: 'ข้อสรุปและตารางรายห้าง-ช่องทางเทียบมะลิกับคู่แข่งหลักของห้าง-ช่องทางนั้น ส่วนสกอร์การ์ดเทียบกับค่าเฉลี่ยอย่างง่ายของคู่แข่งทุกราย ดัชนีราคาปกติใช้เฉพาะราคาป้าย (RSP) ส่วนดัชนีราคาเฉลี่ยรวมราคาโปรฯ',
+  reconEx: 'ตัวอย่าง – {lane}: แพงกว่าเป้าหมาย {p}% ของวันเมื่อเทียบ {c} (คู่แข่งหลัก) แต่ {pa}% เมื่อเทียบค่าเฉลี่ยคู่แข่ง {n} ราย · ดัชนีราคาปกติ {rsp} และดัชนีราคาเฉลี่ย {avg} เทียบค่าเฉลี่ย · ดัชนีราคาเฉลี่ย {ai} เทียบ {c}',
+  reconSc: 'ทุกตัวเลขในตารางนี้เทียบกับค่าเฉลี่ยคู่แข่งทุกรายในห้าง-ช่องทาง ข้อสรุปและตารางรายห้าง-ช่องทางใช้คู่แข่งหลักแทน ค่า % และดัชนีจึงต่างกัน',
+  reconTbl: 'สัดส่วน สาเหตุ และดัชนีในตารางนี้เทียบกับคู่แข่งหลักของห้าง-ช่องทาง (ดัชนี = ราคาเฉลี่ยรายวันต่อ 100 มล. รวมราคาโปรฯ) สกอร์การ์ดด้านบนใช้ค่าเฉลี่ยคู่แข่งทุกราย ค่าจึงต่างกัน',
+  vsAvgShort: 'เทียบค่าเฉลี่ยคู่แข่ง', vsMainShort: 'เทียบคู่แข่งหลัก',
+  sc_gCut: 'ส่วนต่างวันลดราคา', sc_gDep: 'ส่วนต่างความลึกส่วนลด', sc_rWin: 'สัดส่วนรอบโปรฯ', sc_rsp: 'ดัชนีราคาปกติ (RSP)', sc_avg: 'ดัชนีราคาเฉลี่ย (รวมโปรฯ)', sc_pricier: 'แพงกว่าเป้าหมาย',
+  thZones: 'ในกรอบ / แพงกว่า / ถูกกว่าเป้า (เทียบคู่แข่งหลัก)', thIdx: 'ดัชนีราคาเฉลี่ยเทียบคู่แข่งหลัก (รวมโปรฯ)', thPD: 'วันลดราคา ม. / ค.', thReason: 'สาเหตุหลัก (วันที่แพงกว่า)',
+  colsAll: 'แสดงทุกคอลัมน์', colsKey: 'แสดงเฉพาะคอลัมน์หลัก',
+  olap: 'วันโปรฯ ตรงกัน {p}%',
+  olapTip: 'วันโปรฯ ตรงกัน = จำนวนวันที่ทั้งมะลิและ {c} ลดราคาพร้อมกัน หารด้วยจำนวนวันที่ฝ่ายใดฝ่ายหนึ่งลดราคา (ดัชนีความซ้อนทับ) {w}: {p}% ({s} วันที่ตรงกัน) คู่แข่งที่ปฏิทินตรงกันที่สุดคือรายที่มีค่านี้สูงสุด',
+  tip_thLane: 'ห้าง-ช่องทาง = ห้างหนึ่งแห่ง + ช่องทางหนึ่ง (เช่น Tops · ซูเปอร์มาร์เก็ต)',
+  tip_thComp: 'คู่แข่งหลักของห้าง-ช่องทาง: แบรนด์ที่วันลดราคาตรงกับมะลิมากที่สุด เว้นแต่จะเลือกเองในตัวกรอง',
+  tip_thBand: 'กรอบเป้าหมายชั่วคราว: ดัชนีราคาปกติตามปกติของมะลิเทียบคู่แข่งรายนี้ ± 5 จุด แสดงเป็นบาทต่อขวดด้วย',
+  tip_thZones: 'สัดส่วนวันที่เทียบได้ (มีราคาทั้งสองแบรนด์) ที่อยู่ในกรอบ เหนือกรอบ (แพงกว่า) และใต้กรอบ (ถูกกว่า) เมื่อเทียบคู่แข่งหลัก',
+  tip_thReason: 'สาเหตุที่พบบ่อยที่สุดในวันที่มะลิแพงกว่าเป้าหมาย และสัดส่วนจากวันที่เทียบได้ทั้งหมด',
+  tip_thPD: 'สัดส่วนวันที่ลดราคา (ราคาต่อหน่วยต่ำกว่า RSP): มะลิ / คู่แข่งหลัก',
+  tip_thDepth: 'ส่วนลดเฉลี่ยจาก RSP ในวันที่ลดราคา: มะลิ / คู่แข่งหลัก',
+  tip_thWin: 'จำนวนรอบโปรฯ ในช่วงวันที่: มะลิ / คู่แข่งหลัก',
+  tip_thMech: 'กลไกโปรฯ ที่ใช้บ่อยที่สุด: มะลิ / คู่แข่งหลัก',
+  tip_thIdx: 'ดัชนีราคารายวันเฉลี่ยเทียบคู่แข่งหลัก: มะลิ ÷ คู่แข่ง ต่อ 100 มล. × 100 รวมราคาโปรฯ เกิน 100 = มะลิแพงกว่า',
+  tip_thDays: 'จำนวนวันที่ทั้งสองแบรนด์มีราคาของแพ็กเดียวกัน',
+  tip_thStatus: 'สรุปสั้น ๆ จากตัวเลขทางซ้าย',
+  glTitle: 'อภิธานศัพท์',
+  gl: '<b>ม. / ค.</b> = มะลิ / คู่แข่งหลัก · <b>จุด</b> = จุดเปอร์เซ็นต์ · <b>RSP</b> = ราคาปกติบนชั้นวาง (ราคาป้าย) · <b>ร้านสะดวกซื้อ</b> = ช่องทาง CVS · <b>ไฮเปอร์มาร์เก็ต</b> = ห้างขนาดใหญ่ · <b>ห้าง-ช่องทาง</b> = ห้างหนึ่งแห่ง + ช่องทางหนึ่ง · <b>ดัชนี</b> = ราคามะลิ ÷ คู่แข่ง ต่อ 100 มล. × 100 (เกิน 100 = มะลิแพงกว่า) · <b>วันโปรฯ ตรงกัน</b> = สัดส่วนวันลดราคาที่สองแบรนด์มีร่วมกัน',
+  mixDots: 'จุดสีแบรนด์:', dotMalee: 'มะลิ', dotMain: 'คู่แข่งหลักในห้าง-ช่องทางที่เลือก', dotOther: 'คู่แข่งอื่น',
+  compCap: 'คู่แข่งหลัก', depthY: 'จำนวนรอบโปรฯ', depthX: 'ความลึกส่วนลดจาก RSP',
+  depthN: 'จำนวนรอบโปรฯ ที่ลดราคาต่อหน่วย ในห้างและช่วงวันที่ที่เลือก: มะลิ {m} รอบ คู่แข่งหลัก {c} รอบ',
+  tipLane: 'ห้าง-ช่องทาง',
+  aDearer: 'ดัชนีราคาเฉลี่ยของมะลิ {i} เทียบ {c} (รวมราคาโปรฯ): แพงกว่าต่อ 100 มล. ในวันที่เทียบได้',
+  ch_note: ''
+});
+// Thai display maps for raw file values (channels, variants, raw mechanic names, detail snippets, anomaly texts)
+window.TH_DATA = {
+  chn: { Super: 'ซูเปอร์มาร์เก็ต', Hyper: 'ไฮเปอร์มาร์เก็ต', CVS: 'ร้านสะดวกซื้อ', Wholesale: 'ค้าส่ง', Delivery: 'เดลิเวอรี', Online: 'ออนไลน์' },
+  variant: { All: 'ทุกรสชาติ', Green: 'เขียว', Namhom: 'น้ำหอม', 'Coco Roast': 'มะพร้าวคั่ว' },
+  mraw: { 'Price Off': 'ลดราคา', '2 For xx': 'ซื้อ 2 ชิ้นราคาพิเศษ', '3 For xx': 'ซื้อ 3 ชิ้นราคาพิเศษ', 'Lock Price': 'ล็อกราคา', 'Buy 2 get 1': 'ซื้อ 2 แถม 1', 'Buy 3 get 1': 'ซื้อ 3 แถม 1', 'BOGO': 'ซื้อ 1 แถม 1',
+    'Slab Price 2': 'ราคาขั้นบันได (2 ชิ้น)', 'Slab Price 3': 'ราคาขั้นบันได (3 ชิ้น)', '7 days promotion': 'โปรฯ 7 วัน', 'Discount xx Baht': 'ส่วนลดเป็นบาท', 'Stamp Campaign': 'แคมเปญแสตมป์',
+    'Earn Point': 'สะสมแต้ม', 'GWP': 'ซื้อครบรับของแถม', 'Knock Price': 'น็อกราคา', 'Premium': 'ของพรีเมียม', 'Price Off Only Member': 'ลดราคาเฉพาะสมาชิก',
+    'Buy 499 THB get 30 point': 'ซื้อครบ 499 บาท รับ 30 แต้ม', 'Coin Campaign': 'แคมเปญเหรียญ', 'Preorder': 'สั่งจองล่วงหน้า' },
+  anom: [
+    [/^Missing day\/month$/, 'ไม่มีวันหรือเดือน'],
+    [/^End date before start date$/, 'วันสิ้นสุดอยู่ก่อนวันเริ่ม'],
+    [/^RSP (\d+(?:\.\d+)?) outside plausible band (\d+)-(\d+)$/, 'RSP $1 อยู่นอกช่วงที่สมเหตุสมผล $2–$3 บาท'],
+    [/^RSP (\d+(?:\.\d+)?) out of line with neighbouring RSPs \((\d+) before, (\d+) after\)$/, 'RSP $1 ไม่สอดคล้องกับ RSP ช่วงข้างเคียง (ก่อนหน้า $2 · หลังจากนั้น $3)'],
+    [/^Blank RSP$/, 'ไม่มี RSP'],
+    [/^Unit price (\d+(?:\.\d+)?) implausible$/, 'ราคาต่อหน่วย $1 ไม่สมเหตุสมผล'],
+    [/^Size missing \(0\) - cannot tell which pack$/, 'ไม่ระบุขนาด (0) จึงระบุแพ็กไม่ได้'],
+    [/^End year (\d+)$/, 'ปีที่สิ้นสุดเป็น $1 (น่าจะพิมพ์ผิด)'],
+    [/^Carton price, not a shelf price$/, 'เป็นราคาต่อลัง ไม่ใช่ราคาบนชั้นวาง'],
+    [/^Promo price (\d+(?:\.\d+)?) above RSP (\d+(?:\.\d+)?)$/, 'ราคาโปรฯ $1 สูงกว่า RSP $2'],
+    [/^Buy-X-get-Y without a usable RSP$/, 'ซื้อ X แถม Y แต่ไม่มี RSP ที่ใช้คำนวณได้'],
+    [/^Implied unit price (\d+(?:\.\d+)?) is under half of RSP (\d+(?:\.\d+)?)$/, 'ราคาต่อหน่วยที่คำนวณได้ $1 ต่ำกว่าครึ่งหนึ่งของ RSP $2'],
+    [/^Unusually long window \((\d+) days\)$/, 'ช่วงโปรฯ ยาวผิดปกติ ($1 วัน)']
+  ],
+  detail: [
+    [/(\d+)\s*get\s*(\d+)\s*THB/gi, 'ซื้อ $1 รับ $2 บาท'], [/Buy (\d+) pcs get stamp (\d+) THB/gi, 'ซื้อ $1 ชิ้น รับแสตมป์ $2 บาท'], [/Buy (\d+) get (\d+) coins/gi, 'ซื้อ $1 รับ $2 เหรียญ'],
+    [/(\d+)\s*get\s*(\d+)/gi, 'ซื้อ $1 แถม $2'], [/per (ctn|carton)/gi, 'ต่อลัง'], [/(\d+)\s*Points?\b/gi, '$1 แต้ม'], [/\bPoints?\b/gi, 'แต้ม'], [/\bOnly Member\b/gi, 'เฉพาะสมาชิก'], [/\bOnly\b/gi, 'เฉพาะ'], [/\bpacks?\b/gi, 'แพ็ก'], [/\bcoins?\b/gi, 'เหรียญ'], [/\bTHB\b/g, 'บาท']
+  ]
+};
+/* v7.4 method additions */
+window.METHOD_HTML.en += `<h3>v7.4 changes</h3><ul>
+<li><b>Verdict period:</b> the takeaway sentence names the selected range (last 3 / 6 / 12 months, full history or custom dates) and its dates. Data as of 8 Oct 2026.</li>
+<li><b>Tags:</b> Pricier = pricier than target on ≥50% of comparable days · <b>Often pricier</b> = 35–49% · Within target = within on ≥50% · otherwise Mixed. A lane tagged Pricier or Often pricier is the same lane that gets a promo or competitor-specific problem type, so tags, problem lists and counts always agree.</li>
+<li><b>Two baselines:</b> lane cards and the by-retailer table compare Malee with the lane's <b>main competitor</b>; the scorecard compares Malee with the <b>average of all competitors</b> in the lane. The regular-price index (RSP only) and the average price index (including promos) are different measures. That is why the same lane can show different numbers; each number is labelled with its baseline.</li>
+<li><b>Promo overlap</b> (formerly "J"): share of days on which either brand cut price that both cut price (Jaccard). Shown only when there is a matched competitor with some overlap.</li>
+<li><b>Filter scope:</b> the mechanic and tourist filters apply to the Calendar, Price &amp; index, Mechanic mix, Anomalies and Data tabs. The Overview (verdict, scorecard, table) always uses all mechanics and excludes tourist-only deals, so the strategic read does not change with those filters.</li>
+<li><b>Cache version:</b> files load with <code>?v=7.4</code> so browsers fetch the new version after an update.</li></ul>`;
+window.METHOD_HTML.th += `<h3>ส่วนที่เปลี่ยนใน v7.4</h3><ul>
+<li><b>ช่วงเวลาในข้อสรุป:</b> ประโยคข้อสรุปจะระบุช่วงที่เลือก (3 / 6 / 12 เดือนล่าสุด ข้อมูลทั้งหมด หรือช่วงวันที่กำหนดเอง) พร้อมวันที่ ข้อมูล ณ 8 ต.ค. 2026</li>
+<li><b>ป้ายสถานะ:</b> แพงกว่าเป้า = แพงกว่าเป้าหมาย ≥50% ของวันที่เทียบได้ · <b>แพงกว่าเป้าบ่อย</b> = 35–49% · อยู่ในกรอบ = อยู่ในกรอบ ≥50% · นอกนั้น = ผสม ห้าง-ช่องทางที่ได้ป้ายแพงกว่าเป้าหรือแพงกว่าเป้าบ่อย คือกลุ่มเดียวกับที่มีประเภทปัญหาด้านโปรฯ หรือเฉพาะคู่แข่ง ป้าย รายการปัญหา และตัวเลขจึงตรงกันเสมอ</li>
+<li><b>ฐานการเทียบสองแบบ:</b> การ์ดห้าง-ช่องทางและตารางรายห้างเทียบมะลิกับ<b>คู่แข่งหลัก</b>ของห้าง-ช่องทางนั้น ส่วนสกอร์การ์ดเทียบกับ<b>ค่าเฉลี่ยของคู่แข่งทั้งหมด</b> ดัชนีราคาปกติ (ใช้ RSP อย่างเดียว) กับดัชนีราคาเฉลี่ย (รวมโปรฯ) เป็นคนละตัววัด ห้าง-ช่องทางเดียวกันจึงอาจแสดงตัวเลขต่างกัน ทุกตัวเลขมีป้ายบอกฐานการเทียบ</li>
+<li><b>ความซ้อนทับของโปรฯ</b> (เดิมคือ "J"): สัดส่วนวันที่ทั้งสองแบรนด์ลดราคาพร้อมกัน จากวันที่แบรนด์ใดแบรนด์หนึ่งลดราคา (ดัชนี Jaccard) แสดงเฉพาะเมื่อมีคู่แข่งที่จับคู่ได้และมีวันซ้อนทับ</li>
+<li><b>ขอบเขตตัวกรอง:</b> ตัวกรองกลไกโปรฯ และดีลนักท่องเที่ยวมีผลกับแท็บปฏิทิน ราคาและดัชนี รูปแบบโปรโมชั่น ข้อมูลผิดปกติ และข้อมูล ส่วนแท็บภาพรวม (ข้อสรุป สกอร์การ์ด ตาราง) ใช้ทุกกลไกและไม่รวมดีลนักท่องเที่ยวเสมอ</li>
+<li><b>เวอร์ชันแคช:</b> ไฟล์โหลดพร้อม <code>?v=7.4</code> เพื่อให้เบราว์เซอร์ดึงเวอร์ชันใหม่หลังอัปเดต</li></ul>`;
