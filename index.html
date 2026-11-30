@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malee Coco 1000 ml – Promo Analysis</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=7.4">
 </head>
 <body>
 <header class="top">
@@ -44,6 +44,7 @@
       <span class="seg" id="fPreset"><button data-m="3">3M</button><button data-m="6">6M</button><button data-m="12" class="on">12M</button><button data-m="0" data-i18n="all">All</button></span>
     </label>
     <span class="fnote hidden" id="filterNote" role="status"></span>
+    <p class="fscope" id="filtScope"></p>
   </div>
   </details>
 </header>
@@ -63,7 +64,9 @@
     <div id="alerts" class="alert-list"></div>
     <h2 class="sec" data-i18n="secByRetailer">By retailer and channel</h2>
     <p class="sec-sub" data-i18n="secByRetailerSub">Competitor = best promo-calendar match unless you pick one. Index above 100 means Malee is dearer per 100 ml.</p>
-    <div class="tablewrap"><table class="tbl small" id="ovTable"></table></div>
+    <div class="tbl-tools"><button type="button" class="btn ghost small" id="colToggle">Show all columns</button><span class="hint" id="ovRecon"></span></div>
+    <div class="tablewrap"><table class="tbl small compact" id="ovTable"></table></div>
+    <p class="gloss" id="gloss"></p>
   </section>
 
   <section id="tab-calendar" class="panel hidden">
@@ -102,10 +105,10 @@
       <h2 class="sec" data-i18n="secData">Promo windows</h2>
       <div class="log-actions">
         <input id="search" type="search">
-        <a class="btn" href="data/coco_1000_promo.csv" download data-i18n="dlWin">Download windows CSV</a>
-        <a class="btn ghost" href="data/coco_1000_daily.csv" download data-i18n="dlDaily">Download daily CSV</a>
-        <a class="btn ghost" href="data/coco_1000_bands.csv" download data-i18n="dlBands">Bands CSV</a>
-        <a class="btn ghost" href="data/coco_1000_zones_default.csv" download data-i18n="dlZones">Daily zones CSV</a>
+        <a class="btn" href="data/coco_1000_promo.csv?v=7.4" download data-i18n="dlWin">Download windows CSV</a>
+        <a class="btn ghost" href="data/coco_1000_daily.csv?v=7.4" download data-i18n="dlDaily">Download daily CSV</a>
+        <a class="btn ghost" href="data/coco_1000_bands.csv?v=7.4" download data-i18n="dlBands">Bands CSV</a>
+        <a class="btn ghost" href="data/coco_1000_zones_default.csv?v=7.4" download data-i18n="dlZones">Daily zones CSV</a>
       </div>
     </div>
     <p class="sec-sub" id="dataSub"></p>
@@ -117,8 +120,9 @@
 </main>
 <div id="tip" class="tip hidden"></div>
 <footer class="foot" data-i18n="footer">Built from Actual promo rows only; planned and cancelled promos are not shown. Off-promo prices are inferred, not observed. Suggested reads are analysis, not facts.</footer>
-<script src="data/coco_data.js"></script>
-<script src="assets/i18n.js"></script>
-<script src="assets/app.js"></script>
+<!-- Cache busting: bump ?v= on every release (see README) -->
+<script src="data/coco_data.js?v=7.4"></script>
+<script src="assets/i18n.js?v=7.4"></script>
+<script src="assets/app.js?v=7.4"></script>
 </body>
 </html>

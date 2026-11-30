@@ -90,3 +90,17 @@ Logos are trademarks of their owners and are used only to identify retailers in 
 ## v7.3
 - Price & index: each lane chart header shows Malee's and the selected competitor's packshots side by side. Under each is the latest clean RSP in the selected dates (regular shelf price, anomalies excluded, per bottle) and the price per 100 ml. If the RSP changed within the dates, a note shows the latest change ("RSP ฿74 → ฿79 on 1 Aug 2026") plus a count of earlier changes. Updates with the competitor, pack and date filters. EN+TH.
 - Brands without a packshot (Chaokoh, Koh Coconut) get a dashed placeholder labelled "No packshot". Neither is a default competitor today; they appear only if picked as the competitor where available.
+
+## v7.4 (QA fixes)
+- Verdict sentence follows the selected range (3M / 6M / 12M / All / custom) with dates; "Data as of 8 Oct 2026" chip; 3-letter EN months.
+- Every number is labelled with its baseline (main competitor vs average of competitors; regular-price index vs average index). A reconciliation note sits in the verdict, the scorecard and the table.
+- By-retailer table: 6 key columns by default plus a "Show all columns" toggle; "Promo overlap NN%" badge (Jaccard of price-cut days, hidden when there is no match); header tooltips and glossary (EN + TH).
+- New "Often pricier" tag (35–49% of days), so tags, problem lists and counts agree for every preset.
+- Thai mode: anomaly texts, mechanic names, channels and variants are translated; มะลิ is used throughout TH. Some raw source detail text (e.g. SKU codes like NH / CZY / Chabaa) stays as in the file.
+- Calendar tooltip hides on scroll, mouseleave and blur, and shows the lane in a header.
+- Mechanic mix: brand-dot legend, depth chart axis titles and an n note.
+- Mobile: tabs wrap to two rows and the filter summary wraps.
+- The Overview ignores the mechanic and tourist filters (a note says which tabs they apply to).
+
+### Cache busting
+Local assets load with `?v=7.4` (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=7.4` in `index.html` with the new version (e.g. `?v=7.5`). Nothing else needs to change.
