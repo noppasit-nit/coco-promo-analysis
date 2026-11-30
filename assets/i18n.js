@@ -1,5 +1,5 @@
 window.I18N = {
-en: { secMixSub2:'Share of promo windows by mechanic in the selected retailers and dates. The biggest mechanic per brand is labelled; others at 20% or more get a smaller label.',
+en: { pkBottle:'bottle',pkMl:'ml',pkChange:'RSP {a} → {b} on {d}',pkMore:'(+{n} change(s) earlier)',pkStable:'No RSP change in the selected dates',pkNoRsp:'No RSP in the selected dates',pkNoShot:'No packshot',pkTip:'Latest clean RSP (regular shelf price, anomalies excluded) within the selected dates, per bottle and per 100 ml', secMixSub2:'Share of promo windows by mechanic in the selected retailers and dates. The biggest mechanic per brand is labelled; others at 20% or more get a smaller label.',
  vTakeaways:'Strategic takeaways', vHead2:'Over the selected 12 months, Malee was pricier than target most of the year in {n} lane(s): {lanes}.', vHeadNone2:'No lane was pricier than target for most of the selected period.',
  vPromo:'<b>Promo problem</b> (list price at parity; competitors cut price more often or deeper): {lanes}.', vSpecific:'<b>Competitor-specific gap</b> (pricier mainly vs the main competitor, not the wider field): {lanes}.',
  vList:'<b>List-price problem</b> (mostly within target, but a {lo}–{hi}% list premium over the average competitor): {lanes}.',
@@ -106,7 +106,7 @@ en: { secMixSub2:'Share of promo windows by mechanic in the selected retailers a
  tipDay:'{d}', tipPrice:'{b}: ฿{p}/100 ml ({u} per bottle){promo}', onPromo:' · promo', carried:' · RSP carried',
  days:'days', na:'–'
 },
-th: { secMixSub2:'สัดส่วนรอบโปรฯ แยกตามกลไก ในห้างและช่วงวันที่ที่เลือก กลไกที่ใหญ่ที่สุดของแต่ละแบรนด์มีป้ายกำกับ กลไกอื่นที่มี 20% ขึ้นไปมีป้ายขนาดเล็ก',
+th: { pkBottle:'ขวด',pkMl:'มล.',pkChange:'RSP {a} → {b} เมื่อ {d}',pkMore:'(+{n} ครั้งก่อนหน้า)',pkStable:'RSP ไม่เปลี่ยนในช่วงวันที่ที่เลือก',pkNoRsp:'ไม่มี RSP ในช่วงวันที่ที่เลือก',pkNoShot:'ไม่มีภาพสินค้า',pkTip:'RSP ล่าสุดที่ผ่านการคัดกรอง (ราคาปกติบนชั้นวาง ไม่รวมข้อมูลผิดปกติ) ในช่วงวันที่ที่เลือก ต่อขวดและต่อ 100 มล.', secMixSub2:'สัดส่วนรอบโปรฯ แยกตามกลไก ในห้างและช่วงวันที่ที่เลือก กลไกที่ใหญ่ที่สุดของแต่ละแบรนด์มีป้ายกำกับ กลไกอื่นที่มี 20% ขึ้นไปมีป้ายขนาดเล็ก',
  vTakeaways:'ข้อสรุปเชิงกลยุทธ์', vHead2:'ในช่วง 12 เดือนที่เลือก มะลิแพงกว่าเป้าหมายเกือบทั้งปีใน {n} ห้าง-ช่องทาง: {lanes}', vHeadNone2:'ไม่มีห้าง-ช่องทางใดที่แพงกว่าเป้าหมายเกือบตลอดช่วงที่เลือก',
  vPromo:'<b>ปัญหาด้านโปรโมชั่น</b> (ราคาป้ายใกล้เคียงคู่แข่ง แต่คู่แข่งลดราคาบ่อยกว่าหรือลึกกว่า): {lanes}', vSpecific:'<b>ช่องว่างเฉพาะคู่แข่งรายเดียว</b> (แพงกว่าส่วนใหญ่เฉพาะเมื่อเทียบคู่แข่งหลัก ไม่ใช่ทั้งตลาด): {lanes}',
  vList:'<b>ปัญหาราคาป้าย</b> (ส่วนใหญ่อยู่ในกรอบเป้าหมาย แต่ราคาป้ายสูงกว่าค่าเฉลี่ยคู่แข่ง {lo}–{hi}%): {lanes}',

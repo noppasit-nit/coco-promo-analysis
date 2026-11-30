@@ -86,3 +86,7 @@ Adding 330 / 350 ml later: widen the size filter in the ETL; every record alread
 | Max Valu | MaxValu | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:MaxValu_logo_(2nd).svg (maxvalu.co.th unreachable; aeonthailand.co.th shows no MaxValu logo) |
 | Jiffy | Jiffy | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Jiffy_Logo.svg (official pttrm.com has no logo file) |
 Logos are trademarks of their owners and are used only to identify retailers in this internal analysis.
+
+## v7.3
+- Price & index: each lane chart header shows Malee's and the selected competitor's packshots side by side. Under each is the latest clean RSP in the selected dates (regular shelf price, anomalies excluded, per bottle) and the price per 100 ml. If the RSP changed within the dates, a note shows the latest change ("RSP ฿74 → ฿79 on 1 Aug 2026") plus a count of earlier changes. Updates with the competitor, pack and date filters. EN+TH.
+- Brands without a packshot (Chaokoh, Koh Coconut) get a dashed placeholder labelled "No packshot". Neither is a default competitor today; they appear only if picked as the competitor where available.
