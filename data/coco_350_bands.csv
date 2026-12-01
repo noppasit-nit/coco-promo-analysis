@@ -1,0 +1,45 @@
+﻿retailer,channel,pack_type,competitor,base,lo,hi,n,basis,comp_rsp,malee_rsp,baht_lo,baht_hi
+Makro,Wholesale,x6,Coco Max,100.0,95.0,105.0,365,12m,22.5,22.5,21.38,23.63
+7-Eleven (CPALL),CVS,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+7-Eleven (CPALL),CVS,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Big C,Hyper,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Big C Mini,CVS,single,Coco Max,100.0,95.0,105.0,204,12m,25.0,25.0,23.75,26.25
+Tops,Super,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Tops,Super,single,Coco Love,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+Tops Daily,CVS,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Big C,Hyper,single,Coco Love,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+CJ Express,Super,single,Coco Love,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+Big C Mini,CVS,single,Coco Love,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+Jiffy,CVS,single,Coco Max,100.0,95.0,105.0,204,12m,25.0,25.0,23.75,26.25
+Lotus's,Hyper,single,Coco Love,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Lotus's,Hyper,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Lotus's,Hyper,single,Chaba,100.0,95.0,105.0,169,12m,25.0,25.0,23.75,26.25
+The Mall,Super,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Villa,Super,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+CJ Express,Super,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Max Valu,Super,single,UFC,64.1,59.1,69.1,296,12m,39.0,25.0,23.05,26.95
+Makro,Wholesale,x24,Coco Max,99.2,94.2,104.2,365,12m,21.67,21.5,20.41,22.58
+Max Valu,Super,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Tops Daily,CVS,single,Coco Love,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+CFW,Wholesale,x6,Coco Max,100.0,95.0,105.0,365,12m,22.5,22.5,21.38,23.63
+7-Eleven (CPALL),Delivery,single,if,100.0,95.0,105.0,319,12m,25.0,25.0,23.75,26.25
+Foodland,Super,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+7-Eleven (CPALL),CVS,single,Pick & Peel 300 ml,73.9,68.9,78.9,365,12m,33.83,25.0,23.31,26.69
+PT,CVS,single,Coco Love,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Jiffy,CVS,single,Coco Love,92.6,87.6,97.6,204,12m,27.0,25.0,23.65,26.35
+Makro,Wholesale,x6,if,103.8,98.8,108.8,365,12m,21.67,22.5,21.41,23.57
+Max Valu,Super,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Lotus's,Hyper,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Makro,Wholesale,x24,if,103.2,98.2,108.2,365,12m,20.83,21.5,20.46,22.54
+Lotus's Go Fresh,CVS,single,Coco Max,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Lotus's Go Fresh,CVS,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Lotus's Go Fresh,CVS,single,Magic Farm Fresh,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Tops,Super,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Tops Daily,CVS,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+7-Eleven (CPALL),CVS,single,Thai Coco,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+CJ Express,Super,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Big C,Hyper,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Big C Mini,CVS,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25
+Lotus's Go Fresh,CVS,single,Coco Love,89.3,84.3,94.3,365,12m,28.0,25.0,23.6,26.4
+The Mall,Super,single,UFC,64.1,59.1,69.1,365,12m,39.0,25.0,23.05,26.95
+Villa,Super,single,if,100.0,95.0,105.0,365,12m,25.0,25.0,23.75,26.25

@@ -30,13 +30,24 @@ const pct = (x, d = 0) => x == null ? t('na') : (x * 100).toFixed(d) + '%';
 const n2 = x => x == null || x === '' ? t('na') : Number(x).toFixed(2);
 const MECH_COLORS = { price_off: '#1F5FBF', lock: '#0b8043', knock: '#e37400', '7day': '#c5221f', member: '#34a853', nfor: '#7b61ff', slab: '#9334e6', bxgy: '#d01884', stamp: '#9aa3b0', gwp: '#80868b', premium: '#a1887f', points: '#5f6b7d', pwp: '#b0bec5', basket: '#78909c', preorder: '#455a64', other: '#9e9e9e' };
 const MALEE = '#1F5FBF', COMP = '#e8710a';
-const BOTTLES = { single: 1, x2: 2, x3: 3 };
+const BOTTLES = { single: 1, x2: 2, x3: 3, x6: 6, x12: 12, x24: 24, x36: 36 };
+// v9.0: size view (1000 ml default; 350 / 330 from the match table). Different-size prices compared per 100 ml; series stored as a Malee-size equivalent (index-identical).
+const SZ = (D.meta && D.meta.size_ml) || 1000, MULTI = SZ !== 1000;
+const sizeLbl = z => lang === 'th' ? z + ' มล.' : z + ' ml';
+// v9.0: different-size SKUs are labelled with shelf price + per 100 ml (no "ml equiv." wording). Stored series values are Malee-size equivalents (= per 100 ml × SZ/100).
+const SKU_ML = {}; (D.series || []).forEach(s => { if (s.ml) SKU_ML[s.b] = s.ml; });
+const eqML = b => (MULTI && SKU_ML[b] && SKU_ML[b] !== SZ) ? SKU_ML[b] : 0;
+const eqTag = (b, f, ...vals) => { const m = eqML(b); if (!m || !vals.length || vals.some(v => v == null)) return ''; return ' ' + t('eqTag', { ml: m, s: vals.map(v => '฿' + f(v * m / SZ)).join('→'), p: vals.map(v => '฿' + f(v * 100 / SZ)).join('→') }); };
+const eqRng = (b, arr) => { const m = eqML(b), v = arr.filter(x => x != null); if (!m || !v.length) return ''; return ' ' + t('eqTag', { ml: m, s: rng(v, x => '฿' + (x * m / SZ).toFixed(2)), p: rng(v, x => '฿' + (x * 100 / SZ).toFixed(2)) }); };
 
 // ---------- data prep ----------
 const S = {};
 D.series.forEach(s => { s.sd = parse(s.s); s.ed = s.sd + (s.u.length - 1) * DAY; S[[s.r, s.c, s.b, s.p].join('|')] = s; });
 const getS = (r, c, b, p) => S[[r, c, b, p].join('|')];
-const LANES = [...new Set(D.series.map(s => s.r + '|' + s.c))].sort((a, b) => a.localeCompare(b));
+const ALL_LANES = [...new Set(D.series.map(s => s.r + '|' + s.c))].sort((a, b) => a.localeCompare(b));
+const LANES = (D.meta && D.meta.hide_empty_lanes)
+  ? ALL_LANES.filter(l => D.series.some(s => s.r + '|' + s.c === l && s.b === 'Malee'))
+  : ALL_LANES;
 const W = D.windows.filter(w => w.start && w.end && !/date|size/.test(w.anomaly_type || '') && !w.duplicate_of)
   .map(w => Object.assign(w, { s: parse(w.start), e: parse(w.end) }));
 const MIN_D = Math.min(...D.series.map(s => s.sd)), MAX_D = parse(D.meta.series_end);
@@ -47,7 +58,11 @@ setPreset(12);
 
 // ---------- selection helpers ----------
 const lanesSel = () => LANES.filter(l => { const [r, c] = l.split('|'); return (st.retailer === '__all' || r === st.retailer) && (st.channel === '__all' || c === st.channel); });
-const lanesWithPack = () => lanesSel().filter(l => D.series.some(s => s.r + '|' + s.c === l && s.p === st.pack));
+const lanesWithPack = () => lanesSel().filter(l => {
+  if (!D.series.some(s => s.r + '|' + s.c === l && s.p === st.pack)) return false;
+  if (D.meta && D.meta.hide_empty_lanes) { const [r, c] = l.split('|'); return !!getS(r, c, 'Malee', st.pack); }
+  return true;
+});
 const brandsAt = (l, p) => D.series.filter(s => s.r + '|' + s.c === l && (!p || s.p === p)).map(s => s.b);
 function compFor(l) {
   const [r, c] = l.split('|');
@@ -98,6 +113,8 @@ const HATCH = 'repeating-linear-gradient(45deg,rgba(128,128,128,.20) 0 4px,trans
 const zoneBg = z => z.cls === 'none' ? HATCH : ZONE[z.cls][z.shade === 2 ? 1 : 0];
 const zoneFill = z => z.cls === 'none' ? 'rgba(128,128,128,.12)' : ZONE[z.cls][z.shade === 2 ? 1 : 0];
 const bandCache = {};
+// v8.2: one rounding rule for the page and the bands CSV (jround() in etl.py): snap float noise at 1e-6, then round half up
+const rnd = (x, n) => { const i = Math.floor(x * 1e6 + 0.5), q = 10 ** (6 - n); return Math.floor((i + q / 2) / q) / 10 ** n; };
 function bandFor(r, c, p, b) {
   if (!b) return null;
   const key = [r, c, p, b, st.from, st.to].join('|'); if (key in bandCache) return bandCache[key];
@@ -112,10 +129,10 @@ function bandFor(r, c, p, b) {
   if (!v.length) return (bandCache[key] = null);
   // median competitor RSP over the same days
   const cr = []; for (let d = Math.max(lo, m.sd, cs.sd); d <= Math.min(hi, m.ed, cs.ed); d += DAY) { const a = m.rsp[Math.round((d - m.sd) / DAY)], q = cs.rsp[Math.round((d - cs.sd) / DAY)]; if (a && q) cr.push(q / bot); }
-  const base = Math.round(med(v) * 10) / 10, h = D.meta.band_half, crm = med(cr);
-  return (bandCache[key] = { base, lo: Math.round((base - h) * 10) / 10, hi: Math.round((base + h) * 10) / 10, n: v.length, basis, comp_rsp: crm, baht_lo: crm * (base - h) / 100, baht_hi: crm * (base + h) / 100 });
+  const base = rnd(med(v), 1), h = D.meta.band_half, crm = med(cr);   // v8.2: rnd() = same rounding as the ETL / bands CSV
+  return (bandCache[key] = { base, lo: rnd(base - h, 1), hi: rnd(base + h, 1), n: v.length, basis, comp_rsp: crm, brand: b, baht_lo: crm * (base - h) / 100, baht_hi: crm * (base + h) / 100 });
 }
-const PACK_IMG = { Malee: ['malee-namhom', 'malee-young'], Chaba: ['chaba'], 'Coco Love': ['coco-love'], 'Coco Max': ['coco-max'], Tipco: ['tipco'], UFC: ['ufc'], Unif: ['unif-cocodee'], 'Coco Dee': ['unif-cocodee'], if: ['if'] };
+const PACK_IMG = MULTI ? { 'Coco Max': ['coco-max-350'] } : { Malee: ['malee-namhom', 'malee-young'], Chaba: ['chaba'], 'Coco Love': ['coco-love'], 'Coco Max': ['coco-max'], Tipco: ['tipco'], UFC: ['ufc'], Unif: ['unif-cocodee'], 'Coco Dee': ['unif-cocodee'], if: ['if'] };
 const shot = (b, cls = 'thumb') => (PACK_IMG[b] || ['placeholder']).map(f => `<img class="${cls}${f === 'placeholder' ? ' ph' : ''}" src="assets/packshots/${f}.${f === 'placeholder' ? 'svg' : 'webp'}${vq}" alt="${esc(b)}" loading="lazy">`).join('');
 function classifyDays(m, cs, band) {
   const out = [];
@@ -152,15 +169,15 @@ function runTip(run, band, main, l) {
   let h = lt + `<b>${esc(zLabel(run))}</b><br>${fmtD(run.s)} – ${fmtD(run.e)} (${esc(nt(ds.length, 'days'))})`;
   if (run.cls === 'none') return h + '<br>' + esc(band ? t('zNoneTip') : t('noBand'));
   h += `<br>${esc(bn('Malee'))}: ${rng(ds.map(z => z.um), v => '฿' + v.toFixed(2))}${ds.some(z => z.mc) ? ' (' + esc(t('onPromoShort')) + ')' : ''}`;
-  h += `<br>${esc(main)}: ${rng(ds.map(z => z.uc), v => '฿' + v.toFixed(2))}${ds.some(z => z.cc) ? ' (' + esc(t('onPromoShort')) + ')' : ''}`;
+  h += `<br>${esc(main)}: ${rng(ds.map(z => z.uc), v => '฿' + v.toFixed(2))}${esc(eqRng(main, ds.map(z => z.uc)))}${ds.some(z => z.cc) ? ' (' + esc(t('onPromoShort')) + ')' : ''}`;
   h += `<br>${esc(t('index'))}: ${rng(ds.map(z => z.i), v => v.toFixed(1))} · ${esc(t('tipBand'))} ${band.lo}–${band.hi}`;
   const ucs = [...new Set(ds.map(z => z.uc))].sort((a, b) => a - b);
-  h += `<br>${esc(t('tipBahtBand'))}: ` + [ucs[0], ucs[ucs.length - 1]].filter((v, i, a) => a.indexOf(v) === i).map(u => `฿${(u * band.lo / 100).toFixed(2)}–${(u * band.hi / 100).toFixed(2)}` + (ucs.length > 1 ? ` (${esc(main)} ฿${u.toFixed(2)})` : '')).join(' · ');
+  h += `<br>${esc(t('tipBahtBand'))}: ` + [ucs[0], ucs[ucs.length - 1]].filter((v, i, a) => a.indexOf(v) === i).map(u => `฿${rnd(u * band.lo / 100, 2).toFixed(2)}–${rnd(u * band.hi / 100, 2).toFixed(2)}` + (ucs.length > 1 ? ` (${esc(main)} ฿${u.toFixed(2)}${eqML(main) ? ', ' + esc(t('eqShort', { ml: eqML(main) })) : ''})` : '')).join(' · ');
   const rs = Object.entries(reasons).sort((a, b) => b[1] - a[1]);
   if (rs.length) h += `<br>${esc(t('tipReason'))}: ` + rs.map(([k, n]) => esc(t('r_' + k)) + (rs.length > 1 ? ` (${n})` : '')).join('; ');
   return h;
 }
-const bandChip = (band) => band ? `<span class="bandchip" data-tip="${esc(t('bandTip', { b: band.base, n: band.n, w: band.basis === 'range' ? t('wRange', { a: fmtD(st.from), b: fmtD(st.to) }) : t('wAllFb'), h: D.meta.band_half, cr: band.comp_rsp.toFixed(2), lo: band.baht_lo.toFixed(2), hi: band.baht_hi.toFixed(2) }))}">${band.lo}–${band.hi} · ฿${band.baht_lo.toFixed(0)}–${band.baht_hi.toFixed(0)}</span>` : `<span class="flag ns">${esc(t('noBand'))}</span>`;
+const bandChip = (band) => band ? `<span class="bandchip" data-tip="${esc(t('bandTip', { b: band.base, n: band.n, w: band.basis === 'range' ? t('wRange', { a: fmtD(st.from), b: fmtD(st.to) }) : t('wAllFb'), h: D.meta.band_half, cr: rnd(band.comp_rsp, 2).toFixed(2), cre: eqTag(band.brand, v => v.toFixed(2), band.comp_rsp), lo: rnd(band.baht_lo, 2).toFixed(2), hi: rnd(band.baht_hi, 2).toFixed(2) }))}">${band.lo}–${band.hi} · ฿${rnd(band.baht_lo, 0)}–${rnd(band.baht_hi, 0)}</span>` : `<span class="flag ns">${esc(t('noBand'))}</span>`;
 function zSummary(zst) {
   if (!zst || !zst.n) return `<span class="zchip none">${esc(t('zNone'))}</span>`;
   const sh = shares(zst);
@@ -200,13 +217,14 @@ const nsFlag = why => `<span class="flag ns" data-tip="${esc(t('notSoldTip'))}">
 function opt(sel, items, val) { sel.innerHTML = items.map(([v, l]) => `<option value="${esc(v)}"${v === val ? ' selected' : ''}>${esc(l)}</option>`).join(''); }
 let note = '';
 function buildFilters() {
+  { const fz = $('fSize'); if (fz) opt(fz, [['1000', sizeLbl(1000)], ['350', sizeLbl(350)], ['330', sizeLbl(330)]], String(SZ)); }
   const rets = [...new Set(LANES.map(l => l.split('|')[0]))];
   opt($('fRetailer'), [['__all', t('allRetailers')], ...rets.map(r => [r, r])], st.retailer);
   { const pv = $('fRetLogo'); if (pv) pv.innerHTML = st.retailer === '__all' ? '' : rLogo(st.retailer); }
   const chans = [...new Set(LANES.filter(l => st.retailer === '__all' || l.startsWith(st.retailer + '|')).map(l => l.split('|')[1]))].sort();
   if (st.channel !== '__all' && !chans.includes(st.channel)) { note = t('noteChanReset', { c: st.channel }); st.channel = '__all'; }
   opt($('fChannel'), [['__all', t('allChannels')], ...chans.map(c => [c, chn(c)])], st.channel);
-  const packs = ['single', 'x2', 'x3'].filter(p => lanesSel().some(l => brandsAt(l, p).length));
+  const packs = ['single', 'x2', 'x3', 'x6', 'x12', 'x24', 'x36'].filter(p => lanesSel().some(l => brandsAt(l, p).length));
   if (!packs.includes(st.pack)) { note = t('notePackReset', { p: t('pack_' + st.pack) }); st.pack = packs.find(p => lanesSel().some(l => brandsAt(l, p).includes('Malee'))) || packs[0] || 'single'; }
   opt($('fPack'), packs.map(p => [p, t('pack_' + p)]), st.pack);
   const comps = [...new Set(lanesSel().flatMap(l => brandsAt(l, st.pack)).filter(b => b !== 'Malee'))].sort();
@@ -226,6 +244,7 @@ function wire() {
   const on = (id, k, f) => $(id).addEventListener('change', e => { st[k] = f ? f(e.target) : e.target.value; st.page = 0; refresh(); });
   on('fRetailer', 'retailer'); on('fChannel', 'channel'); on('fPack', 'pack'); on('fComp', 'comp'); on('fLanes', 'lanes'); on('fVariant', 'variant'); on('fMech', 'mech');
   on('fTourist', 'tourist', el => el.checked);
+  { const fz = $('fSize'); if (fz) fz.addEventListener('change', e => { try { localStorage.setItem('cocoSize', e.target.value); } catch (er) { } const u = new URL(location.href); u.searchParams.set('size', e.target.value); location.href = u.toString(); }); }
   const dateCh = () => { const a = parse($('fFrom').value || iso(MIN_D)), b = parse($('fTo').value || iso(MAX_D)); st.from = Math.max(MIN_D, Math.min(a, b)); st.to = Math.min(MAX_D, Math.max(a, b)); document.querySelectorAll('#fPreset button').forEach(x => x.classList.remove('on')); refresh(); };
   $('fFrom').addEventListener('change', dateCh); $('fTo').addEventListener('change', dateCh);
   document.querySelectorAll('#fPreset button').forEach(b => b.addEventListener('click', () => { setPreset(+b.dataset.m); document.querySelectorAll('#fPreset button').forEach(x => x.classList.toggle('on', x === b)); refresh(); }));
@@ -252,16 +271,19 @@ function applyLang() {
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   $('search').placeholder = t('search');
   $('srcNote').textContent = t('srcNote', { d: fmtD(parse(D.meta.extract_date)), n: D.meta.n_actual_rows });
-  document.title = t('title');
+  const titleK = SZ === 350 ? 'title350' : SZ === 330 ? 'title330' : 'title';
+  document.title = t(titleK);
+  if (MULTI) { const h = document.querySelector('h1[data-i18n="title"]'); if (h) h.textContent = t(titleK); document.querySelectorAll('a[download]').forEach(a => { if (/coco_\d+_/.test(a.getAttribute('href') || '')) a.href = a.getAttribute('href').replace(/coco_\d+_/, 'coco_' + SZ + '_'); }); }
 }
 function refresh() { applyLang(); buildFilters(); render(); }
 function renderChrome() {
   const sel = id => { const e = $(id); return e && e.selectedIndex >= 0 ? e.options[e.selectedIndex].text : ''; };
-  $('filterSum').textContent = [sel('fRetailer'), sel('fChannel'), sel('fPack'), sel('fComp'), fmtD(st.from) + ' – ' + fmtD(st.to)].filter(Boolean).join(' · ');
-  document.querySelectorAll('.limits').forEach(e => e.innerHTML = `<strong>${esc(t('limitsTag'))}</strong><span>${esc(t('limits'))}</span>`);
+  $('filterSum').textContent = [sizeLbl(SZ), sel('fRetailer'), sel('fChannel'), sel('fPack'), sel('fComp'), fmtD(st.from) + ' – ' + fmtD(st.to)].filter(Boolean).join(' · ');
+  const sizeNote = SZ === 350 ? t('sizeNote350') : SZ === 330 ? t('sizeNote330') : '';
+  document.querySelectorAll('.limits').forEach(e => e.innerHTML = `<strong>${esc(t('limitsTag'))}</strong><span>${esc(t('limits'))}${sizeNote ? ' ' + esc(sizeNote) : ''}</span>`);
 }
 function strategic(fn) { const sv = [st.mech, st.tourist]; st.mech = '__all'; st.tourist = false; try { return fn(); } finally { [st.mech, st.tourist] = sv; } }
-function render() { const tp = $('tip'); if (tp) tp.classList.add('hidden'); renderChrome(); ({ overview: () => strategic(renderOverview), calendar: renderCalendar, price: renderPrice, mix: renderMix, anom: renderAnom, data: renderData })[st.tab](); }
+function render() { const tp = $('tip'); if (tp) tp.classList.add('hidden'); renderChrome(); ({ overview: () => strategic(renderOverview), calendar: renderCalendar, price: renderPrice, mix: renderMix, anom: renderAnom, data: renderData, match: renderMatch })[st.tab](); }
 
 // ---------- overview ----------
 // ---------- v4: shares, diagnosis, verdict ----------
@@ -306,24 +328,24 @@ function diag(x) {
     const uMed = medOf(days.map(z => z.uc)), tgt = uMed == null ? null : uMed * hi / 100;
     if (k === 'comp_promo') {
       let s = t('whyCompPromo', { c, p, cp: pct(x.cst && x.cst.pd), mp: pct(x.ms && x.ms.pd) });
-      const mm = compMechOn(x.r, x.c, x.cp.brand, days); if (mm) s += t('whyMech', { m: esc(mm.m), u: bR(mm.u) });
-      why.push(s); acts.push(t('actCompPromo', { c, x: bF(tgt), u: bR(uMed) }));
+      const mm = compMechOn(x.r, x.c, x.cp.brand, days); if (mm) s += t('whyMech', { m: esc(mm.m), u: bR(mm.u), ue: eqTag(x.cp.brand, bR, mm.u) });
+      why.push(s); acts.push(t('actCompPromo', { c, x: bF(tgt), u: bR(uMed), ue: eqTag(x.cp.brand, bR, uMed) }));
     } else if (k === 'both_shallower') {
       let s = t('whyShallow', { c, p, md: pct(x.ms && x.ms.depth), cd: pct(x.cst && x.cst.depth) });
-      const mm = compMechOn(x.r, x.c, x.cp.brand, days); if (mm) s += t('whyMech', { m: esc(mm.m), u: bR(mm.u) });
-      why.push(s); acts.push(t('actShallow', { c, x: bF(tgt), u: bR(uMed) }));
+      const mm = compMechOn(x.r, x.c, x.cp.brand, days); if (mm) s += t('whyMech', { m: esc(mm.m), u: bR(mm.u), ue: eqTag(x.cp.brand, bR, mm.u) });
+      why.push(s); acts.push(t('actShallow', { c, x: bF(tgt), u: bR(uMed), ue: eqTag(x.cp.brand, bR, uMed) }));
     } else if (k === 'neither') {
       const me = rspEnds(x.m), ce = rspEnds(x.cs);
       if (me && ce) { const up = me.z - me.a >= 0.5, cch = Math.abs(ce.z - ce.a) >= 0.5;
-        why.push(t(up && !cch ? 'whyListUp' : (up || cch) ? 'whyListChg' : 'whyList', { c, p, a: bR(me.a), b: bR(me.z), ca: bR(ce.a), cb: bR(ce.z) }));
-        acts.push(t('actList', { c, b: bR(me.z), cb: bR(ce.z), x: bF(ce.z * hi / 100) })); }
+        why.push(t(up && !cch ? 'whyListUp' : (up || cch) ? 'whyListChg' : 'whyList', { c, p, a: bR(me.a), b: bR(me.z), ca: bR(ce.a), cb: bR(ce.z), ce: (up && !cch) || !(up || cch) ? eqTag(x.cp.brand, bR, ce.z) : eqTag(x.cp.brand, bR, ce.a, ce.z) }));
+        acts.push(t('actList', { c, b: bR(me.z), cb: bR(ce.z), ce: eqTag(x.cp.brand, bR, ce.z), x: bF(ce.z * hi / 100) })); }
     } else { why.push(t('whyMShallow', { p })); acts.push(t('actMShallow', { x: bF(tgt) })); }
   });
   return { x, sh, tier, main, why, acts };
 }
 const isFallback = cp => cp && cp.def && cp.def.basis === 'fallback' && cp.brand === cp.def.default;
 const fbTag = cp => { if (!isFallback(cp)) return ''; const rk = cp.def.ranking[0]; return ` <span class="flag fb" data-tip="${esc(t('fallbackTip', { d: rk.listed_days }))}">${esc(t('fallbackTag'))}</span>`; };
-const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const cap = s => s && !/^if /.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s; // v8.0: the brand 'if' stays lower-case
 function laneHead(d) {
   if (!d) return '';
   return d.sh.above > 0 && d.main ? t('laneHead', { p: d.sh.above, c: esc(d.x.cp.brand), r: esc(t('r_' + d.main)) }) : t('laneHeadOk', { p: d.sh.in, c: esc(d.x.cp.brand) });
@@ -407,8 +429,8 @@ function strat(x) {
     pat = t('patPromo', { rsp: a && a.rsp != null ? a.rsp.toFixed(1) : t('na'), c, cp: pct(x.cst && x.cst.pd), mp: pct(x.ms && x.ms.pd), p: d.sh.above });
     const deep = a && a.gDep < -5;
     if (deep) pat += ' ' + t('patDeeper', { cd: pct(a.cDep), md: pct(a.mDep) });
-    if (mm) pat += ' ' + t('patMech', { c, m: esc(mm.m), u: bR(mm.u) });
-    q = deep && mm ? t('qDepth', { c, m: esc(mm.m), u: bR(mm.u), r }) : t('qFreq', { c, r });
+    if (mm) pat += ' ' + t('patMech', { c, m: esc(mm.m), u: bR(mm.u), ue: eqTag(x.cp.brand, bR, mm.u) });
+    q = deep && mm ? t('qDepth', { c, m: esc(mm.m), u: bR(mm.u), ue: eqTag(x.cp.brand, bR, mm.u), r }) : t('qFreq', { c, r });
   } else {
     type = 'list';
     pat = t('patList', { x: (a.rsp - 100).toFixed(1), rsp: a.rsp.toFixed(1), avg: a.avg.toFixed(1), n: a.n, in: d.sh.in });
@@ -478,7 +500,7 @@ function weeklyChart(l, m, cs, band, main) {
   let lastM = -1; wk.forEach((w, i) => { const dt = new Date(w.s + 3 * DAY); const mo = dt.getUTCMonth(); if (mo !== lastM) { lastM = mo; svg += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8a94a6">${fmtM(w.s + 3 * DAY)}</text>`; } });
   wk.forEach((w, i) => { if (w.v == null) return;
     const col = w.cls === 'above' ? '#d64545' : w.cls === 'below' ? '#3d7be0' : '#2e9d5b', rr = w.cls === 'in' ? 3 : 5;
-    const tip = `<b>${fmtD(w.s)} – ${fmtD(w.s + 6 * DAY)}</b><br>${esc(t('wkAvg'))}: ${w.v.toFixed(1)}${band ? ` · ${esc(t('tipBand'))} ${band.lo}–${band.hi}` : ''}<br>${esc(bn('Malee'))} ฿${w.um.toFixed(2)} · ${esc(main)} ฿${w.uc.toFixed(2)} (${esc(t('wkPerBottle'))})<br>${esc(t('wkCuts', { m: w.mc, c: w.cc, n: w.n, b: main }))}${w.cls !== 'in' ? `<br><b>${esc(t(w.cls === 'above' ? 'zAbove' : 'zBelow'))}</b>${w.top ? ' – ' + esc(t('r_' + w.top)) : ''}` : ''}`;
+    const tip = `<b>${fmtD(w.s)} – ${fmtD(w.s + 6 * DAY)}</b><br>${esc(t('wkAvg'))}: ${w.v.toFixed(1)}${band ? ` · ${esc(t('tipBand'))} ${band.lo}–${band.hi}` : ''}<br>${esc(bn('Malee'))} ฿${w.um.toFixed(2)} · ${esc(main)} ฿${w.uc.toFixed(2)}${esc(eqTag(main, v => v.toFixed(2), w.uc))} (${esc(t('wkPerBottle'))})<br>${esc(t('wkCuts', { m: w.mc, c: w.cc, n: w.n, b: main }))}${w.cls !== 'in' ? `<br><b>${esc(t(w.cls === 'above' ? 'zAbove' : 'zBelow'))}</b>${w.top ? ' – ' + esc(t('r_' + w.top)) : ''}` : ''}`;
     svg += `<circle cx="${X(i)}" cy="${Y(w.v)}" r="${rr}" fill="${col}" stroke="#fff" stroke-width="1.5" data-tip="${esc(tip)}"/>`; });
   svg += `</svg>`;
   const nA = wk.filter(w => w.cls === 'above').length, nB = wk.filter(w => w.cls === 'below').length, nN = vals.length;
@@ -695,14 +717,14 @@ function rspInfo(s) {
   return last == null ? null : { last, lastD, ch };
 }
 function packCard(brand, s, col) {
-  const inf = rspInfo(s), per = D.meta.size_ml / 100, img = (PACK_IMG[brand] || [])[0];
+  const inf = rspInfo(s), per = D.meta.size_ml / 100, img = (PACK_IMG[brand] || [])[0], fr = s && s.ml ? s.ml / SZ : 1;   // v8.0: fr converts the size-adjusted price back to the SKU's own shelf price
   const pic = img ? `<img class="pk-img" src="assets/packshots/${img}.webp${vq}" alt="${esc(bn(brand))}" loading="lazy">` : `<span class="pk-ph" title="${esc(t('pkNoShot'))}"><img src="assets/packshots/placeholder.svg${vq}" alt=""><em>${esc(t('pkNoShot'))}</em></span>`;
   let body;
   if (!inf) body = `<div class="pk-note">${esc(t('pkNoRsp'))}</div>`;
   else {
     const c = inf.ch, lastC = c[c.length - 1];
-    body = `<div class="pk-price"><span class="nw"><b>${fB(inf.last)}</b><span class="pk-u">/${esc(t('pkBottle'))}</span></span> <span class="pk-sep">·</span> <span class="nw">฿${(inf.last / per).toFixed(2)}<span class="pk-u">/100 ${esc(t('pkMl'))}</span></span></div>` +
-      (lastC ? `<div class="pk-note chg">${esc(t('pkChange', { a: fB(lastC.a), b: fB(lastC.b), d: fmtD(lastC.d) }))}${c.length > 1 ? ' ' + esc(t('pkMore', { n: c.length - 1 })) : ''}</div>` : `<div class="pk-note">${esc(t('pkStable'))}</div>`);
+    body = `<div class="pk-price"><span class="nw"><b>${fB(inf.last * fr)}</b><span class="pk-u">/${esc(t('pkBottle'))}${fr !== 1 ? ' ' + esc(sizeLbl(s.ml)) : ''}</span></span> <span class="pk-sep">·</span> <span class="nw">฿${(inf.last / per).toFixed(2)}<span class="pk-u">/100 ${esc(t('pkMl'))}</span></span></div>` +
+      (lastC ? `<div class="pk-note chg">${esc(t('pkChange', { a: fB(lastC.a * fr), b: fB(lastC.b * fr), d: fmtD(lastC.d) }))}${c.length > 1 ? ' ' + esc(t('pkMore', { n: c.length - 1 })) : ''}</div>` : `<div class="pk-note">${esc(t('pkStable'))}</div>`);
   }
   return `<div class="pk-card" style="--pk:${col}">${pic}<div class="pk-txt"><div class="pk-brand">${brandTag(brand, col)}</div>${body}</div></div>`;
 }
@@ -753,7 +775,7 @@ function renderAnom() {
   const all = D.windows.filter(w => w.anomaly && (st.retailer === '__all' || w.retailer === st.retailer) && (st.channel === '__all' || w.channel === st.channel));
   $('anomSub').textContent = t('anomSub', { a: D.meta.n_anomalies });
   const c = (lbl, n, nt) => `<div class="stat"><div class="lbl">${esc(t(lbl))}</div><div class="num">${n}</div><div class="note">${esc(t(nt))}</div></div>`;
-  $('exclCards').innerHTML = c('exAnom', D.meta.n_anomalies, 'exAnomNote') + c('exDup', D.meta.n_duplicates, 'exDupNote') + c('exPlan', ex['status=Plan'] || 0, 'exPlanNote') + c('exCancel', ex['status=Cancel'] || 0, 'exCancelNote');
+  $('exclCards').innerHTML = c('exAnom', D.meta.n_anomalies, 'exAnomNote') + c('exDup', D.meta.n_duplicates, 'exDupNote') + c('exPlan', ex['status=Plan'] || 0, 'exPlanNote') + c('exCancel', ex['status=Cancel'] || 0, 'exCancelNote') + (MULTI ? c('exOther', Object.entries(ex).filter(([k]) => /^other/.test(k)).reduce((a, [, v]) => a + v, 0), 'exOtherNote') : '');
   const eff = w => { const ty = w.anomaly_type || ''; return [/date|size/.test(ty) && t('effRow'), /rsp/.test(ty) && t('effRsp'), /price/.test(ty) && t('effPrice')].filter(Boolean).join(' · '); };
   const head = ['thRow', 'fRetailer', 'fChannel', 'thBrand', 'thPack', 'thStart', 'thEnd', 'thMechRaw', 'thDetail', 'thRSP', 'thIssue', 'thUsed'];
   $('anomTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + all.sort((a, b) => (a.retailer + a.brand).localeCompare(b.retailer + b.brand)).map(w => `<tr><td class="num">${w.row_id}</td><td>${retName(w.retailer)}</td><td>${esc(chn(w.channel))}</td><td>${esc(bn(w.brand))}</td><td>${esc(t('pack_' + w.pack_type) || w.pack_type)}</td><td class="small-cell">${esc(w.start || t('na'))}</td><td class="small-cell">${esc(w.end || t('na'))}</td><td>${esc(mr(w.mechanic_raw, w.mechanic_key))}</td><td class="wrap">${esc(String(detTr(w.detail ?? '')).slice(0, 80))}</td><td class="num">${esc(w.rsp ?? '')}</td><td class="wrap"><span class="flag anom">${esc(anomTr(w.anomaly))}</span></td><td class="small-cell">${esc(eff(w))}</td></tr>`).join('') + `</tbody>`;
@@ -772,7 +794,111 @@ function renderData() {
   $('pager').innerHTML = `<button id="pPrev" ${st.page ? '' : 'disabled'}>${esc(t('prev'))}</button><span>${esc(t('page', { p: st.page + 1, n: pages }))}</span><button id="pNext" ${st.page < pages - 1 ? '' : 'disabled'}>${esc(t('next'))}</button>`;
   $('pPrev').onclick = () => { st.page--; renderData(); }; $('pNext').onclick = () => { st.page++; renderData(); };
   const m = D.meta;
-  $('method').innerHTML = window.METHOD_HTML[lang].replace(/\{stale\}/g, m.stale_days).replace(/\{lo\}/g, m.band_single[0]).replace(/\{hi\}/g, m.band_single[1]).replace(/\{pct\}/g, m.out_of_line_pct).replace('{j0}', fmtD(parse(m.jaccard_window[0]))).replace('{b0}', fmtD(parse(m.band_window[0]))).replace('{b1}', fmtD(parse(m.band_window[1]))).replace(/\{h\}/g, m.band_half).replace('{j1}', fmtD(parse(m.jaccard_window[1])));
+  const MF = methodFacts(m);
+  const MH = (window.METHOD_SIZE || {})[SZ] || window.METHOD_350 || {}; const MR = (window.METHOD_SIZE_REPL || {})[SZ] || window.METHOD_350_REPL || {};
+  $('method').innerHTML = ((MULTI ? (MH[lang] || '') : '') + (MULTI ? (MR[lang] || []).reduce((h, [x, y]) => h.split(x).join(y), window.METHOD_HTML[lang]) : window.METHOD_HTML[lang])).replace(/\{(keepLi|ovLi|oolLi|afterEx|p100|endYr|ndup|cutBase|ver|sz|otherSizes)\}/g, (a, k) => MF[k]).replace(/\{stale\}/g, m.stale_days).replace(/\{lo\}/g, m.band_single[0]).replace(/\{hi\}/g, m.band_single[1]).replace(/\{pct\}/g, m.out_of_line_pct).replace('{j0}', fmtD(parse(m.jaccard_window[0]))).replace('{b0}', fmtD(parse(m.band_window[0]))).replace('{b1}', fmtD(parse(m.band_window[1]))).replace(/\{h\}/g, m.band_half).replace('{j1}', fmtD(parse(m.jaccard_window[1])));
+}
+
+
+// ---------- v9.0 competitor match tab ----------
+function badgeStatus(st) {
+  const s = String(st || '');
+  let k = 'other';
+  if (/^Confirmed/.test(s)) k = 'confirmed';
+  else if (s === 'Existing rule') k = 'existing';
+  else if (/^Proposed/.test(s)) k = 'proposed';
+  else if (/Assumed typo/i.test(s)) k = 'assumed';
+  else if (s === 'Not in the data') k = 'nodata';
+  else if (s === 'Excluded') k = 'excluded';
+  else if (/No competitor/i.test(s)) k = 'none';
+  else if (/Not matched/i.test(s)) k = 'unmatched';
+  const label = k === 'confirmed' ? t('stConfirmed') : k === 'existing' ? t('stExisting') : k === 'proposed' ? t('stProposed')
+    : k === 'assumed' ? t('stAssumed') : k === 'nodata' ? t('stNotInData')
+    : k === 'excluded' ? t('stExcluded') : k === 'none' ? t('stNoComp')
+    : k === 'unmatched' ? t('stUnmatched') : s;
+  return `<span class="mbadge mbadge-${k}">${esc(label)}</span>`;
+}
+function basisLbl(b) {
+  const map = { 'Exact size': 'basisExact', 'Analyst rule': 'basisRule', 'Pack-type rule': 'basisPack', 'Assumed typo': 'basisTypo', 'No competitor': 'basisNone', 'Excluded': 'basisExcl' };
+  return map[b] ? t(map[b]) : (b || '—');
+}
+function renderMatch() {
+  const M = (D.match || (D.meta && D.meta.match) || { rows: [], pending_rules: [], pack_type_note: '' });
+  const rows = M.rows || [];
+  $('matchSub').textContent = t('secMatchSub');
+  const sizes = [330, 350, 180, 1000];
+  const isExcl = r => r.status === 'Excluded' || r.status === 'Not in the data';
+  const isOwn = r => r.competitor_brand === 'Malee' && r.competitor_size_ml === r.malee_size && r.malee_size === 1000;
+  let html = `<div class="match-note"><p>${esc(M.pack_type_note || t('matchPackNote'))}</p><p>${esc(t('matchEditNote'))}</p></div>`;
+  const head = `<thead><tr>${['thMBrand','thMSize','thMPack','thMBasis','thMSet','thMStatus','thMRows','thMChans','thMDates'].map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead>`;
+  function rowHtml(r) {
+    const brand = r.competitor_brand ? esc(bn(r.competitor_brand)) + (r.competitor_size_ml && r.competitor_size_ml !== r.malee_size ? ` <span class="hint">${esc(sizeLbl(r.competitor_size_ml))}</span>` : '') : '—';
+    const size = r.competitor_size_ml ? esc(sizeLbl(r.competitor_size_ml)) : '—';
+    const pack = r.competitor_pack_type || '—';
+    const dates = (r.start || r.end) ? `${r.start ? fmtD(parse(r.start)) : '—'} – ${r.end ? fmtD(parse(r.end)) : '—'}` : '—';
+    const tip = r.notes ? ` data-tip="${esc(r.notes)}"` : '';
+    const rowsN = r.status === 'Not in the data' ? '0' : (r.n_actual != null ? r.n_actual : '—');
+    const chans = r.status === 'Not in the data' ? '0' : (r.n_channels != null ? r.n_channels : '—');
+    return `<tr${tip}><td>${brand}</td><td>${size}</td><td>${esc(pack)}</td><td>${esc(basisLbl(r.basis))}</td><td class="small-cell">${esc(r.set_by || '')}</td><td>${badgeStatus(r.status)}</td><td class="num">${rowsN}</td><td class="num">${chans}</td><td class="small-cell">${dates}</td></tr>`;
+  }
+  sizes.forEach(sz => {
+    const rs = rows.filter(r => r.malee_size === sz && !isExcl(r) && !isOwn(r));
+    // typo row (Malee 335) stays in the 330 table
+    const pack = (rs.find(r => r.malee_pack_type) || {}).malee_pack_type || (sz === 330 ? 'aseptic' : sz === 350 ? 'PET' : sz === 180 ? 'aseptic' : '—');
+    const title = t('matchSizeHead', { z: sizeLbl(sz), p: pack || '—' });
+    html += `<h3 class="sec match-h">${esc(title)}</h3>`;
+    if (!rs.length) { html += `<p class="sec-sub">${esc(t('matchEmpty'))}</p>`; return; }
+    html += `<div class="tablewrap"><table class="tbl small compact match-tbl">${head}<tbody>${rs.map(rowHtml).join('')}</tbody></table></div>`;
+  });
+  const excl = rows.filter(isExcl);
+  html += `<h3 class="sec match-h">${esc(t('matchExclHead'))}</h3>`;
+  html += `<div class="tablewrap"><table class="tbl small compact match-tbl">${head}<tbody>${excl.map(rowHtml).join('')}</tbody></table></div>`;
+  const pending = M.pending_rules || [];
+  if (pending.length) {
+    html += `<h3 class="sec match-h">${esc(t('matchPendingHead'))}</h3><ul class="match-pending">`;
+    pending.forEach(pr => { html += `<li><span class="mbadge mbadge-pending">${esc(t('stPending'))}</span> ${esc(pr.text)}</li>`; });
+    html += '</ul>';
+  }
+  $('matchTables').innerHTML = html;
+}
+
+// v8.1: method-text facts (counts, worked examples, version) computed from the loaded data, per size
+function methodFacts(m) {
+  const S = m.method_stats || {}, th = lang === 'th';
+  const P = x => parse(x), sR = r => r.replace(/ \(CPALL\)$/, ''), B = b => th && b === 'Malee' ? 'มะลิ' : b;
+  const mo = ms => { const d = new Date(ms); return th ? d.toLocaleDateString('th-TH-u-ca-gregory', { month: 'short', timeZone: 'UTC' }) : MON[d.getUTCMonth()]; };
+  const dy = ms => new Date(ms).getUTCDate(), yr = ms => new Date(ms).getUTCFullYear();
+  const ranges = list => { // [[start, end], ...] -> "14–27 Apr and 1–13 Sep 2026"
+    const one = list.every(([a, b]) => yr(a) === yr(list[0][0]) && yr(b) === yr(list[0][0]));
+    const r1 = ([a, b]) => (one ? '' : '') + (mo(a) === mo(b) && yr(a) === yr(b) ? `${dy(a)}–${dy(b)} ${mo(b)}` : `${dy(a)} ${mo(a)}${one ? '' : ' ' + yr(a)}–${dy(b)} ${mo(b)}`) + (one ? '' : ' ' + yr(b));
+    return list.map(r1).join(th ? ' และ ' : ' and ') + (one ? ' ' + yr(list[0][0]) : '');
+  };
+  const f = {};
+  const k = (S.keep_examples || [])[0];
+  const kEx = k ? (th ? ` ตัวอย่าง: ${sR(k.account)} ${chn(k.format)} ${B(k.brand)}${ml(k.key)} ${ranges([[P(k.start), P(k.end)]])} ราคาป้าย ฿${k.rsp}` : ` Example: ${sR(k.account)} ${k.format}, ${B(k.brand)} ${ml(k.key).toLowerCase()} ${ranges([[P(k.start), P(k.end)]])}, list price ฿${k.rsp}.`) : '';
+  f.keepLi = th ? `<li><b>ไม่ใช้ราคาโปรฯ แต่ยังใช้ราคาป้าย:</b> เมื่อราคาโปรฯ ของแถวถูกตัดออก (ราคายกลัง ราคาโปรฯ ไม่มีหรือผิดปกติ) แต่ RSP อยู่ในช่วงที่สมเหตุสมผล จะยังใช้ RSP นั้นเป็นราคาป้าย${kEx}</li>`
+    : `<li><b>Promo price dropped, list price kept:</b> when a row's promo price is excluded (carton price, missing or implausible promo price) but its RSP is within the plausible band, the RSP is still used as the list price.${kEx}</li>`;
+  const ov = S.same_start_overlaps || [], o = ov[0], oL = o ? ov.filter(x => x.account === o.account && x.format === o.format && x.brand === o.brand && x.pack === o.pack && x.hi === o.hi && x.lo === o.lo) : [];
+  const oR = o ? ranges(oL.map(x => [P(x.start), P(x.end)])) : '';
+  f.ovLi = th ? `<li><b>รอบโปรฯ ซ้อนกันแต่ราคาป้ายต่างกัน:</b> ในวันที่ซ้อนกัน ใช้ RSP ของรอบที่เริ่มทีหลัง ถ้าเริ่มวันเดียวกันจะใช้ราคาป้ายที่สูงกว่า${o ? ` (เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.hi} แทน ฿${o.lo} ในช่วง ${oR})` : ''} หลังรอบจบจะใช้ราคาป้ายที่มีผลล่าสุดต่อไป (รอบที่จบทีหลัง ถ้าจบวันเดียวกันใช้รอบที่เริ่มทีหลัง ถ้ายังเท่ากันใช้ราคาที่สูงกว่า)${o ? (o.same_end ? ` เช่น ${sR(o.account)} ${B(o.brand)} ทั้งสองรอบจบวันเดียวกัน (${fmtD(P(o.long_end))}) จึงใช้ ฿${o.long_rsp} ซึ่งสูงกว่า` : ` เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.long_rsp} ของรอบที่จบทีหลัง`) : ''}</li>`
+    : `<li><b>Overlapping windows with different list prices:</b> on days covered by both, the RSP of the window that started last is used; if they start on the same day, the higher list price is kept${o ? ` (e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.hi} rather than ฿${o.lo} on ${oR})` : ''}. After the windows end, the list price last in force is carried forward (the window that ended last; if both end on the same day, the one that started last; if still tied, the higher price)${o ? (o.same_end ? `, e.g. ${sR(o.account)} ${B(o.brand)}: both windows end on ${fmtD(P(o.long_end))}, so the higher ฿${o.long_rsp} is carried` : `, e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.long_rsp}, from the window that ended last`) : ''}.</li>`;
+  const bl = (S.blocks || [])[0], nF = S.n_flagged != null ? S.n_flagged : m.n_anomalies, nS = S.n_strict != null ? S.n_strict : nF;
+  f.oolLi = th ? `<li><b>RSP ผิดแนว:</b> เทียบ RSP แต่ละแถวกับค่ากลางของ RSP ที่ใช้ได้ 3 แถวก่อนหน้าและ 3 แถวถัดไปของสินค้าเดียวกัน ค่ากลางของ 3 ค่าจะไม่สนใจค่าผิดปกติ 1 ค่า จึงนับแถวติดกันไม่เกิน 2 แถวที่มีราคาป้ายผิดปกติเท่ากันเป็นกลุ่มเดียว และตั้งข้อสังเกตทั้งสองแถว` + (bl ? ` (เช่น ${sR(bl.account)} ${chn(bl.format)} ${B(bl.brand)} ฿${bl.rsp} สองครั้งระหว่าง ฿${bl.around}) จึงมี ${nF} แถวที่ถูกตั้งข้อสังเกต ถ้าดูทีละแถวอย่างเคร่งครัดจะได้ ${nS}</li>` : ` ข้อมูล ${SZ} มล. ไม่มีกลุ่มลักษณะนี้ ${nF} แถวที่ถูกตั้งข้อสังเกตจึงเท่ากับการดูทีละแถวอย่างเคร่งครัด</li>`)
+    : `<li><b>RSP out of line:</b> each RSP is compared with the median of the 3 previous and the 3 next clean RSPs of the same line. Because a median of 3 ignores one odd value, a run of up to 2 consecutive rows with the same odd list price counts as one block and both rows are flagged` + (bl ? ` (e.g. ${sR(bl.account)} ${bl.format} ${B(bl.brand)} ฿${bl.rsp} twice between ฿${bl.around}s). That is why ${nF} rows are flagged; a strict one-row-at-a-time reading would give ${nS}.</li>` : `. The ${SZ} ml data has no such block, so the ${nF} flagged rows are the same under a strict one-row-at-a-time reading.</li>`);
+  const ax = (S.after_extract || [])[0];
+  f.afterEx = ax ? (th ? ` เช่น แถวที่เริ่ม ${fmtD(P(ax.start))} ถูกตัดออก` : `; e.g. a row starting ${fmtD(P(ax.start))} is dropped`) : '';
+  f.p100 = MULTI ? (th ? `ราคาต่อขวด × 100 ÷ ขนาดสินค้า (มล.) (÷ ${SZ / 100} สำหรับขวด ${SZ} มล.)` : `per-bottle price × 100 ÷ SKU size in ml (÷ ${SZ / 100} for a ${SZ} ml bottle)`) : (th ? `ราคาต่อขวด ÷ ${SZ / 100}` : `per-bottle price ÷ ${SZ / 100}`);
+  const ey = S.end_years || [];
+  f.endYr = ey.length ? (th ? `ปีสิ้นสุด ${ey.join(', ')} ` : `end year ${ey.join(', ')}, `) : '';
+  f.ndup = S.n_dup != null ? S.n_dup : m.n_duplicates;
+  f.cutBase = MULTI ? (th ? `15 ห้าง-ช่องทางของมุมมอง 1000 มล. ช่วง 12 เดือน (${SZ} มล. ใช้เกณฑ์เดียวกัน)` : `the 15 lanes of the 1000 ml view over 12 months (the same cut-offs are used for ${SZ} ml)`) : (th ? '15 ห้าง-ช่องทางช่วง 12 เดือน' : 'the 15 lanes over 12 months');
+  f.ver = VER || '–'; f.sz = SZ;
+  const os = S.malee_other_sizes || {}, ok = Object.keys(os).map(Number).sort((a, b) => a - b);
+  const pk = z => os[z].packs.map(x => /x\s*(\d+)/i.test(x) ? (th ? 'แพ็ก ' : 'x') + x.match(/x\s*(\d+)/i)[1] : (th ? 'ขวดเดี่ยว' : 'single')).filter((v, i, a) => a.indexOf(v) === i).join(th ? ' และ ' : ' and ');
+  const fl = z => Object.entries(os[z].flavor).map(([a, n]) => `${a}${Object.keys(os[z].flavor).length > 1 ? ' ' + n : ''}`).join(', ');
+  f.otherSizes = ok.length ? (th ? `มะลิโคโค่ขนาดอื่นในไฟล์ไม่อยู่ในมุมมองนี้: ` + ok.map(z => `${z} มล. (${os[z].rows} แถว เกิดขึ้นจริง ${os[z].actual} แถว; ${pk(z)}; Flavor = ${fl(z)})`).join(' และ ')
+    : `Other Malee Coco sizes in the file are not in this view: ` + ok.map(z => `${z} ml (${os[z].rows} ${os[z].rows === 1 ? 'row' : 'rows'}, ${os[z].actual} Actual; ${pk(z)}; Flavor = ${fl(z)})`).join(' and ') + '.') : '';
+  return f;
 }
 
 wire(); refresh();

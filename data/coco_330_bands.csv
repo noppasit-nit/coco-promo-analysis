@@ -1,0 +1,11 @@
+﻿retailer,channel,pack_type,competitor,base,lo,hi,n,basis,comp_rsp,malee_rsp,baht_lo,baht_hi
+Lotus's,Hyper,single,Chaba,100.0,95.0,105.0,113,12m,25.0,25.0,23.75,26.25
+Foodland,Super,single,Coco Love,92.6,87.6,97.6,327,12m,27.0,25.0,23.65,26.35
+The Mall,Super,single,UFC 500 ml,97.1,92.1,102.1,365,12m,25.74,25.0,23.71,26.28
+Lotus's,Hyper,single,Coco Love,96.4,91.4,101.4,365,12m,27.0,25.0,24.68,27.38
+The Mall,Super,single,Coco Love,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+The Mall,Super,single,Chaba 310 ml,93.9,88.9,98.9,365,12m,26.61,25.0,23.66,26.32
+Lotus's,Hyper,single,Chaba 310 ml,93.9,88.9,98.9,365,12m,26.61,25.0,23.66,26.32
+The Mall,Super,single,Chaba,92.6,87.6,97.6,365,12m,27.0,25.0,23.65,26.35
+Foodland,Super,single,Chaba 310 ml,81.0,76.0,86.0,327,12m,30.87,25.0,23.46,26.55
+Foodland,Super,single,Coco Love 310 ml,93.9,88.9,98.9,327,12m,26.61,25.0,23.66,26.32

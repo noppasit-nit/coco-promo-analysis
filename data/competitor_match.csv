@@ -1,0 +1,32 @@
+malee_size,malee_pack_type,competitor_brand,competitor_size_ml,competitor_pack_type,basis,set_by,status,notes
+330,aseptic,Coco Love,330,aseptic,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 330 ml (aseptic) [Unverified].
+330,aseptic,Chaba,330,aseptic,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 330 ml (aseptic) [Unverified].
+330,aseptic,Coco Dee,330,aseptic,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 330 ml (aseptic) [Unverified].
+330,aseptic,if,330,aseptic,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 330 ml (aseptic) [Unverified].
+330,aseptic,Chaba,310,aseptic,Analyst rule,"Analyst, 1 Dec 2026",Confirmed by analyst,Analyst rule: 310 ml competes with Malee 330 ml. Pack type assumed aseptic [Unverified].
+330,aseptic,Coco Love,310,aseptic,Analyst rule,"Analyst, 1 Dec 2026",Confirmed by analyst,Analyst rule: 310 ml competes with Malee 330 ml. Pack type assumed aseptic [Unverified].
+330,aseptic,UFC,500,aseptic,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,Compared per 100 ml and labelled as a different size. Like packs only.
+330,aseptic,UFC,250,aseptic,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,File has UFC 250 ml as an x3 pack only (The Mall Super). Compared per 100 ml; show "No like pack at Malee" where Malee has no x3.
+330,aseptic,Tipco,200,aseptic,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,File has Tipco 200 ml as an x24 pack only (Makro Wholesale). Malee 330 ml has no x24 so the comparison will usually show "No like pack at Malee".
+330,aseptic,Chajing x If,480,aseptic,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,One row in the file (7-Eleven CVS) with no RSP. Compared per 100 ml and labelled as a different size.
+330,aseptic,Malee,335,aseptic,Assumed typo,"Analyst, 1 Dec 2026",Assumed typo [Unverified],"Single Malee row at The Mall Super 23 Jul–12 Aug 2026 recorded as 335 ml. Treated as Malee 330 ml (aseptic) in the 330 ml view. [Unverified]"
+350,PET,Coco Max,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 350 ml (PET) [Unverified].
+350,PET,if,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 350 ml (PET) [Unverified].
+350,PET,Coco Love,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 350 ml (PET) [Unverified].
+350,PET,Chaba,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 350 ml (PET) [Unverified].
+350,PET,UFC,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 350 ml (PET) [Unverified].
+350,PET,Thai Coco,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type assumed to match Malee 350 ml (PET) [Unverified].
+350,PET,Magic Farm Fresh,350,PET,Exact size,"Analyst, 1 Dec 2026",Confirmed by analyst,Exact-size match. Pack type confirmed PET by the analyst for Magic Farm Fresh.
+350,PET,Nichi,250,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,Compared per 100 ml and labelled as a different size. Like packs only.
+350,PET,Magic Farm Fresh,200,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,Compared per 100 ml and labelled as a different size. File has 200 ml as an x3 pack (Max Valu).
+350,PET,Magic Farm Fresh,230,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,Compared per 100 ml and labelled as a different size.
+350,PET,Magic Farm Fresh,240,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,Compared per 100 ml and labelled as a different size. File has 240 ml as x6 and x36 at Makro.
+350,PET,Magic Farm Fresh,250,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,Compared per 100 ml and labelled as a different size.
+350,PET,Pick & Peel,300,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,"Compared per 100 ml and labelled as a different size. File spelling: ""Pick & Peel"". May be the same brand as ""Pick&Peel"" [Unverified]; shown under one display name."
+350,PET,Pick & Peel,230,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,"Compared per 100 ml and labelled as a different size. File spelling: ""Pick&Peel"". May be the same brand as ""Pick & Peel"" [Unverified]; shown under one display name."
+350,PET,คูลคูลเฟรช,280,PET,Pack-type rule,"Analyst, 1 Dec 2026",Proposed - pack-type rule awaiting confirmation,One row in the file (The Mall Super). Compared per 100 ml and labelled as a different size.
+180,aseptic,,,,"No competitor","Analyst, 1 Dec 2026",No competitor for now,Malee 180 ml is aseptic. No competitor for now (shown on this tab only; no 180 ml view). The file has no Actual 180 ml row starting on or before 8 Oct 2026 (one Plan row starts after the extract date).
+,,"Hydaily",350,,Excluded,"Analyst, 1 Dec 2026",Excluded,Analyst: not Coco. One row in the file (7-Eleven CVS) with no RSP. Left out of every size view.
+350,PET,Tipco,320,PET,Pack-type rule,"Analyst, 1 Dec 2026",Not in the data,Analyst: Tipco 320 ml is PET and would match Malee 350 ml but it is not in the file so it is not a competitor.
+330,aseptic,King Island,250,aseptic,Pack-type rule,"Analyst, 1 Dec 2026",Not in the data,Analyst: King Island 250 ml is aseptic. Not in the file so it is not a competitor.
+350,PET,Proudy,280,PET,Pack-type rule,"Analyst, 1 Dec 2026",Not in the data,Analyst: Proudy 280 ml is PET and would match Malee 350 ml but it is not in the file so it is not a competitor.

@@ -1,4 +1,4 @@
-# Malee Coco 1000 ml – Promo Analysis (v3)
+# Malee Coco – Promo Analysis (1000 ml, 350 ml and 330 ml, v9.0)
 
 Static dashboard (no backend). Open `index.html` through any static web server (e.g. `python3 -m http.server`) or GitHub Pages.
 EN / ไทย toggle at the top right.
@@ -10,11 +10,14 @@ EN / ไทย toggle at the top right.
 - `data/coco_1000_daily.csv` – daily price series per retailer + channel + brand + pack (ends 8 Oct 2026)
 - `data/coco_1000_bands.csv` – provisional index band per retailer + channel + pack + competitor
 - `data/coco_1000_zones_default.csv` – daily index, zone and reason vs each lane's default main competitor
-- `assets/packshots/` – 240 px webp packshots (placeholder.svg for brands without one)
+- `data/coco_350_*.csv` / `data/coco_data_350.js` – the 350 ml view (same four CSVs + payload)
+- `data/coco_330_*.csv` / `data/coco_data_330.js` – the 330 ml view
+- `data/competitor_match.csv` – the match table that decides which competitor SKU appears under which Malee size (also shown on the Competitor match tab)
+- `assets/packshots/` – 240 px webp packshots (placeholder.svg / "No packshot" for brands without one)
 
 ## Source and rules (summary – full text in the "Data & method" tab)
 - Source: internal MT promotion file extract (import dates up to 8 Oct 2026). The raw file is **not** included.
-- Scope: Product Group = Coco, 1000 ml (single, x2, x3), every account and format in the file. Malee "All" = Green + Namhom.
+- Scope: Product Group = Coco. 1000 ml (single, x2, x3) as before. 350 ml and 330 ml follow the Competitor match table (like packs only; different sizes compared per 100 ml). Every account and format in the file. Malee "All" = Green + Namhom.
 - Status = Actual and start ≤ 8 Oct 2026 (file extract date) only. Plan / Cancel rows dropped (counted only). Brochure, display,
   order-loading, file path and remark columns are not exported (remark is only used to detect tourist deals).
 - Unit price: Price Off / Lock / Knock / 7-day / member = Tier 1 detail; N-for = detail ÷ N (implied; on multipacks a
@@ -33,8 +36,13 @@ EN / ไทย toggle at the top right.
   12 months of the file (9 Oct 2025 – 8 Oct 2026); full history if nothing overlaps. Switchable in the filter.
 
 ## Rebuild
-`python3 /workspace/coco-promo-build/etl.py` (needs the raw xlsx at /workspace/private-mt-promo/mt_promo.xlsx).
-Adding 330 / 350 ml later: widen the size filter in the ETL; every record already carries `size_ml` and `pack_type`.
+Needs the raw xlsx at `/workspace/private-mt-promo/mt_promo.xlsx` and the match table at `/workspace/coco-promo-build/competitor_match.csv`.
+```
+SIZE=1000 python3 /workspace/coco-promo-build/etl.py
+SIZE=350 python3 /workspace/coco-promo-build/etl.py
+SIZE=330 python3 /workspace/coco-promo-build/etl.py
+```
+The raw xlsx is never copied into the site or the zip. Changing a competitor match means editing the CSV, rebuilding, re-checking every number, and publishing; the page cannot save edits.
 
 ## v4 (Big Boss review fixes)
 - Overview opens with a **Verdict**: headline, recommended actions per lane (ACT = pricier than target on ≥50% of comparable days; WATCH = 35–49%), each with a data-driven "why" and "action". No owner/date column. All text is computed per lane from the daily zones (reasons, competitor mechanic active on those days, list-price changes in the selected dates).
@@ -103,7 +111,7 @@ Logos are trademarks of their owners and are used only to identify retailers in 
 - The Overview ignores the mechanic and tourist filters (a note says which tabs they apply to).
 
 ### Cache busting
-Local assets load with `?v=7.5` (was `?v=7.4` in v7.4) (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=7.5` in `index.html` with the new version (e.g. `?v=7.6`). Nothing else needs to change.
+Local assets load with `?v=9.0` (was `?v=8.2` in v8.2) (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=9.0` in `index.html` with the new version (one of them sits inside the size loader script). Nothing else needs to change.
 
 ## v7.5 (number check fixes, from Checky's v7.4 ledger)
 - ETL: when a row's promo price is excluded (e.g. carton price) but its RSP is plausible, the RSP is kept as the list price (7-Eleven Delivery Malee pre-order row 9001, ฿79 from 24 Sep 2026).
@@ -115,3 +123,39 @@ Local assets load with `?v=7.5` (was `?v=7.4` in v7.4) (styles.css, coco_data.js
 - Duplicate label: "Same retailer, pack, dates, RSP and mechanic: counted once". Missing-size rows show "Size missing".
 - Cut-off: rows starting after 8 Oct 2026 (file extract date) are dropped.
 - Cache version bumped to `?v=7.5`.
+
+## v8.0 (size switch: 1000 ml / 350 ml)
+- **Size switch** is the first control in the Filters panel ("Size" / "ขนาด"). The filter summary now starts with the size (e.g. `350 ml · All retailers · …`). Changing it reloads the page with the other data file.
+- Size choice order: the `?size=350` or `?size=1000` URL parameter, then the last choice saved in the browser (`localStorage cocoSize`). 1000 ml is the default.
+- Data files: `data/coco_data.js` (1000 ml, unchanged from v7.5 apart from the build timestamp) and `data/coco_data_350.js`. CSVs: `data/coco_1000_*.csv` and `data/coco_350_*.csv`. The CSV links switch with the size.
+- 350 ml rules are the same as 1000 ml: actual promos only, the same price-cut definition, per-100 ml index, clean RSP, anomaly checks, band = median clean RSP index ± 5 per lane, best calendar match on price-cut days with fallback, zones, scorecard cut-offs and strategic tags.
+- **Like-for-like matching (350 ml):** competitor SKUs from 300 to 400 ml with the same bottle count. SKUs that are not 350 ml are shown as separate competitors labelled with their size (e.g. "Chaba 310 ml"). Their prices are converted to a 350 ml equivalent (price × 350 ÷ SKU ml) so the index equals the per-100 ml index; the packshot cards show the real shelf price.
+- Competitor SKUs in the 350 ml view: Chaba 350, Chaba 310 ml, Chaba 330 ml, Coco Dee 330 ml, Coco Love 350/310 ml/330 ml, Coco Max 350, Hydaily, if 350, if 330 ml, Magic Farm Fresh, Pick & Peel 300 ml, Thai Coco, UFC.
+- Plausible RSP band (350 ml): ฿5.5–11.5 per 100 ml (฿19.25–40.25 for a 350 ml bottle).
+- Malee Coco Matcha is a separate product and is excluded: rows labelled Matcha, rows with Selected = "Remark", and unlabelled 2026 rows priced ฿32–40 per bottle. Malee LIPOSOS and competitor chocolate flavours are also excluded.
+- Packshots for 350 ml: only Coco Max 350 (`assets/packshots/coco-max-350.webp`, from the SB-3 set). Every other 350 ml card shows the "No packshot" placeholder.
+- ETL: `python3 etl.py` (1000 ml) and `SIZE=350 python3 etl.py` (350 ml), run in `/workspace/coco-promo-build/`. The raw xlsx is not part of the site.
+- Cache version bumped to `?v=8.0`.
+
+## v8.1 (number check fixes, from Checky's v8.0 ledgers)
+- 350 ml: converted 310/330/300 ml prices are stored unrounded (8 decimals) in the data file and rounded only for display. Bands, zones, indexes and baht figures now come from the exact values (e.g. The Mall Super scorecard average index 83.5; Jiffy CVS Coco Love 330 ml band 90.7 (85.7–95.7)).
+- ETL order (both sizes): the RSP plausibility test now runs before a promo is rejected as "above RSP". A promo above an out-of-line RSP is kept (row 2464, Tops Daily CVS Coco Max, 2 for 45 = ฿22.50 vs a ฿20 RSP; ฿20 is flagged and the carried ฿25 RSP is used). 1000 ml: no change.
+- Data & method: counts and worked examples (duplicates, flagged rows, strict-duplicate blocks, kept examples, overlaps, after-extract rows, end years, other Malee sizes) are computed per size from the data (`meta.method_stats`). The version text and the bands CSV name are generic. Multipacks: per 100 ml = per-bottle price × 100 ÷ SKU ml.
+- 350 ml: every converted price shown in baht carries "(350 ml equiv.; shelf ฿X)" / "(เทียบเท่า 350 มล.; ราคาจริงบนชั้นวาง ฿X)". Packshot cards keep the real shelf price.
+- No rule changed (conversion, 300–400 ml window, Malee 330/335 exclusion, Matcha rule, "2 for 35" flags, Jiffy CVS coverage, ฿5.5–11.5 band).
+- Cache version bumped to `?v=8.1`.
+
+## v8.2 (from Checky's v8.1 re-check)
+- Same-start overlaps: the RSP named as carried after both windows now follows the carry-forward rule (latest end, then latest start, then higher RSP) instead of taking the first row on a tie. 350 ml: Big C Hyper Coco Love ฿25 → ฿26 (rows 2293/2294 both run 21 Nov–11 Dec 2024). The method text no longer says "the longer window"; it names the rule and, on a tie, says both windows end on the same day. The daily series already used this rule, so no data changed.
+- Bands: one rounding rule for the page and the bands CSV (`rnd()` in app.js = `jround()` in etl.py: snap floating-point noise at 1e-6, then round half up). The ETL now computes bands from the same stored values, in the same order, as the page. Page and CSV agree on all 1,043 band fields (both sizes).
+- Cache version bumped to `?v=8.2`.
+
+## v9.0 (table-driven matching, 330 ml view, per 100 ml for different sizes)
+- Competitor match is table-driven (`competitor_match.csv`). The 300–400 ml window is gone. Malee 330 ml (aseptic) and Malee 350 ml (PET) each have a confirmed exact-size set, plus pack-type and analyst-rule matches as listed on the Competitor match tab. Pack types are provided by the analyst (1 Dec 2026), not from a public source; Nielsen confirmation is pending.
+- Different-size competitors are compared per 100 ml (index = Malee per 100 ml ÷ competitor per 100 ml × 100), like packs only. Labels show the real shelf price and the price per 100 ml; the old "350 ml equiv." wording is gone. Same rounding rule as v8.2 (snap float noise at 1e-6, then round half up).
+- Size switch: 1000 ml (default), 350 ml, 330 ml (`?size=330` opens the 330 ml view). The 330 ml record is thin (28 Actual rows in 5 channels; Makro is x3 only and ends January 2025); lanes with no Malee data are hidden. Malee 180 ml has no competitor for now and has no view.
+- New "Competitor match" tab (EN/TH) lists every Malee size (330, 350, 180, 1000), the basis, who set it and when, a status badge, and row/channel counts computed from the file. A second section lists excluded brands and brands not in the data. The page cannot save edits.
+- Malee 335 ml (one row at The Mall Super, 23 Jul–12 Aug 2026) is treated as a typo for 330 ml [Unverified] and is kept in the 330 ml series.
+- 1000 ml matching and numbers are unchanged from v8.2 (aside from the new match payload and the cache version).
+- Pending rules, unchanged from v8.2: the Matcha price rule, the ฿5.5–11.5 per 100 ml band, and whether to note or hide Jiffy CVS after 30 Apr 2026.
+- Cache version bumped to `?v=9.0`.
