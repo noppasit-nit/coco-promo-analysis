@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malee Coco 1000 ml – Promo Analysis</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/styles.css?v=9.0">
+<link rel="stylesheet" href="assets/styles.css?v=9.1">
 </head>
 <body>
 <header class="top">
@@ -107,10 +107,10 @@
       <h2 class="sec" data-i18n="secData">Promo windows</h2>
       <div class="log-actions">
         <input id="search" type="search">
-        <a class="btn" href="data/coco_1000_promo.csv?v=9.0" download data-i18n="dlWin">Download windows CSV</a>
-        <a class="btn ghost" href="data/coco_1000_daily.csv?v=9.0" download data-i18n="dlDaily">Download daily CSV</a>
-        <a class="btn ghost" href="data/coco_1000_bands.csv?v=9.0" download data-i18n="dlBands">Bands CSV</a>
-        <a class="btn ghost" href="data/coco_1000_zones_default.csv?v=9.0" download data-i18n="dlZones">Daily zones CSV</a>
+        <a class="btn" href="data/coco_1000_promo.csv?v=9.1" download data-i18n="dlWin">Download windows CSV</a>
+        <a class="btn ghost" href="data/coco_1000_daily.csv?v=9.1" download data-i18n="dlDaily">Download daily CSV</a>
+        <a class="btn ghost" href="data/coco_1000_bands.csv?v=9.1" download data-i18n="dlBands">Bands CSV</a>
+        <a class="btn ghost" href="data/coco_1000_zones_default.csv?v=9.1" download data-i18n="dlZones">Daily zones CSV</a>
       </div>
     </div>
     <p class="sec-sub" id="dataSub"></p>
@@ -124,7 +124,7 @@
     <h2 class="sec" data-i18n="secMatch">Competitor match</h2>
     <p class="sec-sub" id="matchSub"></p>
     <div class="log-actions" style="margin:0 0 12px">
-      <a class="btn ghost" href="data/competitor_match.csv?v=9.0" download data-i18n="dlMatch">Download match table CSV</a>
+      <a class="btn ghost" href="data/competitor_match.csv?v=9.1" download data-i18n="dlMatch">Download match table CSV</a>
     </div>
     <div id="matchTables"></div>
   </section>
@@ -133,8 +133,8 @@
 <footer class="foot" data-i18n="footer">Built from Actual promo rows only; planned and cancelled promos are not shown. Off-promo prices are inferred, not observed. Suggested reads are analysis, not facts.</footer>
 <!-- Cache busting: bump ?v= on every release (see README) -->
 <!-- v9.0 size switch: 1000 ml (default), 350 ml or 330 ml; ?size=330 or ?size=350 in the URL or the saved choice picks the data file -->
-<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=9.0"><\/script>'); })();</script>
-<script src="assets/i18n.js?v=9.0"></script>
-<script src="assets/app.js?v=9.0"></script>
+<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=9.1"><\/script>'); })();</script>
+<script src="assets/i18n.js?v=9.1"></script>
+<script src="assets/app.js?v=9.1"></script>
 </body>
 </html>
