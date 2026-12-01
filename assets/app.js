@@ -132,7 +132,7 @@ function bandFor(r, c, p, b) {
   const base = rnd(med(v), 1), h = D.meta.band_half, crm = med(cr);   // v8.2: rnd() = same rounding as the ETL / bands CSV
   return (bandCache[key] = { base, lo: rnd(base - h, 1), hi: rnd(base + h, 1), n: v.length, basis, comp_rsp: crm, brand: b, baht_lo: crm * (base - h) / 100, baht_hi: crm * (base + h) / 100 });
 }
-const PACK_IMG = MULTI ? { 'Coco Max': ['coco-max-350'] } : { Malee: ['malee-namhom', 'malee-young'], Chaba: ['chaba'], 'Coco Love': ['coco-love'], 'Coco Max': ['coco-max'], Tipco: ['tipco'], UFC: ['ufc'], Unif: ['unif-cocodee'], 'Coco Dee': ['unif-cocodee'], if: ['if'] };
+const PACK_IMG = SZ === 1000 ? { Malee: ['malee-namhom', 'malee-young'], Chaba: ['chaba'], 'Coco Love': ['coco-love'], 'Coco Max': ['coco-max'], Tipco: ['tipco'], UFC: ['ufc'], Unif: ['unif-cocodee'], 'Coco Dee': ['unif-cocodee'], if: ['if'] } : SZ === 350 ? { Malee: ['malee-namhom-350', 'malee-young-350'], 'Coco Max': ['coco-max-350'], if: ['if-350'], 'Coco Love': ['coco-love-350'], 'Thai Coco': ['thai-coco-350'], 'Magic Farm Fresh 250 ml': ['magic-farm-fresh-250'] } : { Malee: ['malee-young-330'], 'Coco Love': ['coco-love-330'], if: ['if-330'], 'Chaba 310 ml': ['chaba-310'], 'UFC 500 ml': ['ufc-500'] };
 const shot = (b, cls = 'thumb') => (PACK_IMG[b] || ['placeholder']).map(f => `<img class="${cls}${f === 'placeholder' ? ' ph' : ''}" src="assets/packshots/${f}.${f === 'placeholder' ? 'svg' : 'webp'}${vq}" alt="${esc(b)}" loading="lazy">`).join('');
 function classifyDays(m, cs, band) {
   const out = [];
@@ -717,8 +717,8 @@ function rspInfo(s) {
   return last == null ? null : { last, lastD, ch };
 }
 function packCard(brand, s, col) {
-  const inf = rspInfo(s), per = D.meta.size_ml / 100, img = (PACK_IMG[brand] || [])[0], fr = s && s.ml ? s.ml / SZ : 1;   // v8.0: fr converts the size-adjusted price back to the SKU's own shelf price
-  const pic = img ? `<img class="pk-img" src="assets/packshots/${img}.webp${vq}" alt="${esc(bn(brand))}" loading="lazy">` : `<span class="pk-ph" title="${esc(t('pkNoShot'))}"><img src="assets/packshots/placeholder.svg${vq}" alt=""><em>${esc(t('pkNoShot'))}</em></span>`;
+  const inf = rspInfo(s), per = D.meta.size_ml / 100, imgs = PACK_IMG[brand] || [], show = MULTI ? imgs : imgs.slice(0, 1), fr = s && s.ml ? s.ml / SZ : 1;   // v8.0: fr converts the size-adjusted price back to the SKU's own shelf price; v9.1: MULTI headers can show both Malee 350 thumbs; 1000 ml still uses the first only
+  const pic = show.length ? `<span class="pk-shots">${show.map(img => `<img class="pk-img" src="assets/packshots/${img}.webp${vq}" alt="${esc(bn(brand))}" loading="lazy">`).join('')}</span>` : `<span class="pk-ph" title="${esc(t('pkNoShot'))}"><img src="assets/packshots/placeholder.svg${vq}" alt=""><em>${esc(t('pkNoShot'))}</em></span>`;
   let body;
   if (!inf) body = `<div class="pk-note">${esc(t('pkNoRsp'))}</div>`;
   else {

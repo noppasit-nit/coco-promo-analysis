@@ -1,4 +1,4 @@
-# Malee Coco – Promo Analysis (1000 ml, 350 ml and 330 ml, v9.0)
+# Malee Coco – Promo Analysis (1000 ml, 350 ml and 330 ml, v9.1)
 
 Static dashboard (no backend). Open `index.html` through any static web server (e.g. `python3 -m http.server`) or GitHub Pages.
 EN / ไทย toggle at the top right.
@@ -111,7 +111,7 @@ Logos are trademarks of their owners and are used only to identify retailers in 
 - The Overview ignores the mechanic and tourist filters (a note says which tabs they apply to).
 
 ### Cache busting
-Local assets load with `?v=9.0` (was `?v=8.2` in v8.2) (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=9.0` in `index.html` with the new version (one of them sits inside the size loader script). Nothing else needs to change.
+Local assets load with `?v=9.1` (was `?v=9.0` in v9.0) (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=9.1` in `index.html` with the new version (one of them sits inside the size loader script). Nothing else needs to change.
 
 ## v7.5 (number check fixes, from Checky's v7.4 ledger)
 - ETL: when a row's promo price is excluded (e.g. carton price) but its RSP is plausible, the RSP is kept as the list price (7-Eleven Delivery Malee pre-order row 9001, ฿79 from 24 Sep 2026).
@@ -159,3 +159,11 @@ Local assets load with `?v=9.0` (was `?v=8.2` in v8.2) (styles.css, coco_data.js
 - 1000 ml matching and numbers are unchanged from v8.2 (aside from the new match payload and the cache version).
 - Pending rules, unchanged from v8.2: the Matcha price rule, the ฿5.5–11.5 per 100 ml band, and whether to note or hide Jiffy CVS after 30 Apr 2026.
 - Cache version bumped to `?v=9.0`.
+
+## v9.1 (packshots for 350 ml and 330 ml)
+- Price-header packshots now appear in the 350 ml and 330 ml views, the same way as in the 1000 ml view. Numbers, match-table statuses and ETL outputs are unchanged from v9.0.
+- Malee thumbs come from the analyst's approved Drive packshots: Namhom 1000 / 350, Young 1L / 350 / 330. The 350 ml Malee header shows both lines (Namhom and Young). The 330 ml header shows Young 330 only (no Namhom 330 was in the Drive). The 1000 ml Malee thumbs were refreshed from the same Drive 1000 / 1L files under the existing filenames; the 1000 ml header still shows Namhom first, with both lines in the versus block.
+- New 350 ml competitor thumbs: Coco Max 350 (already in v9.0, regenerated to the same 111×240 canvas), if 350, Coco Love 350, Thai Coco 350, and Magic Farm Fresh 250 ml (proposed different-size match). New 330 ml competitor thumbs: if 330, Coco Love 330, Chaba 310 ml, UFC 500 ml.
+- Still no public packshot found (card stays "No packshot"): 350 ml — Chaba 350, UFC 350, Magic Farm Fresh 350, Magic Farm Fresh 200/230/240 ml, Nichi 250 ml, Pick & Peel 230/300 ml, คูลคูลเฟรช 280 ml; 330 ml — Chaba 330, Coco Dee 330, Coco Love 310 ml, UFC 250 ml, Tipco 200 ml, Chajing x If 480 ml.
+- Sources for every image are in `assets/packshots/SOURCES.md`. Official brand sites first; Lotus's used only as a flagged retailer fallback when the brand site had no clean front-on shot. Public pages only.
+- Cache version bumped to `?v=9.1`.
