@@ -124,6 +124,12 @@ Local assets load with `?v=10.0` (preview redesign) (styles.css, coco_data.js, i
 - Overview lists active lanes only, with a quiet note for lanes that have no comparable days. Lane Deep-Dive opens on the clicked lane, or on the worst red lane when opened directly.
 - Cache version bumped to `?v=10.1`. Data files are unchanged.
 
+## v10.2 preview (v4 scorecards + single filter bar)
+- Mechanic sits in row 2 of the warm sand filter band. Lane Deep-Dive uses a quiet breadcrumb instead of a second white filter bar.
+- Overview uses a 3-card executive scorecard. Lane Deep-Dive uses one hairlined scorecard with an inline main-rival picker.
+- Returning from Lane Deep-Dive to Overview restores the previous Overview lane list.
+- Cache version bumped to `?v=10.2`. Data files are unchanged.
+
 ## v7.5 (number check fixes, from Checky's v7.4 ledger)
 - ETL: when a row's promo price is excluded (e.g. carton price) but its RSP is plausible, the RSP is kept as the list price (7-Eleven Delivery Malee pre-order row 9001, ฿79 from 24 Sep 2026).
 - ETL bands CSV: baht edges now use the page's formula: competitor median RSP per bottle × (baseline rounded to 1 dp ± 5) ÷ 100.

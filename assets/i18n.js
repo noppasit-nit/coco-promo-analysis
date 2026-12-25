@@ -735,6 +735,26 @@ Object.assign(window.I18N.en, {
   laneChartFoot: 'Other rivals shown: {others}. Right axis: index converted to ฿ at {rival} RSP {rsp}. Bars labelled with discount depth vs RSP.',
   secMix3Sub: 'Four groups across every brand in the selected filters. Hover or expand a row for the exact mechanic breakdown.'
 });
+Object.assign(window.I18N.en, {
+  kpiRed: 'Red lanes · ≥50% days pricier',
+  kpiWatch: 'Watch lane · 35–49% days pricier',
+  kpiGap: 'Promo depth gap · median cut vs RSP',
+  lanesWord: 'lanes',
+  kpiGapNote3: '{u} of {n} Malee cuts <10% off · rivals ran {d} cuts ≥25%',
+  backLanesN: '← All {n} lanes',
+  ourBrand: 'OUR BRAND',
+  avgShort: 'Avg',
+  avgPriceIndex: 'Avg price index',
+  targetBand: 'Target band',
+  priceCutDays: 'Price-cut days',
+  provisional: 'provisional',
+  xOfYDays: '{x} of {y} days',
+  overBandPts: '+{n} pts over band',
+  underBandPts: '−{n} pts under band',
+  inBandPill: 'In band',
+  maleeVsRival: 'Malee vs {r}',
+  fMech: 'Mechanic:'
+});
 Object.assign(window.I18N.th, {
   title: 'วิเคราะห์โปรโมชันมาลี',
   fGroup: 'กลุ่มสินค้า', fFlavor: 'รสชาติ', fAccount: 'ห้าง/ร้านค้า',
@@ -771,5 +791,25 @@ Object.assign(window.I18N.th, {
   inBandShaded: 'กรอบเป้าหมาย {lo}–{hi} (แรเงา)',
   laneChartFoot: 'คู่แข่งอื่นที่แสดง: {others} แกนขวา: แปลงดัชนีเป็นบาทที่ RSP ของ {rival} {rsp} แถบระบุความลึกส่วนลดเทียบ RSP',
   secMix3Sub: 'สี่กลุ่มกลไกของทุกแบรนด์ตามตัวกรองที่เลือก ชี้หรือขยายแถวเพื่อดูรายละเอียดกลไก'
+});
+Object.assign(window.I18N.th, {
+  kpiRed: 'ห้าง-ช่องทางระดับแดง · แพงกว่าเป้า ≥50% ของวัน',
+  kpiWatch: 'ห้าง-ช่องทางที่ต้องเฝ้าดู · แพงกว่าเป้า 35–49% ของวัน',
+  kpiGap: 'ส่วนต่างความลึกส่วนลด · มัธยฐานส่วนลดเทียบ RSP',
+  lanesWord: 'ห้าง-ช่องทาง',
+  kpiGapNote3: '{u} จาก {n} รอบลดราคาของมะลิต่ำกว่า 10% · คู่แข่งมี {d} รอบที่ลด ≥25%',
+  backLanesN: '← ทั้ง {n} ห้าง-ช่องทาง',
+  ourBrand: 'แบรนด์ของเรา',
+  avgShort: 'เฉลี่ย',
+  avgPriceIndex: 'ดัชนีราคาเฉลี่ย',
+  targetBand: 'กรอบเป้าหมาย',
+  priceCutDays: 'วันที่ลดราคา',
+  provisional: 'ชั่วคราว',
+  xOfYDays: '{x} จาก {y} วัน',
+  overBandPts: '+{n} จุด เหนือกรอบ',
+  underBandPts: '−{n} จุด ใต้กรอบ',
+  inBandPill: 'ในกรอบ',
+  maleeVsRival: 'มะลิ เทียบ {r}',
+  fMech: 'กลไกโปรฯ:'
 });
 

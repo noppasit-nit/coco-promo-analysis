@@ -285,6 +285,9 @@ function buildFilters() {
   const comps = [...new Set((st.tab === 'lane' ? allPackLanes() : lanesSel()).flatMap(l => brandsAt(l, st.pack)).filter(b => b !== 'Malee'))].sort();
   if (st.comp !== '__default' && !comps.includes(st.comp)) { note = t('noteCompReset', { c: st.comp }); st.comp = '__default'; }
   opt($('fComp'), [['__default', t('defComp')], ...comps.map(c => [c, c])], st.comp);
+  const mechKeys = [...new Set(W.map(w => w.mechanic_key).filter(Boolean))].sort();
+  if (st.mech !== '__all' && !mechKeys.includes(st.mech)) st.mech = '__all';
+  opt($('fMech'), [['__all', t('allMech')], ...mechKeys.map(m => [m, ml(m)])], st.mech);
   $('fTourist').checked = st.tourist;
   $('fFrom').value = iso(st.from); $('fTo').value = iso(st.to);
   $('fFrom').min = $('fTo').min = iso(MIN_D); $('fFrom').max = $('fTo').max = iso(MAX_D);
@@ -308,7 +311,21 @@ function applyLang() {
   document.querySelectorAll('a[download]').forEach(a => { if (/coco_\d+_/.test(a.getAttribute('href') || '')) a.href = a.getAttribute('href').replace(/coco_\d+_/, 'coco_' + SZ + '_'); });
 }
 function refresh() { applyLang(); buildFilters(); render(); saveNav(); }
+let overviewScope = { retailer: '__all', channel: '__all', comp: '__default', laneSearch: '' };
+function rememberOverviewScope() {
+  if (st.tab !== 'lane') overviewScope = { retailer: st.retailer, channel: st.channel, comp: st.comp, laneSearch: st.laneSearch };
+}
+function restoreOverviewScope() {
+  st.retailer = overviewScope.retailer || '__all';
+  st.channel = overviewScope.channel || '__all';
+  st.comp = overviewScope.comp || '__default';
+  st.laneSearch = overviewScope.laneSearch || '';
+  st.lane = '';
+}
+let openingLane = false;
 function setTab(tab) {
+  if (!openingLane && st.tab === 'overview' && tab !== 'overview') rememberOverviewScope();
+  if (tab === 'overview' && st.tab === 'lane') restoreOverviewScope();
   st.tab = tab;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
@@ -337,10 +354,13 @@ function ensureLane() {
   if (st.lane) { const [r, c] = st.lane.split('|'); st.retailer = r; st.channel = c; }
 }
 function openLane(l) {
+  rememberOverviewScope();
   st.lane = l;
   const [r, c] = l.split('|');
   st.retailer = r; st.channel = c;
+  openingLane = true;
   setTab('lane');
+  openingLane = false;
 }
 function resetFilters() {
   st.group = GROUPS[0]; st.retailer = '__all'; st.channel = '__all'; st.pack = 'single';
@@ -513,15 +533,21 @@ function renderOverview() {
   const cDeep = cWins.filter(w => w.depth_pct >= 25).length;
   const mDeep = mWins.filter(w => w.depth_pct >= 25).length;
   const redSorted = red.slice().sort((a, b) => b.r.pct - a.r.pct);
-  const redLine = redSorted.map(o => `${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%`).join(' · ');
-  const redRivals = [...new Set(red.map(o => o.r.rival))].join(', ');
-  const watchLine = watch.map(o => `${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}`).join(' · ');
-  $('kpiStrip').innerHTML = `
-    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${red.length}</div><div class="kpi-main">${redSorted.map(o => `${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%`).join('<br>') || esc(t('callRedOk'))}</div><div class="note">${esc(t('kpiRedEach', { rivals: redRivals || t('na') }))}</div></div>
-    <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${watch.length}</div><div class="kpi-main">${watchLine || esc(t('na'))}</div><div class="note">${esc(t('kpiWatchNote2', { l: list.length }))}</div></div>
-    <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="hint">${esc(t('vs'))}</span> ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</div><div class="note">${esc(t('kpiGapNote2', { u: mUnder, n: mCutN, d: cDeep, md: mDeep }))}</div></div>`;
+  const redRivals = [...new Set(redSorted.map(o => o.r.rival))].join(', ');
   const active = reads.filter(o => o.r.days > 0);
   const zero = reads.filter(o => !o.r.days);
+  const nLanes = active.length;
+  const gapPts = gap == null ? null : gap;
+  const depthMax = Math.max(mMed || 0, cMed || 0, 1);
+  $('kpiStrip').innerHTML = `
+    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${red.length}<span class="kpi-den">/ ${nLanes} ${esc(t('lanesWord'))}</span></div><div class="chip-row">${redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(t('callRedOk'))}</div><div class="note">${esc(t('kpiRedEach', { rivals: redRivals || t('na') }))}</div></div>
+    <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(t('lanesWord'))}</span></div><div class="chip-row">${watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(t('na'))}</div><div class="note">${esc(t('kpiWatchNote2', { l: list.length }))}</div></div>
+    <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts >= 0 ? '+' : '−') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}</div>
+      <div class="depth-bars">
+        <div class="depth-bar malee"><span>${esc(bn('Malee'))}</span><span class="track"><i style="width:${mMed == null ? 0 : Math.min(100, mMed / depthMax * 100)}%"></i></span><span>${mMed == null ? t('na') : mMed.toFixed(1) + '%'}</span></div>
+        <div class="depth-bar rival"><span>${esc(t('rivals'))}</span><span class="track"><i style="width:${cMed == null ? 0 : Math.min(100, cMed / depthMax * 100)}%"></i></span><span>${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span></div>
+      </div>
+      <div class="note">${esc(t('kpiGapNote3', { u: mUnder, n: mCutN, d: cDeep }))}</div></div>`;
   $('lanesTitle').textContent = t('secLanesN', { n: active.length });
   $('lanesSub').textContent = t('lanesSub', { from: fmtD(st.from), to: fmtD(st.to), n: active.length, vs: st.vs === 'all' ? t('vsAll') : t('vsMain') });
   document.querySelectorAll('#vsToggle button').forEach(b => b.classList.toggle('on', b.dataset.vs === st.vs));
@@ -621,16 +647,14 @@ function renderLane() {
   if (!l) { $('laneBar').innerHTML = `<div class="empty">${esc(t('noPrice'))}</div>`; $('versusHead').innerHTML = ''; $('syncedChart').innerHTML = ''; return; }
   const x = laneInfo(l);
   const read = laneRead(x, false);
-  const mechs = [...new Set(W.filter(w => w.retailer === x.r && w.channel === x.c && w.pack_type === st.pack).map(w => w.mechanic_key))].sort();
-  $('laneBar').innerHTML = `<button type="button" class="back" id="backLanes">${esc(t('backLanes'))}</button>
-    <label>${esc(t('lanePick'))} <select id="laneSwitch">${lanes.map(k => { const [r, c] = k.split('|'); return `<option value="${esc(k)}"${k === l ? ' selected' : ''}>${esc(r)} · ${esc(chn(c))}</option>`; }).join('')}</select></label>
-    <label>${esc(t('mainRival'))} <select id="laneComp">${[['__default', t('defComp')], ...brandsAt(l, st.pack).filter(b => b !== 'Malee').map(b => [b, b])].map(([v, lab]) => `<option value="${esc(v)}"${v === st.comp ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select></label>
-    <label>${esc(t('fMech'))} <select id="laneMech">${[['__all', t('allMech')], ...mechs.map(m => [m, ml(m)])].map(([v, lab]) => `<option value="${esc(v)}"${v === st.mech ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select></label>
+  const activeN = allPackLanes().filter(k => laneRead(laneInfo(k), false).days > 0).length;
+  $('laneBar').innerHTML = `<button type="button" class="back" id="backLanes">${esc(t('backLanesN', { n: activeN }))}</button>
+    <span class="crumb-sep">/</span>
+    <select id="laneSwitch" aria-label="${esc(t('lanePick'))}">${lanes.map(k => { const [r, c] = k.split('|'); return `<option value="${esc(k)}"${k === l ? ' selected' : ''}>${esc(r)} · ${esc(chn(c))}</option>`; }).join('')}</select>
+    <span class="crumb-sep">·</span>
     <span class="status ${read.status[0]}">${esc(t(read.status[1]))}</span>`;
-  $('backLanes').onclick = () => { st.retailer = '__all'; st.channel = '__all'; st.lane = ''; setTab('overview'); };
+  $('backLanes').onclick = () => setTab('overview');
   $('laneSwitch').onchange = e => { st.lane = e.target.value; const [r, c] = st.lane.split('|'); st.retailer = r; st.channel = c; refresh(); };
-  $('laneComp').onchange = e => { st.comp = e.target.value; refresh(); };
-  $('laneMech').onchange = e => { st.mech = e.target.value; refresh(); };
 
   const mRsp = rspInfo(x.m), cRsp = rspInfo(x.cs);
   const band = x.band;
@@ -640,17 +664,33 @@ function renderLane() {
   document.querySelectorAll('#unitToggle button').forEach(b => b.classList.toggle('on', b.dataset.unit === st.unit));
   const cutM = x.ms && x.ms.pd, cutC = x.cst && x.cst.pd;
   const prod = bn('Malee') + ' Coco ' + sizeLbl(SZ);
-  const rivalName = x.cp.ok ? bn(x.cp.brand) + ' ' + sizeLbl(SZ) : t('noComp');
-  $('versusHead').innerHTML = `<div class="versus">
-    <div class="vs-side">${shot('Malee')}<div><div class="vs-kicker">${esc(t('ourKicker'))}</div><div class="vs-name">${esc(prod)}</div>
-      <div class="vs-meta">${esc(t('rsp'))} ${mRsp == null ? t('na') : baht(mRsp)}<br>${esc(t('periodAvg12'))} ${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')}</div></div></div>
-    <div class="vs-side">${x.cp.ok ? shot(x.cp.brand) : ''}<div><div class="vs-kicker rival">${esc(t('mainRivalKicker'))}</div><div class="vs-name">${esc(rivalName)}</div>
-      <div class="vs-meta">${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1))}<br>${esc(t('periodAvg12'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div>
-    <div class="vs-stat"><div class="lbl">${esc(t('thIdx'))}</div><div class="v">${x.avgIdx == null ? t('na') : x.avgIdx.toFixed(1)}</div><div class="hint">${esc(t('idxHint', { b: x.cp.brand || t('na') }))}</div></div>
-    <div class="vs-stat"><div class="lbl">${esc(t('daysPricier'))}</div><div class="v hot">${read.pct == null ? t('na') : read.pct.toFixed(0) + '%'}</div><div class="hint">${read.days ? esc(t('xOfY', { x: read.above, y: read.days })) : ''}</div></div>
-    <div class="vs-stat"><div class="lbl">${esc(t('bandProv'))}</div><div class="v">${band ? band.lo + '–' + band.hi : t('na')}</div><div class="hint">${band ? baht(band.baht_lo) + '–' + baht(band.baht_hi) : ''}</div></div>
-    <div class="vs-stat"><div class="lbl">${esc(t('kPromoDays'))}</div><div class="v">${pct(cutM)} <span class="hint">${esc(t('vs'))}</span> ${pct(cutC)}</div></div>
+  const rivals = brandsAt(l, st.pack).filter(b => b !== 'Malee');
+  const rivalSel = x.cp.ok ? x.cp.brand : '';
+  const idxShown = x.avgIdx == null ? null : +x.avgIdx.toFixed(1);
+  let bandPill = '', bandCls = 'in';
+  if (idxShown != null && band) {
+    if (idxShown > band.hi) { bandCls = ''; bandPill = t('overBandPts', { n: (idxShown - band.hi).toFixed(1) }); }
+    else if (idxShown < band.lo) { bandCls = 'under'; bandPill = t('underBandPts', { n: (band.lo - idxShown).toFixed(1) }); }
+    else { bandCls = 'in'; bandPill = t('inBandPill'); }
+  }
+  const pctM = cutM == null ? 0 : cutM * 100, pctC = cutC == null ? 0 : cutC * 100;
+  $('versusHead').innerHTML = `<div class="score-grid">
+    <div class="score-col score-match">
+      <div class="vs-side">${shot('Malee')}<div><div class="vs-kicker">${esc(t('ourBrand'))}</div><div class="vs-name">${esc(prod)}</div>
+        <div class="vs-meta">${esc(t('rsp'))} ${mRsp == null ? t('na') : baht(mRsp, 0)} · ${esc(t('avgShort'))} ${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')}</div></div></div>
+      <div class="vs-mid">${esc(t('vs'))}</div>
+      <div class="vs-side">${x.cp.ok ? shot(x.cp.brand) : ''}<div><div class="vs-kicker rival">${esc(t('mainRivalKicker'))}</div>
+        <div class="rival-pick"><select id="laneComp" aria-label="${esc(t('mainRival'))}">${rivals.map(b => `<option value="${esc(b)}"${b === rivalSel ? ' selected' : ''}>${esc(bn(b))} ${esc(sizeLbl(SZ))}</option>`).join('')}</select></div>
+        <div class="vs-meta">${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1), 0)} · ${esc(t('avgShort'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div>
+    </div>
+    <div class="score-col"><div class="lbl">${esc(t('daysPricier'))}</div><div class="v hot">${read.pct == null ? t('na') : read.pct.toFixed(0) + '%'}</div><div class="hint">${read.days ? esc(t('xOfYDays', { x: read.above, y: read.days })) : ''}</div><div class="prop-bar"><i class="hot" style="width:${read.pct == null ? 0 : Math.min(100, read.pct)}%"></i><i class="ok" style="width:${read.pct == null ? 0 : Math.max(0, 100 - read.pct)}%"></i></div></div>
+    <div class="score-col"><div class="lbl">${esc(t('avgPriceIndex'))}</div><div class="v">${idxShown == null ? t('na') : idxShown.toFixed(1)}</div>${bandPill ? `<span class="band-pill ${bandCls}">${esc(bandPill)}</span>` : ''}</div>
+    <div class="score-col"><div class="lbl">${esc(t('targetBand'))}</div><div class="v">${band ? band.lo + '–' + band.hi : t('na')}</div><div class="hint">${band ? baht(band.baht_lo) + '–' + baht(band.baht_hi) + ' · ' + esc(t('provisional')) : ''}</div></div>
+    <div class="score-col"><div class="lbl">${esc(t('priceCutDays'))}</div><div class="cut-pair"><span class="m">${pct(cutM)}</span><span class="sep">vs</span><span class="c">${pct(cutC)}</span></div>
+      <div class="mini-pair"><div class="track malee"><i style="width:${Math.min(100, pctM)}%"></i></div><div class="track rival"><i style="width:${Math.min(100, pctC)}%"></i></div></div>
+      <div class="hint">${esc(t('maleeVsRival', { r: x.cp.brand || t('na') }))}</div></div>
   </div>`;
+  if ($('laneComp')) $('laneComp').onchange = e => { st.comp = e.target.value; refresh(); };
 
   if (!x.m || !x.cs || !x.band) { $('syncedChart').innerHTML = `<div class="empty">${esc(t('noPrice'))}</div>`; $('chartLegend').innerHTML = ''; return; }
   const zs = x.zs, wk = weekBuckets(zs, x.band);
@@ -939,7 +979,7 @@ function wire() {
     }
     refresh();
   });
-  on('fRetailer', 'retailer'); on('fChannel', 'channel'); on('fPack', 'pack'); on('fComp', 'comp');
+  on('fRetailer', 'retailer'); on('fChannel', 'channel'); on('fPack', 'pack'); on('fComp', 'comp'); on('fMech', 'mech');
   $('fTourist').addEventListener('change', e => { st.tourist = e.target.checked; refresh(); });
   $('fFromBtn').addEventListener('click', e => { e.stopPropagation(); openCal('from'); });
   $('fToBtn').addEventListener('click', e => { e.stopPropagation(); openCal('to'); });
