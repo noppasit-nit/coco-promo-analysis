@@ -366,7 +366,7 @@ function applyLang() {
   $('extractNote').textContent = t('extractNote', { d: fmtD(parse(D.meta.extract_date)) });
   document.querySelectorAll('a[download]').forEach(a => { if (/coco_\d+_/.test(a.getAttribute('href') || '')) a.href = a.getAttribute('href').replace(/coco_\d+_/, 'coco_' + SZ + '_'); });
 }
-function refresh() { applyLang(); if (st.tab === 'lane') ensureLane(); buildFilters(); render(); saveNav(); }
+function refresh() { applyLang(); buildFilters(); if (st.tab === 'lane') ensureLane(); render(); saveNav(); }
 let overviewScope = { retailer: '__all', channel: '__all', comp: '__default', laneSearch: '' };
 function rememberOverviewScope() {
   if (st.tab !== 'lane') overviewScope = { retailer: st.retailer, channel: st.channel, comp: st.comp, laneSearch: st.laneSearch };
@@ -385,7 +385,6 @@ function setTab(tab) {
   st.tab = tab;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
-  if (tab === 'lane') ensureLane();
   refresh();
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
@@ -401,31 +400,23 @@ function filterLanes(list) {
     return (st.retailer === '__all' || r === st.retailer) && (st.channel === '__all' || c === st.channel);
   });
 }
+function matchingLanes() {
+  const packMatch = filterLanes(allPackLanes());
+  const pool = packMatch.length ? packMatch : filterLanes(ALL_LANES);
+  const active = pool.filter(l => laneRead(laneInfo(l), false).days > 0);
+  return active.length ? active : pool;
+}
+function pickPriorityLane(lanes) {
+  const scored = lanes.map(l => ({ l, rd: laneRead(laneInfo(l), false) })).filter(o => o.rd.pct != null);
+  scored.sort((a, b) => b.rd.pct - a.rd.pct || b.rd.days - a.rd.days);
+  return (scored[0] && scored[0].l) || lanes[0] || '';
+}
 function ensureLane() {
   if (st.retailer !== '__all' && st.channel !== '__all') {
     const want = st.retailer + '|' + st.channel;
     if (laneKnown(want) || allPackLanes().includes(want)) { st.lane = want; return; }
   }
-  const packMatch = filterLanes(allPackLanes());
-  if (st.lane && packMatch.includes(st.lane)) {
-    if (st.retailer === '__all' && st.channel === '__all') {
-      const [r, c] = st.lane.split('|');
-      st.retailer = r; st.channel = c;
-    }
-    return;
-  }
-  if (packMatch.length) {
-    const scored = packMatch.map(l => ({ l, rd: laneRead(laneInfo(l), false) })).filter(o => o.rd.pct != null);
-    scored.sort((a, b) => b.rd.pct - a.rd.pct || b.rd.days - a.rd.days);
-    st.lane = (scored[0] && scored[0].l) || packMatch[0];
-  } else {
-    const known = filterLanes(ALL_LANES);
-    st.lane = known[0] || worstLane();
-  }
-  if (st.lane && st.retailer === '__all' && st.channel === '__all') {
-    const [r, c] = st.lane.split('|');
-    st.retailer = r; st.channel = c;
-  }
+  st.lane = pickPriorityLane(matchingLanes());
 }
 function switchToPack(p) {
   st.pack = p;
@@ -760,9 +751,13 @@ function renderLane() {
   const x = laneInfo(l);
   const read = laneRead(x, false);
   const activeN = allPackLanes().filter(k => laneRead(laneInfo(k), false).days > 0).length;
+  const scopeN = matchingLanes().length;
+  const scopeCue = (st.retailer === '__all' || st.channel === '__all') && scopeN > 1
+    ? `<span class="crumb-sep">·</span><span class="crumb-scope">${esc(t('worstOfN', { n: scopeN }))}</span>` : '';
   $('laneBar').innerHTML = `<button type="button" class="back" id="backLanes">${esc(t('backLanesN', { n: activeN }))}</button>
     <span class="crumb-sep">/</span>
     <strong class="crumb-lane">${esc(x.r)} · ${esc(chn(x.c))}</strong>
+    ${scopeCue}
     <span class="crumb-sep">·</span>
     <span class="status ${read.status[0]}">${esc(t(read.status[1]))}</span>`;
   $('backLanes').onclick = () => setTab('overview');
@@ -1140,10 +1135,7 @@ function wire() {
   $('fFlavor').addEventListener('change', e => { st.variant = e.target.value; st.page = 0; refresh(); });
   const on = (id, k) => $(id).addEventListener('change', e => {
     st[k] = e.target.value; st.page = 0;
-    if (st.tab === 'lane' && (k === 'retailer' || k === 'channel')) {
-      if (st.retailer !== '__all' && st.channel !== '__all') st.lane = st.retailer + '|' + st.channel;
-      else ensureLane();
-    }
+    if (st.tab === 'lane' && (k === 'retailer' || k === 'channel')) st.lane = '';
     refresh();
   });
   on('fRetailer', 'retailer'); on('fChannel', 'channel'); on('fPack', 'pack'); on('fComp', 'comp'); on('fMech', 'mech');
@@ -1153,8 +1145,8 @@ function wire() {
   document.querySelectorAll('#fPreset button').forEach(b => b.addEventListener('click', () => { setPreset(+b.dataset.m); refresh(); }));
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('cocoLang', lang); } catch (e) { } refresh(); }));
-  document.querySelectorAll('#vsToggle button').forEach(b => b.addEventListener('click', () => { st.vs = b.dataset.vs; renderOverview(); }));
-  document.querySelectorAll('#unitToggle button').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.unit; if (st.tab === 'lane') renderLane(); }));
+  document.querySelectorAll('#vsToggle button').forEach(b => b.addEventListener('click', () => { st.vs = b.dataset.vs; renderOverview(); saveNav(); }));
+  document.querySelectorAll('#unitToggle button').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.unit; if (st.tab === 'lane') renderLane(); saveNav(); }));
   document.querySelectorAll('#dataTabs button').forEach(b => b.addEventListener('click', () => { st.dsub = b.dataset.dsub; renderDataTab(); }));
   $('moreBtn').addEventListener('click', e => {
     e.stopPropagation();
@@ -1190,7 +1182,6 @@ function wire() {
 wire();
 document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === st.tab));
 document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + st.tab));
-if (st.tab === 'lane') ensureLane();
 refresh();
 window.__cocoState = st;
 })();
