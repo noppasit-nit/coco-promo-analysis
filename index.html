@@ -3,138 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Malee Coco 1000 ml – Promo Analysis</title>
+<title>Malee Coco 1000 ml — Promo Analysis</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/styles.css?v=9.1">
+<link rel="stylesheet" href="assets/styles.css?v=10.0">
 </head>
 <body>
-<header class="top">
-  <div class="top-inner">
-    <div>
-      <h1 data-i18n="title">Malee Coco 1000 ml – Promo Analysis</h1>
-      <p class="sub" data-i18n="subtitle">Promotions that actually ran in modern trade, Malee vs coconut-water competitors. Price index = Malee ÷ competitor per 100 ml × 100.</p>
-    </div>
-    <div class="top-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button data-lang="en" class="on">EN</button><button data-lang="th">ไทย</button>
+<div class="chrome">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1 id="pageTitle" data-i18n="title">Malee Coco 1000 ml — Promo Analysis</h1>
+        <p class="extract" id="extractNote">Extract 8 Oct 2026</p>
       </div>
-      <div class="src-note" id="srcNote"></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="on">EN</button><span class="lang-sep">|</span><button type="button" data-lang="th">ไทย</button>
+      </div>
+    </div>
+    <div class="tab-wrap">
+      <nav class="tab-box" role="tablist" aria-label="Sections">
+        <button type="button" class="tab active" data-tab="overview" data-i18n="tabOverview">Overview</button>
+        <button type="button" class="tab" data-tab="lane" data-i18n="tabLane">Lane Deep-Dive</button>
+        <button type="button" class="tab" data-tab="mech" data-i18n="tabMech">Mechanics</button>
+        <button type="button" class="tab" data-tab="data" data-i18n="tabData">Data</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="filter-pin" id="filterPin">
+    <div class="filter-box" id="filterBox">
+      <div class="filter-row" id="filterRow">
+        <div class="f-group">
+          <span class="f-lbl" data-i18n="fSize">Size</span>
+          <div class="pills" id="fSize" role="group" aria-label="Size">
+            <button type="button" data-size="1000">1000 ml</button>
+            <button type="button" data-size="350">350 ml</button>
+            <button type="button" data-size="330">330 ml</button>
+          </div>
+        </div>
+        <label class="f-group f-retailer" id="fRetWrap">
+          <span class="f-lbl" data-i18n="fRetailer">Retailer</span>
+          <select id="fRetailer"></select>
+        </label>
+        <label class="f-group f-channel" id="fChanWrap">
+          <span class="f-lbl" data-i18n="fChannel">Channel</span>
+          <select id="fChannel"></select>
+        </label>
+        <div class="f-group f-dates">
+          <span class="f-lbl" data-i18n="fDate">Dates</span>
+          <div class="pills" id="fPreset" role="group" aria-label="Date presets">
+            <button type="button" data-m="3">3M</button>
+            <button type="button" data-m="6">6M</button>
+            <button type="button" data-m="12" class="on">12M</button>
+            <button type="button" data-m="0" data-i18n="all">All</button>
+          </div>
+          <input type="date" id="fFrom" aria-label="From date">
+          <span class="date-sep">–</span>
+          <input type="date" id="fTo" aria-label="To date">
+        </div>
+        <div class="f-group f-more">
+          <button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="morePop">More ▾</button>
+          <div class="more-pop hidden" id="morePop" role="dialog" aria-label="More filters">
+            <label><span data-i18n="fComp">Main competitor</span><select id="fComp"></select></label>
+            <label><span data-i18n="fPack">Pack</span><select id="fPack"></select></label>
+            <label><span data-i18n="fVariant">Variant</span><select id="fVariant"></select></label>
+            <label class="switch"><input type="checkbox" id="fTourist"> <span data-i18n="fTourist">Include tourist deals</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="fnote hidden" id="filterNote" role="status"></p>
     </div>
   </div>
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="overview" data-i18n="tabOverview">Overview</button>
-    <button class="tab" data-tab="calendar" data-i18n="tabCalendar">Promo calendar</button>
-    <button class="tab" data-tab="price" data-i18n="tabPrice">Price &amp; index</button>
-    <button class="tab" data-tab="mix" data-i18n="tabMix">Mechanic mix</button>
-    <button class="tab" data-tab="anom" data-i18n="tabAnom">Anomalies</button>
-    <button class="tab" data-tab="data" data-i18n="tabData">Data &amp; method</button>
-    <button class="tab" data-tab="match" data-i18n="tabMatch">Competitor match</button>
-  </nav>
-  <details class="filterbox" id="filterBox"><summary><span class="fb-btn" data-i18n="filtersBtn">Filters</span> <span class="fb-sum" id="filterSum"></span></summary>
-  <div class="filters" id="filters">
-    <label><span data-i18n="fSize">Size</span> <select id="fSize"></select></label>
-    <label><span data-i18n="fRetailer">Retailer</span> <span class="fret"><span id="fRetLogo" class="fret-logo"></span><select id="fRetailer"></select></span></label>
-    <label><span data-i18n="fChannel">Channel</span> <select id="fChannel"></select></label>
-    <label><span data-i18n="fPack">Pack</span> <select id="fPack"></select></label>
-    <label><span data-i18n="fComp">Main competitor</span> <select id="fComp"></select></label>
-    <label><span data-i18n="fLanes">Calendar lanes</span> <select id="fLanes"></select></label>
-    <label><span data-i18n="fVariant">Variant</span> <select id="fVariant"></select></label>
-    <label><span data-i18n="fMech">Mechanic</span> <select id="fMech"></select></label>
-    <label class="switch"><input type="checkbox" id="fTourist"> <span data-i18n="fTourist">Include tourist deals</span></label>
-    <label><span data-i18n="fDate">Dates</span>
-      <input type="date" id="fFrom"> – <input type="date" id="fTo">
-      <span class="seg" id="fPreset"><button data-m="3">3M</button><button data-m="6">6M</button><button data-m="12" class="on">12M</button><button data-m="0" data-i18n="all">All</button></span>
-    </label>
-    <span class="fnote hidden" id="filterNote" role="status"></span>
-    <p class="fscope" id="filtScope"></p>
-  </div>
-  </details>
-</header>
+</div>
 
 <main id="main">
   <section id="tab-overview" class="panel">
-    <div id="verdict" class="verdict"></div>
-    <div id="limits" class="info-banner limits" role="note"></div>
-    <div id="versus" class="versus"></div>
-    <div class="scorecard">
-    <h2 class="sec" data-i18n="secKpi2">Malee vs competitor – key numbers</h2>
-    <p class="sec-sub" id="kpiSub"></p>
-    <div id="kpis"></div>
+    <div class="kpi-strip" id="kpiStrip"></div>
+    <div class="card" id="lanesCard">
+      <div class="card-head">
+        <h2 class="sec" data-i18n="secLanes">All lanes</h2>
+        <div class="pills" id="vsToggle" role="group">
+          <button type="button" data-vs="main" class="on" data-i18n="vsMain">vs Main rival</button>
+          <button type="button" data-vs="all" data-i18n="vsAll">vs All rivals</button>
+        </div>
+      </div>
+      <p class="sec-sub" id="lanesSub"></p>
+      <div class="tablewrap"><table class="tbl lanes-tbl" id="ovTable"></table></div>
     </div>
-    <h2 class="sec" data-i18n="secAlerts">Alerts</h2>
-    <p class="sec-sub" id="alertsSub"></p>
-    <div id="alerts" class="alert-list"></div>
-    <h2 class="sec" data-i18n="secByRetailer">By retailer and channel</h2>
-    <p class="sec-sub" data-i18n="secByRetailerSub">Competitor = best promo-calendar match unless you pick one. Index above 100 means Malee is dearer per 100 ml.</p>
-    <div class="tbl-tools"><button type="button" class="btn ghost small" id="colToggle">Show all columns</button><span class="hint" id="ovRecon"></span></div>
-    <div class="tablewrap"><table class="tbl small compact" id="ovTable"></table></div>
-    <p class="gloss" id="gloss"></p>
+    <div class="playbook">
+      <div class="card" id="playLeft">
+        <h2 class="sec" data-i18n="secPlaybook">Competitive Playbook</h2>
+        <h3 class="subsec" data-i18n="secDepth">Depth distribution</h3>
+        <div id="ovDepth" class="chart"></div>
+        <h3 class="subsec" data-i18n="secMix3">Mechanic mix</h3>
+        <div id="ovMix"></div>
+        <div id="ovCalls" class="callouts"></div>
+        <p class="footnote" data-i18n="playFoot">Based on promo calendar only — no sell-out volume.</p>
+      </div>
+      <div class="card" id="playRight">
+        <h2 class="sec" data-i18n="secTiming">Monthly Promo Timing (Jan–Dec)</h2>
+        <p class="sec-sub" data-i18n="secTimingSub">Share of priced days with a price cut, across all collected years.</p>
+        <div id="heatmap"></div>
+        <div id="monthCalls" class="callouts"></div>
+      </div>
+    </div>
+    <details class="method-disc" id="methodDisc">
+      <summary data-i18n="methodDisc">ⓘ Method &amp; limits</summary>
+      <div class="method-disc-body" id="methodBrief"></div>
+    </details>
   </section>
 
-  <section id="tab-calendar" class="panel hidden">
-    <h2 class="sec" data-i18n="secCal">Promo calendar</h2>
-    <p class="sec-sub" data-i18n="secCalSub">Each block is a promo window that actually ran, coloured by mechanic and labelled with its depth. Dashed purple outline = tourist-only.</p>
-    <div class="cal-legend" id="calLegend"></div>
-    <div id="calendar"></div>
+  <section id="tab-lane" class="panel hidden">
+    <div class="lane-bar card" id="laneBar"></div>
+    <div class="card" id="versusHead"></div>
+    <div class="card" id="dualChart">
+      <div class="card-head">
+        <h2 class="sec" data-i18n="secDual">Promo calendar and price / index</h2>
+        <div class="pills" id="unitToggle" role="group">
+          <button type="button" data-unit="index" class="on" data-i18n="unitIndex">Index</button>
+          <button type="button" data-unit="bottle" data-i18n="unitBottle">฿ / bottle</button>
+          <button type="button" data-unit="p100" id="unitP100" class="hidden" data-i18n="unitP100">฿ / 100ml</button>
+        </div>
+      </div>
+      <div id="chartLegend" class="legend"></div>
+      <div id="syncedChart" class="chart"></div>
+    </div>
   </section>
 
-  <section id="tab-price" class="panel hidden">
-    <h2 class="sec" data-i18n="secPrice2">Daily price per 100 ml and price index</h2>
-    <p class="sec-sub" data-i18n="secPriceSub2">Promo price on promo days, last sensible RSP on other days. Index is drawn only on days where both brands have a price for the same pack.</p>
-    <div id="priceCharts" class="charts"></div>
-  </section>
-
-  <section id="tab-mix" class="panel hidden">
-    <h2 class="sec" data-i18n="secMix">Mechanic mix</h2>
-    <p class="sec-sub" data-i18n="secMixSub2">Share of promo windows by mechanic in the selected retailers and dates. The biggest mechanic per brand is labelled; others at 20% or more get a smaller label.</p>
-    <div id="mix"></div>
-    <h2 class="sec" data-i18n="secDepth">Depth distribution</h2>
-    <p class="sec-sub" data-i18n="secDepthSub">Number of promo windows by discount depth versus RSP. Mechanics with no unit price cut (stamps, gifts, points) are left out.</p>
-    <div id="depth" class="chart"></div>
-  </section>
-
-  <section id="tab-anom" class="panel hidden">
-    <h2 class="sec" data-i18n="secAnom">Anomalies and excluded rows</h2>
-    <p class="sec-sub" id="anomSub"></p>
-    <div id="exclCards" class="stat-cards"></div>
-    <h2 class="sec" data-i18n="secAnomList">Flagged rows</h2>
-    <div class="tablewrap tall"><table class="tbl small" id="anomTable"></table></div>
+  <section id="tab-mech" class="panel hidden">
+    <div class="card">
+      <h2 class="sec" data-i18n="secMix3">Mechanic mix</h2>
+      <p class="sec-sub" data-i18n="secMix3Sub">Three groups across every brand in the selected filters. Hover or expand a row for the exact mechanic breakdown.</p>
+      <div id="mix"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec" data-i18n="secDepth">Depth distribution</h2>
+      <p class="sec-sub" data-i18n="secDepthSub">Promo windows by discount depth versus RSP. Mechanics with no unit price cut are left out.</p>
+      <div id="depth" class="chart"></div>
+    </div>
   </section>
 
   <section id="tab-data" class="panel hidden">
-    <div class="info-banner limits" role="note"></div>
-    <div class="sec-row">
-      <h2 class="sec" data-i18n="secData">Promo windows</h2>
-      <div class="log-actions">
-        <input id="search" type="search">
-        <a class="btn" href="data/coco_1000_promo.csv?v=9.1" download data-i18n="dlWin">Download windows CSV</a>
-        <a class="btn ghost" href="data/coco_1000_daily.csv?v=9.1" download data-i18n="dlDaily">Download daily CSV</a>
-        <a class="btn ghost" href="data/coco_1000_bands.csv?v=9.1" download data-i18n="dlBands">Bands CSV</a>
-        <a class="btn ghost" href="data/coco_1000_zones_default.csv?v=9.1" download data-i18n="dlZones">Daily zones CSV</a>
+    <div class="pills data-tabs" id="dataTabs" role="tablist">
+      <button type="button" data-dsub="windows" class="on" data-i18n="dWindows">Promo windows</button>
+      <button type="button" data-dsub="anom" data-i18n="dAnom">Anomalies</button>
+      <button type="button" data-dsub="match" data-i18n="dMatch">Competitor match</button>
+      <button type="button" data-dsub="method" data-i18n="dMethod">Methodology</button>
+    </div>
+    <div id="dsub-windows" class="card dsub">
+      <div class="sec-row">
+        <h2 class="sec" data-i18n="secData">Promo windows</h2>
+        <div class="log-actions">
+          <input id="search" type="search">
+          <a class="btn" id="dlWin" href="data/coco_1000_promo.csv?v=10.0" download data-i18n="dlWin">Download windows CSV</a>
+          <a class="btn ghost" id="dlDaily" href="data/coco_1000_daily.csv?v=10.0" download data-i18n="dlDaily">Download daily CSV</a>
+          <a class="btn ghost" id="dlBands" href="data/coco_1000_bands.csv?v=10.0" download data-i18n="dlBands">Bands CSV</a>
+          <a class="btn ghost" id="dlZones" href="data/coco_1000_zones_default.csv?v=10.0" download data-i18n="dlZones">Daily zones CSV</a>
+        </div>
       </div>
+      <p class="sec-sub" id="dataSub"></p>
+      <div class="tablewrap tall"><table class="tbl small" id="dataTable"></table></div>
+      <div class="pager" id="pager"></div>
     </div>
-    <p class="sec-sub" id="dataSub"></p>
-    <div class="tablewrap tall"><table class="tbl small" id="dataTable"></table></div>
-    <div class="pager" id="pager"></div>
-    <h2 class="sec" data-i18n="secMethod">Methodology</h2>
-    <div class="method" id="method"></div>
-  </section>
-
-  <section id="tab-match" class="panel hidden">
-    <h2 class="sec" data-i18n="secMatch">Competitor match</h2>
-    <p class="sec-sub" id="matchSub"></p>
-    <div class="log-actions" style="margin:0 0 12px">
-      <a class="btn ghost" href="data/competitor_match.csv?v=9.1" download data-i18n="dlMatch">Download match table CSV</a>
+    <div id="dsub-anom" class="card dsub hidden">
+      <h2 class="sec" data-i18n="secAnom">Anomalies and excluded rows</h2>
+      <p class="sec-sub" id="anomSub"></p>
+      <div id="exclCards" class="stat-cards"></div>
+      <h3 class="subsec" data-i18n="secAnomList">Flagged rows</h3>
+      <div class="tablewrap tall"><table class="tbl small" id="anomTable"></table></div>
     </div>
-    <div id="matchTables"></div>
+    <div id="dsub-match" class="card dsub hidden">
+      <h2 class="sec" data-i18n="secMatch">Competitor match</h2>
+      <p class="sec-sub" id="matchSub"></p>
+      <div class="log-actions" style="margin:0 0 12px">
+        <a class="btn ghost" href="data/competitor_match.csv?v=10.0" download data-i18n="dlMatch">Download match table CSV</a>
+      </div>
+      <div id="matchTables"></div>
+    </div>
+    <div id="dsub-method" class="card dsub hidden">
+      <h2 class="sec" data-i18n="secMethod">Methodology</h2>
+      <div class="method" id="method"></div>
+    </div>
   </section>
 </main>
 <div id="tip" class="tip hidden"></div>
 <footer class="foot" data-i18n="footer">Built from Actual promo rows only; planned and cancelled promos are not shown. Off-promo prices are inferred, not observed. Suggested reads are analysis, not facts.</footer>
-<!-- Cache busting: bump ?v= on every release (see README) -->
-<!-- v9.0 size switch: 1000 ml (default), 350 ml or 330 ml; ?size=330 or ?size=350 in the URL or the saved choice picks the data file -->
-<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=9.1"><\/script>'); })();</script>
-<script src="assets/i18n.js?v=9.1"></script>
-<script src="assets/app.js?v=9.1"></script>
+<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=10.0"><\/script>'); })();</script>
+<script src="assets/i18n.js?v=10.0"></script>
+<script src="assets/app.js?v=10.0"></script>
 </body>
 </html>
