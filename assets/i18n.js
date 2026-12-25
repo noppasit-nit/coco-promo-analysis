@@ -711,7 +711,10 @@ Object.assign(window.I18N.en, {
   kpiWatchNote2: '{l} more lanes read “within target” vs main rival but carry a list-price premium vs the average rival.',
   kpiGapNote2: '{u} of {n} Malee price-cut windows are under 10% off. Main rivals ran {d} windows at 25%+ off; Malee ran {md}.',
   secLanesN: 'All {n} lanes · worst first',
-  lanesSub: '{from} – {to} · single bottle · each lane vs its main rival · % of comparable days · click a row to open the lane',
+  lanesSub: '{from} – {to} · {pack} · {vs} · % of comparable days · click a row to open the lane',
+  lanesVsMain: 'each lane vs its main rival',
+  lanesVsAll: 'each lane vs all rivals',
+  packSingleSub: 'single bottle',
   zeroLanes: '{n} lanes with no comparable days in this range: {lanes}.',
   statusRule: 'Status uses one rule per lane: ≥50% of days pricier = red; 35–49% = amber; under 35% but Malee’s list price is 6–7% above the average rival = “List-price premium” (amber). Index = Malee ÷ main rival price per 100 ml × 100.',
   secPlaybook: 'Competitive playbook · depth & mechanics',
@@ -745,7 +748,7 @@ Object.assign(window.I18N.en, {
   ourBrand: 'OUR BRAND',
   avgShort: 'Avg',
   avgPriceIndex: 'Avg price & index',
-  inBandBaht: 'In-band target {lo}–{hi} (shaded)',
+  inBandBaht: 'In-band target ({lo}–{hi}% of rival ฿)',
   noPromo: 'No promo',
   targetBand: 'Target band',
   priceCutDays: 'Price-cut days',
@@ -755,7 +758,11 @@ Object.assign(window.I18N.en, {
   underBandPts: '−{n} pts under band',
   inBandPill: 'In band',
   maleeVsRival: 'Malee vs {r}',
-  fMech: 'Mechanic:'
+  fMech: 'Mechanic:',
+  noCmpSingle: 'No comparable days in Single bottle',
+  switchPackX3: 'Switch to Pack of 3 (x3)',
+  makroPackHint: 'Makro has data under Pack of 3 (x3)',
+  chartScrollHint: 'Scroll horizontally to view full timeline →'
 });
 Object.assign(window.I18N.th, {
   title: 'วิเคราะห์โปรโมชันมาลี',
@@ -770,7 +777,10 @@ Object.assign(window.I18N.th, {
   kpiWatchNote2: 'อีก {l} แห่งอ่านว่าอยู่ในกรอบเมื่อเทียบคู่แข่งหลัก แต่ราคาป้ายสูงกว่าค่าเฉลี่ยคู่แข่ง',
   kpiGapNote2: '{u} จาก {n} รอบลดราคาของมะลิต่ำกว่า 10% คู่แข่งหลักมี {d} รอบที่ลด 25% ขึ้นไป มะลิมี {md} รอบ',
   secLanesN: 'ทุก {n} ห้าง-ช่องทาง · เรียงจากรายการที่ต้องดูแลก่อน',
-  lanesSub: '{from} – {to} · ขวดเดี่ยว · แต่ละแห่งเทียบคู่แข่งหลัก · % ของวันที่เทียบได้ · คลิกแถวเพื่อเปิดรายละเอียด',
+  lanesSub: '{from} – {to} · {pack} · {vs} · % ของวันที่เทียบได้ · คลิกแถวเพื่อเปิดรายละเอียด',
+  lanesVsMain: 'แต่ละแห่งเทียบคู่แข่งหลัก',
+  lanesVsAll: 'แต่ละแห่งเทียบคู่แข่งทั้งหมด',
+  packSingleSub: 'ขวดเดี่ยว',
   zeroLanes: '{n} ห้าง-ช่องทางที่ไม่มีวันที่เทียบได้ในช่วงนี้: {lanes}',
   statusRule: 'สถานะใช้เกณฑ์เดียวกันทุกแห่ง: แพงกว่าเป้า ≥50% ของวัน = แดง · 35–49% = ส้ม · ต่ำกว่า 35% แต่ราคาป้ายมะลิสูงกว่าค่าเฉลี่ยคู่แข่ง 6–7% = ราคาป้ายสูงกว่า (ส้ม) ดัชนี = ราคามะลิ ÷ คู่แข่งหลัก ต่อ 100 มล. × 100',
   secPlaybook: 'แผนการแข่งขัน · ความลึกส่วนลดและกลไก',
@@ -804,7 +814,7 @@ Object.assign(window.I18N.th, {
   ourBrand: 'แบรนด์ของเรา',
   avgShort: 'เฉลี่ย',
   avgPriceIndex: 'ราคาเฉลี่ยและดัชนี',
-  inBandBaht: 'กรอบเป้าหมาย {lo}–{hi} (แรเงา)',
+  inBandBaht: 'กรอบเป้าหมาย ({lo}–{hi}% ของราคาคู่แข่ง ฿)',
   noPromo: 'ไม่มีโปรฯ',
   targetBand: 'กรอบเป้าหมาย',
   priceCutDays: 'วันที่ลดราคา',
@@ -814,6 +824,10 @@ Object.assign(window.I18N.th, {
   underBandPts: '−{n} จุด ใต้กรอบ',
   inBandPill: 'ในกรอบ',
   maleeVsRival: 'มะลิ เทียบ {r}',
-  fMech: 'กลไกโปรฯ:'
+  fMech: 'กลไกโปรฯ:',
+  noCmpSingle: 'ไม่มีวันที่เทียบได้ในโหมดขวดเดี่ยว',
+  switchPackX3: 'สลับเป็นแพ็ก 3 ขวด (x3)',
+  makroPackHint: 'แม็คโครมีข้อมูลในแพ็ก 3 ขวด (x3)',
+  chartScrollHint: 'เลื่อนแนวนอนเพื่อดูไทม์ไลน์ทั้งหมด →'
 });
 

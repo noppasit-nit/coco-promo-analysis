@@ -257,6 +257,14 @@ function laneRead(x, vsAll) {
 }
 
 const LOGOS = { 'Tops': 'tops', 'Tops Daily': 'tops', 'Big C': 'bigc', 'Big C Mini': 'bigc-mini', 'CJ Express': 'cj', "Lotus's": 'lotuss', "Lotus's Go Fresh": 'lotuss', '7-Eleven (CPALL)': '7-eleven', 'Makro': 'makro', 'Villa': 'villa', 'The Mall': 'themall', 'Foodland': 'foodland', 'Max Valu': 'maxvalu', 'CFW': 'cfw', 'Jiffy': 'jiffy', 'PT': 'pt' };
+const RET_ALIAS = { 'Tops': ['ท็อปส์', 'tops'], 'Tops Daily': ['ท็อปส์', 'tops daily'], 'Big C': ['บิ๊กซี', 'big c'], 'Big C Mini': ['บิ๊กซี มินิ'], 'CJ Express': ['ซีเจ'], "Lotus's": ['โลตัส', 'โลตัสไฮเปอร์'], "Lotus's Go Fresh": ['โลตัส'], '7-Eleven (CPALL)': ['เซเว่น', 'เซเว่นอีเลฟเว่น'], 'Makro': ['แม็คโคร', 'แมคโคร', 'makro'], 'Villa': ['วิลล่า'], 'The Mall': ['เดอะมอลล์'], 'Foodland': ['ฟู้ดแลนด์'], 'Max Valu': ['แม็กซ์แวลู'], 'CFW': ['ซีเอฟดับบลิว'], 'Jiffy': ['จิฟฟี่'], 'PT': ['พีที'] };
+const hasSizeTok = s => /\d+(?:\.\d+)?\s*(ml|oz|มล\.?)/i.test(String(s || ''));
+const rivalSizeLbl = b => (hasSizeTok(b) || hasSizeTok(bn(b))) ? bn(b) : (bn(b) + ' ' + sizeLbl(SZ));
+const laneHay = (r, c) => [r, c, chn(c), ...(RET_ALIAS[r] || [])].join(' ').toLowerCase();
+const laneKnown = l => ALL_LANES.includes(l) || LANES.includes(l);
+const maleePacksAt = l => { const [r, c] = l.split('|'); return ['single', 'x2', 'x3', 'x6', 'x12', 'x24', 'x36'].filter(p => getS(r, c, 'Malee', p)); };
+const makroX3Ready = () => !!getS('Makro', 'Wholesale', 'Malee', 'x3') && st.pack !== 'x3';
+const queryHitsMakro = q => !!q && (/makro|แม็คโคร|แมคโคร/.test(q));
 const rAbbr = r => r.replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase();
 const rLogo = r => LOGOS[r] ? `<span class="rlogo-slot"><img class="rlogo" src="assets/logos/${LOGOS[r]}.png${vq}" alt="" aria-hidden="true" loading="lazy" data-b="${rAbbr(r)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'rbadge',textContent:this.dataset.b}))"></span>` : `<span class="rlogo-slot"><span class="rbadge">${rAbbr(r)}</span></span>`;
 const retName = r => `<span class="rname">${rLogo(r)}${esc(r)}</span>`;
@@ -287,7 +295,7 @@ function buildFilters() {
   const rets = [...new Set(LANES.filter(l => st.channel === '__all' || l.endsWith('|' + st.channel)).map(l => l.split('|')[0]))].sort((a, b) => a.localeCompare(b));
   if (st.retailer !== '__all' && !rets.includes(st.retailer)) { note = t('noteAcctReset', { a: st.retailer }); st.retailer = '__all'; }
   opt($('fRetailer'), [['__all', t('allAccounts')], ...rets.map(r => [r, r])], st.retailer);
-  const packs = ['single', 'x2', 'x3', 'x6', 'x12', 'x24', 'x36'].filter(p => lanesSel().some(l => brandsAt(l, p).length) || allPackLanes().some(l => brandsAt(l, p).length));
+  const packs = ['single', 'x2', 'x3', 'x6', 'x12', 'x24', 'x36'].filter(p => lanesSel().some(l => brandsAt(l, p).length) || allPackLanes().some(l => brandsAt(l, p).length) || LANES.some(l => brandsAt(l, p).length) || p === st.pack);
   if (!packs.includes(st.pack)) { note = t('notePackReset', { p: t('pack_' + st.pack) }); st.pack = packs.find(p => allPackLanes().some(l => brandsAt(l, p).includes('Malee'))) || packs[0] || 'single'; }
   opt($('fPack'), packs.map(p => [p, t('pack_' + p)]), st.pack);
   const comps = [...new Set((st.tab === 'lane' ? allPackLanes() : lanesSel()).flatMap(l => brandsAt(l, st.pack)).filter(b => b !== 'Malee'))].sort();
@@ -306,7 +314,10 @@ function buildFilters() {
   $('moreBtn').textContent = t('moreBtn');
   $('moreBtn').classList.toggle('on', st.comp !== '__default' || st.pack !== 'single' || st.tourist);
   if ($('laneSearch')) $('laneSearch').placeholder = t('searchLanes');
+  if ($('chartScrollHint')) $('chartScrollHint').textContent = t('chartScrollHint');
   if ($('clearBtn')) $('clearBtn').textContent = t('clearBtn');
+  const mechWrap = document.querySelector('.f-mech');
+  if (mechWrap) mechWrap.classList.toggle('hidden', st.tab === 'overview');
 }
 function applyLang() {
   document.documentElement.lang = lang;
@@ -318,7 +329,7 @@ function applyLang() {
   $('extractNote').textContent = t('extractNote', { d: fmtD(parse(D.meta.extract_date)) });
   document.querySelectorAll('a[download]').forEach(a => { if (/coco_\d+_/.test(a.getAttribute('href') || '')) a.href = a.getAttribute('href').replace(/coco_\d+_/, 'coco_' + SZ + '_'); });
 }
-function refresh() { applyLang(); buildFilters(); render(); saveNav(); }
+function refresh() { applyLang(); if (st.tab === 'lane') ensureLane(); buildFilters(); render(); saveNav(); }
 let overviewScope = { retailer: '__all', channel: '__all', comp: '__default', laneSearch: '' };
 function rememberOverviewScope() {
   if (st.tab !== 'lane') overviewScope = { retailer: st.retailer, channel: st.channel, comp: st.comp, laneSearch: st.laneSearch };
@@ -333,7 +344,7 @@ function restoreOverviewScope() {
 let openingLane = false;
 function setTab(tab) {
   if (!openingLane && st.tab === 'overview' && tab !== 'overview') rememberOverviewScope();
-  if (tab === 'overview' && st.tab === 'lane') restoreOverviewScope();
+  if (tab === 'overview' && st.tab !== 'overview') restoreOverviewScope();
   st.tab = tab;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
@@ -347,19 +358,54 @@ function worstLane() {
   scored.sort((a, b) => b.r.pct - a.r.pct || b.r.days - a.r.days);
   return (scored[0] && scored[0].l) || lanes[0] || '';
 }
+function filterLanes(list) {
+  return list.filter(l => {
+    const [r, c] = l.split('|');
+    return (st.retailer === '__all' || r === st.retailer) && (st.channel === '__all' || c === st.channel);
+  });
+}
 function ensureLane() {
-  const lanes = allPackLanes();
   if (st.retailer !== '__all' && st.channel !== '__all') {
     const want = st.retailer + '|' + st.channel;
-    if (lanes.includes(want)) { st.lane = want; return; }
+    if (laneKnown(want) || allPackLanes().includes(want)) { st.lane = want; return; }
   }
-  if (st.lane && lanes.includes(st.lane)) {
-    const [r, c] = st.lane.split('|');
-    if (st.retailer === '__all' && st.channel === '__all') { st.retailer = r; st.channel = c; }
+  const packMatch = filterLanes(allPackLanes());
+  if (st.lane && packMatch.includes(st.lane)) {
+    if (st.retailer === '__all' && st.channel === '__all') {
+      const [r, c] = st.lane.split('|');
+      st.retailer = r; st.channel = c;
+    }
     return;
   }
-  st.lane = worstLane();
-  if (st.lane) { const [r, c] = st.lane.split('|'); st.retailer = r; st.channel = c; }
+  if (packMatch.length) {
+    const scored = packMatch.map(l => ({ l, rd: laneRead(laneInfo(l), false) })).filter(o => o.rd.pct != null);
+    scored.sort((a, b) => b.rd.pct - a.rd.pct || b.rd.days - a.rd.days);
+    st.lane = (scored[0] && scored[0].l) || packMatch[0];
+  } else {
+    const known = filterLanes(ALL_LANES);
+    st.lane = known[0] || worstLane();
+  }
+  if (st.lane && st.retailer === '__all' && st.channel === '__all') {
+    const [r, c] = st.lane.split('|');
+    st.retailer = r; st.channel = c;
+  }
+}
+function switchToPack(p) {
+  st.pack = p;
+  st.page = 0;
+  refresh();
+}
+function bindPackSwitch(root) {
+  (root || document).querySelectorAll('[data-pack-switch]').forEach(btn => {
+    btn.onclick = () => switchToPack(btn.dataset.packSwitch);
+  });
+}
+function laneEmptyHtml(l) {
+  const packs = maleePacksAt(l);
+  const canX3 = packs.includes('x3') && st.pack !== 'x3';
+  const msg = st.pack === 'single' ? t('noCmpSingle') : t('noPrice');
+  const btn = canX3 ? `<button type="button" class="pack-switch" data-pack-switch="x3">${esc(t('switchPackX3'))}</button>` : '';
+  return `<div class="empty lane-empty"><p>${esc(msg)}</p>${btn}</div>`;
 }
 function openLane(l) {
   rememberOverviewScope();
@@ -556,12 +602,14 @@ function renderOverview() {
       </div>
       <div class="note">${esc(t('kpiGapNote3', { u: mUnder, n: mCutN, d: cDeep }))}</div></div>`;
   $('lanesTitle').textContent = t('secLanesN', { n: active.length });
-  $('lanesSub').textContent = t('lanesSub', { from: fmtD(st.from), to: fmtD(st.to), n: active.length, vs: st.vs === 'all' ? t('vsAll') : t('vsMain') });
+  const packSub = st.pack === 'single' ? t('packSingleSub') : t('pack_' + st.pack);
+  $('lanesSub').textContent = t('lanesSub', { from: fmtD(st.from), to: fmtD(st.to), n: active.length, pack: packSub, vs: st.vs === 'all' ? t('lanesVsAll') : t('lanesVsMain') });
   document.querySelectorAll('#vsToggle button').forEach(b => b.classList.toggle('on', b.dataset.vs === st.vs));
   if ($('laneSearch') && $('laneSearch').value !== st.laneSearch) $('laneSearch').value = st.laneSearch;
   const q = (st.laneSearch || '').toLowerCase();
   const sorted = active.slice().sort((a, b) => (b.r.pct == null ? -1 : b.r.pct) - (a.r.pct == null ? -1 : a.r.pct) || (b.r.days - a.r.days))
-    .filter(({ x }) => !q || (x.r + ' ' + x.c + ' ' + chn(x.c)).toLowerCase().includes(q));
+    .filter(({ x }) => !q || laneHay(x.r, x.c).includes(q));
+  const showMakroHint = makroX3Ready() && !sorted.some(({ x }) => x.r === 'Makro') && (queryHitsMakro(q) || st.retailer === 'Makro');
   const head = `<tr><th>${esc(t('thLane'))}</th><th>${esc(t('thRival'))}</th><th>${esc(t('thPricier'))}</th><th>${esc(t('thAvgP'))}</th><th>${esc(t('thIdx'))}</th><th>${esc(t('thStatus'))}</th><th></th></tr>`;
   const body = sorted.map(({ x, r }) => {
     const p = r.pct, barCls = p >= 50 ? 'hot' : p >= 35 ? 'warn' : '';
@@ -569,8 +617,20 @@ function renderOverview() {
     const avg = r.mAvg == null ? t('na') : `<span style="color:#D95F28;font-weight:700">${baht(r.mAvg)}</span> <span class="hint">${esc(t('vs'))}</span> ${r.cAvg == null ? t('na') : baht(r.cAvg)}`;
     return `<tr data-lane="${esc(x.l)}"><td>${laneLabel(x.l)}</td><td>${esc(r.rival === t('allRivals') ? r.rival : bn(r.rival))}</td><td>${bar}</td><td class="num">${avg}</td><td class="num">${r.idx == null ? t('na') : r.idx.toFixed(1)}</td><td><span class="status ${r.status[0]}">${esc(t(r.status[1]))}</span></td><td class="view-link">${esc(t('viewLane'))}</td></tr>`;
   }).join('');
-  $('ovTable').innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="7" class="empty">${esc(t('noPrice'))}</td></tr>`}</tbody>`;
+  const emptyCell = showMakroHint
+    ? `<tr><td colspan="7" class="empty">${esc(t('makroPackHint'))} <button type="button" class="pack-switch" data-pack-switch="x3">${esc(t('switchPackX3'))}</button></td></tr>`
+    : `<tr><td colspan="7" class="empty">${esc(t('noPrice'))}</td></tr>`;
+  $('ovTable').innerHTML = `<thead>${head}</thead><tbody>${body || emptyCell}</tbody>`;
   $('ovTable').querySelectorAll('tbody tr[data-lane]').forEach(tr => tr.addEventListener('click', () => openLane(tr.dataset.lane)));
+  bindPackSwitch($('ovTable'));
+  const ph = $('packHint');
+  if (ph) {
+    if (showMakroHint && body) {
+      ph.innerHTML = `${esc(t('makroPackHint'))} <button type="button" class="pack-switch" data-pack-switch="x3">${esc(t('switchPackX3'))}</button>`;
+      ph.classList.remove('hidden');
+      bindPackSwitch(ph);
+    } else ph.classList.add('hidden');
+  }
   const zn = $('zeroLaneNote');
   if (zero.length) { zn.textContent = t('zeroLanes', { n: zero.length, lanes: zero.map(o => o.x.r + ' ' + chn(o.x.c)).join(', ') }); zn.classList.remove('hidden'); }
   else zn.classList.add('hidden');
@@ -686,7 +746,7 @@ function renderLane() {
         <div class="vs-meta">${esc(t('rsp'))} ${mRsp == null ? t('na') : baht(mRsp, 0)} · ${esc(t('avgShort'))} ${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')}</div></div></div>
       <div class="vs-mid">${esc(t('vs'))}</div>
       <div class="vs-side">${x.cp.ok ? shot(x.cp.brand) : ''}<div><div class="vs-kicker rival">${esc(t('mainRivalKicker'))}</div>
-        <div class="rival-pick"><select id="laneComp" aria-label="${esc(t('mainRival'))}">${rivals.map(b => `<option value="${esc(b)}"${b === rivalSel ? ' selected' : ''}>${esc(bn(b))} ${esc(sizeLbl(SZ))}</option>`).join('')}</select></div>
+        <div class="rival-pick"><select id="laneComp" aria-label="${esc(t('mainRival'))}">${rivals.map(b => `<option value="${esc(b)}"${b === rivalSel ? ' selected' : ''}>${esc(rivalSizeLbl(b))}</option>`).join('')}</select></div>
         <div class="vs-meta">${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1), 0)} · ${esc(t('avgShort'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div>
     </div>
     <div class="score-col"><div class="lbl">${esc(t('daysPricier'))}</div><div class="v hot">${read.pct == null ? t('na') : read.pct.toFixed(0) + '%'}</div><div class="hint">${read.days ? esc(t('xOfYDays', { x: read.above, y: read.days })) : ''}</div><div class="prop-bar"><i class="hot" style="width:${read.pct == null ? 0 : Math.min(100, read.pct)}%"></i><i class="ok" style="width:${read.pct == null ? 0 : Math.max(0, 100 - read.pct)}%"></i></div></div>
@@ -696,9 +756,22 @@ function renderLane() {
       <div class="mini-pair"><div class="track malee"><i style="width:${Math.min(100, pctM)}%"></i></div><div class="track rival"><i style="width:${Math.min(100, pctC)}%"></i></div></div>
       <div class="hint">${esc(t('maleeVsRival', { r: x.cp.brand || t('na') }))}</div></div>
   </div>`;
-  if ($('laneComp')) $('laneComp').onchange = e => { st.comp = e.target.value; refresh(); };
+  if ($('laneComp')) $('laneComp').onchange = e => {
+    const v = e.target.value;
+    const def = D.defaults[`${x.r}|${x.c}|${st.pack}`];
+    st.comp = (def && def.default === v) ? '__default' : v;
+    refresh();
+  };
 
-  if (!x.m || !x.cs || !x.band) { $('syncedChart').innerHTML = `<div class="empty">${esc(t('noPrice'))}</div>`; $('chartLegend').innerHTML = ''; return; }
+  if (!x.m || !x.cs || !x.band) {
+    $('versusHead').innerHTML = laneEmptyHtml(l);
+    $('syncedChart').innerHTML = laneEmptyHtml(l);
+    $('chartLegend').innerHTML = '';
+    if ($('laneChartFoot')) $('laneChartFoot').textContent = '';
+    bindPackSwitch($('versusHead'));
+    bindPackSwitch($('syncedChart'));
+    return;
+  }
   const zs = x.zs, wk = weekBuckets(zs, x.band);
   const others = [...new Set(brandsAt(l, st.pack))].filter(b => b !== 'Malee' && b !== x.cp.brand);
   const topOther = others.map(b => ({ b, n: W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && w.s <= st.to && w.e >= st.from).length })).sort((a, b) => b.n - a.n).slice(0, 2).map(o => o.b);
@@ -715,8 +788,13 @@ function renderLane() {
   if (!isFinite(ilo)) { ilo = 90; ihi = 120; }
   const ipad = (ihi - ilo) * 0.12 || 1; ilo -= ipad; ihi += ipad;
   const bahtVals = [];
-  wk.forEach(w => { if (w.um != null) bahtVals.push(w.um); if (w.uc != null) bahtVals.push(w.uc); });
-  if (x.band) bahtVals.push(x.band.baht_lo, x.band.baht_hi);
+  wk.forEach(w => {
+    if (w.um != null) bahtVals.push(w.um);
+    if (w.uc != null) {
+      bahtVals.push(w.uc);
+      if (x.band) bahtVals.push(w.uc * x.band.lo / 100, w.uc * x.band.hi / 100);
+    }
+  });
   let blo = Math.min(...bahtVals.filter(v => v != null)), bhi = Math.max(...bahtVals.filter(v => v != null));
   if (!isFinite(blo)) { blo = 0; bhi = 1; }
   const bpad = (bhi - blo) * 0.12 || 1; blo -= bpad; bhi += bpad;
@@ -727,7 +805,7 @@ function renderLane() {
   let lo = unit === 'index' ? ilo : blo, hi = unit === 'index' ? ihi : bhi;
   if (unit === 'p100') {
     const pvals = [];
-    wk.forEach(w => { if (w.um != null) pvals.push(p100f(w.um)); if (w.uc != null) pvals.push(p100f(w.uc)); });
+    wk.forEach(w => { if (w.um != null) pvals.push(p100f(w.um)); if (w.uc != null) { const uc = p100f(w.uc); pvals.push(uc); if (x.band) pvals.push(uc * x.band.lo / 100, uc * x.band.hi / 100); } });
     lo = Math.min(...pvals.filter(v => v != null)); hi = Math.max(...pvals.filter(v => v != null));
     if (!isFinite(lo)) { lo = 0; hi = 1; }
     const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
@@ -747,16 +825,16 @@ function renderLane() {
     const x0 = X(run.s), x1 = X(run.e + DAY), wd = Math.max(1, x1 - x0);
     const fill = run.cls === 'over' ? '#FECACA' : run.cls === 'under' ? '#BFDBFE' : '#BBF7D0';
     svg += `<rect x="${x0}" y="10" width="${wd}" height="${bandH}" fill="${fill}"/>`;
-    if (wd > 36) svg += `<text x="${x0 + wd / 2}" y="${10 + 15}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${esc(t(run.cls === 'over' ? 'bandOver' : run.cls === 'under' ? 'bandUnder' : 'bandIn'))}</text>`;
+    if (wd > 36) svg += `<text x="${x0 + wd / 2}" y="${10 + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">${esc(t(run.cls === 'over' ? 'bandOver' : run.cls === 'under' ? 'bandUnder' : 'bandIn'))}</text>`;
   });
   svg += `<text x="${L - 8}" y="${10 + 15}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">${esc(t('bandStrip'))}</text>`;
   tracks.forEach((b, ti) => {
     const y = 18 + bandH + ti * trackH;
     const malee = b === 'Malee';
-    svg += `<text x="${L - (malee ? 52 : 8)}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${malee ? 800 : 500}" fill="#0F172A">${esc(bn(b))}${ti === 1 ? ' · ' + esc(t('mainRivalShort')) : ''}</text>`;
+    svg += `<text x="${L - (malee ? 58 : 8)}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${malee ? 800 : 500}" fill="#0F172A">${esc(bn(b))}${ti === 1 ? ' · ' + esc(t('mainRivalShort')) : ''}</text>`;
     if (malee) {
-      svg += `<rect x="${L - 48}" y="${y + 3}" width="42" height="14" rx="7" fill="#D95F28"/>`;
-      svg += `<text x="${L - 27}" y="${y + 13.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${esc(t('ourTag'))}</text>`;
+      svg += `<rect x="${L - 54}" y="${y + 2}" width="50" height="16" rx="8" fill="#D95F28"/>`;
+      svg += `<text x="${L - 29}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(t('ourTag'))}</text>`;
     }
     svg += `<rect x="${L}" y="${y}" width="${Wd - L - R}" height="20" fill="#FFFFFF" stroke="#E2E8F0"/>`;
     if (malee) svg += `<rect x="${L}" y="${y}" width="3" height="20" fill="#D95F28"/>`;
@@ -766,7 +844,7 @@ function renderLane() {
       const g = mechGroup(w), pal = PASTEL[g] || PASTEL.cut;
       const lbl = g === 'nocut' ? t('lblNoCut') : g === 'multi' ? t('lblMulti') : g === 'member' ? t('lblMember') : (w.depth_pct !== '' && w.depth_pct != null ? '-' + Math.round(w.depth_pct) + '%' : t('gCut'));
       svg += `<rect x="${x0}" y="${y + 2}" width="${wd}" height="16" rx="3" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1"${pal.dash ? ' stroke-dasharray="3 2"' : ''}/>`;
-      if (wd > 28) svg += `<text x="${x0 + wd / 2}" y="${y + 14}" text-anchor="middle" font-size="9" font-weight="700" fill="${pal.ink}">${esc(lbl)}</text>`;
+      if (wd > 28) svg += `<text x="${x0 + wd / 2}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${pal.ink}">${esc(lbl)}</text>`;
     });
   });
   if (unit === 'index' && x.band) {
@@ -776,15 +854,28 @@ function renderLane() {
     svg += `<line x1="${L}" x2="${Wd - R}" y1="${yLo}" y2="${yLo}" stroke="#86EFAC" stroke-width="1"/>`;
     svg += `<text x="${L + 8}" y="${plotT - 4}" font-size="11" font-weight="700" fill="#15803D">${esc(t('inBandShaded', { lo: x.band.lo, hi: x.band.hi }))}</text>`;
     svg += `<line x1="${L}" x2="${Wd - R}" y1="${Yidx(100)}" y2="${Yidx(100)}" stroke="${SLATE}" stroke-width="1.5"/>`;
-    svg += `<text x="${Wd - R - 4}" y="${Yidx(100) - 4}" text-anchor="end" font-size="10" fill="${SLATE}">${esc(x.cp.brand)} = 100</text>`;
+    svg += `<text x="${Wd - R - 4}" y="${Yidx(100) - 4}" text-anchor="end" font-size="11" fill="${SLATE}">${esc(x.cp.brand)} = 100</text>`;
   }
   if (unit !== 'index' && x.band) {
-    const a = unit === 'p100' ? p100f(x.band.baht_lo) : x.band.baht_lo, b = unit === 'p100' ? p100f(x.band.baht_hi) : x.band.baht_hi;
-    const yHi = Ydraw(b), yLo = Ydraw(a);
-    svg += `<rect x="${L}" y="${yHi}" width="${Wd - L - R}" height="${Math.max(1, yLo - yHi)}" fill="rgba(34,197,94,0.14)"/>`;
-    svg += `<line x1="${L}" x2="${Wd - R}" y1="${yHi}" y2="${yHi}" stroke="#86EFAC" stroke-width="1"/>`;
-    svg += `<line x1="${L}" x2="${Wd - R}" y1="${yLo}" y2="${yLo}" stroke="#86EFAC" stroke-width="1"/>`;
-    svg += `<text x="${L + 8}" y="${plotT - 4}" font-size="11" font-weight="700" fill="#15803D">${esc(t('inBandBaht', { lo: baht(a), hi: baht(b) }))}</text>`;
+    const conv = unit === 'p100' ? p100f : (v => v);
+    const runsR = [];
+    let curR = [];
+    wk.forEach(w => {
+      if (w.uc == null) { if (curR.length) { runsR.push(curR); curR = []; } return; }
+      const xx = (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2;
+      const uc = conv(w.uc);
+      curR.push({ x: xx, lo: uc * x.band.lo / 100, hi: uc * x.band.hi / 100 });
+    });
+    if (curR.length) runsR.push(curR);
+    runsR.forEach(run => {
+      if (!run.length) return;
+      const top = run.map(p => p.x.toFixed(1) + ',' + Ydraw(p.hi).toFixed(1));
+      const bot = run.slice().reverse().map(p => p.x.toFixed(1) + ',' + Ydraw(p.lo).toFixed(1));
+      svg += `<polygon class="baht-ribbon" points="${top.concat(bot).join(' ')}" fill="rgba(34,197,94,0.14)"/>`;
+      svg += `<polyline points="${top.join(' ')}" fill="none" stroke="#86EFAC" stroke-width="1"/>`;
+      svg += `<polyline points="${run.map(p => p.x.toFixed(1) + ',' + Ydraw(p.lo).toFixed(1)).join(' ')}" fill="none" stroke="#86EFAC" stroke-width="1"/>`;
+    });
+    svg += `<text x="${L + 8}" y="${plotT - 4}" font-size="11" font-weight="700" fill="#15803D">${esc(t('inBandBaht', { lo: x.band.lo, hi: x.band.hi }))}</text>`;
   }
   const series = unit === 'index'
     ? [{ key: 'v', col: MALEE, w: 2.4 }]
@@ -849,7 +940,7 @@ function renderMech() {
   renderMixRows($('mix'), mixGroups(ws), true);
   const lanesSet = new Set(lanesWithPack());
   const cm = depthBins(ws, w => w.brand === 'Malee');
-  const cc = depthBins(ws, w => { const l = w.retailer + '|' + w.channel; if (!lanesSet.has(l)) return false; const cp = compFor(l); return cp.ok && cp.brand === w.brand; });
+  const cc = depthBins(ws, w => { const l = w.retailer + '|' + w.channel; if (!lanesSet.has(l) || !getS(w.retailer, w.channel, 'Malee', st.pack)) return false; const cp = compFor(l); return cp.ok && cp.brand === w.brand; });
   depthChart($('depth'), cm, cc, bn('Malee'), t('mainRivals'));
 }
 
