@@ -46,8 +46,16 @@ const mechGroup = w => {
   if (w.mechanic_key === 'member' || w.member_only) return 'member';
   return w.mech_group || (w.mechanic_key === 'nfor' || w.mechanic_key === 'bxgy' ? 'multi' : (['stamp', 'gwp', 'premium', 'points', 'pwp', 'basket', 'preorder', 'other'].includes(w.mechanic_key) ? 'nocut' : 'cut'));
 };
-const groupCol = g => g === 'multi' ? MULTI_C : g === 'member' ? MEMBER : g === 'nocut' ? GREY : CUT;
-const groupInk = g => g === 'nocut' ? GREYINK : '#fff';
+const PASTEL = {
+  cut: { fill: '#DBEAFE', stroke: '#93C5FD', ink: '#1E40AF' },
+  multi: { fill: '#EDE9FE', stroke: '#C4B5FD', ink: '#5B21B6' },
+  member: { fill: '#CCFBF1', stroke: '#5EEAD4', ink: '#115E59' },
+  nocut: { fill: '#FFFFFF', stroke: '#94A3B8', ink: '#475569', dash: true }
+};
+const groupCol = g => (PASTEL[g] || PASTEL.cut).fill;
+const groupInk = g => (PASTEL[g] || PASTEL.cut).ink;
+const pastelLegend = () => `<div class="legend pastel-legend"><span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span></div>`;
+const pastelSeg = (k, extra = '') => { const p = PASTEL[k] || PASTEL.cut; return `background:${p.fill};color:${p.ink};border:1px ${p.dash ? 'dashed' : 'solid'} ${p.stroke};${extra}`; };
 const GROUPS = [...new Set((D.windows || []).map(w => w.product_group || w.group).filter(Boolean))];
 if (!GROUPS.length) GROUPS.push('Coco');
 const FLAVORS = [...new Set((D.windows || []).map(w => w.variant).filter(v => v && v !== 'All'))];
@@ -456,13 +464,12 @@ function mixGroups(ws) {
 }
 function renderMixRows(el, rows, expand) {
   if (!rows.length) { el.innerHTML = `<div class="empty">${esc(t('noPrice'))}</div>`; return; }
-  el.innerHTML = `<div class="legend"><span><i style="background:${CUT}"></i>${esc(t('gCut'))}</span><span><i style="background:${MULTI_C}"></i>${esc(t('gMulti'))}</span><span><i style="background:${MEMBER}"></i>${esc(t('gMember'))}</span><span><i style="background:${GREY}"></i>${esc(t('gNoCut'))}</span></div>` +
+  el.innerHTML = pastelLegend() +
     rows.map(r => {
       const segs = ['cut', 'multi', 'member', 'nocut'].map(k => {
         const n = r.g[k] || 0; if (!n) return '';
         const p = Math.round(n / r.n * 100);
-        const col = groupCol(k);
-        return `<span style="width:${n / r.n * 100}%;background:${col};color:${groupInk(k)}" data-tip="${esc(`<b>${esc(bn(r.b))}</b><br>${t('g_' + k)}: ${n} (${p}%)`)}">${p >= 12 ? p + '%' : ''}</span>`;
+        return `<span style="width:${n / r.n * 100}%;${pastelSeg(k)}" data-tip="${esc(`<b>${esc(bn(r.b))}</b><br>${t('g_' + k)}: ${n} (${p}%)`)}">${p >= 12 ? p + '%' : ''}</span>`;
       }).join('');
       const det = Object.entries(r.keys).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(ml(k))} ${n}`).join(' · ');
       return `<div class="mix-row"><div>${brandTag(r.b, r.b === 'Malee' ? MALEE : SLATE)}</div><div class="mix-bar">${segs}</div><div class="hint">${r.n}</div>${expand ? `<div class="mix-detail">${det}</div>` : ''}</div>`;
@@ -478,9 +485,9 @@ function shareStack(el, maleeRows, rivalRows) {
   const m = pack(maleeRows), c = pack(rivalRows);
   const bar = (lab, x) => `<div class="share-row"><div>${esc(lab)}</div><div class="share-bar">${['cut', 'multi', 'member', 'nocut'].map(k => {
     const p = Math.round(x.g[k] / x.n * 100); if (!x.g[k]) return '';
-    return `<span style="width:${x.g[k] / x.n * 100}%;background:${groupCol(k)};color:${groupInk(k)}">${p >= 10 ? p + '%' : ''}</span>`;
+    return `<span style="width:${x.g[k] / x.n * 100}%;${pastelSeg(k)}">${p >= 10 ? p + '%' : ''}</span>`;
   }).join('')}</div></div>`;
-  el.innerHTML = `<div class="legend"><span><i style="background:${CUT}"></i>${esc(t('gCut'))}</span><span><i style="background:${MULTI_C}"></i>${esc(t('gMulti'))}</span><span><i style="background:${MEMBER}"></i>${esc(t('gMember'))}</span><span><i style="background:${GREY}"></i>${esc(t('gNoCut'))}</span></div><div class="share-stack">${bar(bn('Malee') + ' (' + m.n + ')', m)}${bar(t('mainRivals') + ' (' + c.n + ')', c)}</div>`;
+  el.innerHTML = pastelLegend() + `<div class="share-stack">${bar(bn('Malee') + ' (' + m.n + ')', m)}${bar(t('mainRivals') + ' (' + c.n + ')', c)}</div>`;
 }
 
 function monthHeat() {
@@ -650,11 +657,10 @@ function renderLane() {
   const activeN = allPackLanes().filter(k => laneRead(laneInfo(k), false).days > 0).length;
   $('laneBar').innerHTML = `<button type="button" class="back" id="backLanes">${esc(t('backLanesN', { n: activeN }))}</button>
     <span class="crumb-sep">/</span>
-    <select id="laneSwitch" aria-label="${esc(t('lanePick'))}">${lanes.map(k => { const [r, c] = k.split('|'); return `<option value="${esc(k)}"${k === l ? ' selected' : ''}>${esc(r)} · ${esc(chn(c))}</option>`; }).join('')}</select>
+    <strong class="crumb-lane">${esc(x.r)} · ${esc(chn(x.c))}</strong>
     <span class="crumb-sep">·</span>
     <span class="status ${read.status[0]}">${esc(t(read.status[1]))}</span>`;
   $('backLanes').onclick = () => setTab('overview');
-  $('laneSwitch').onchange = e => { st.lane = e.target.value; const [r, c] = st.lane.split('|'); st.retailer = r; st.channel = c; refresh(); };
 
   const mRsp = rspInfo(x.m), cRsp = rspInfo(x.cs);
   const band = x.band;
@@ -684,9 +690,9 @@ function renderLane() {
         <div class="vs-meta">${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1), 0)} · ${esc(t('avgShort'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div>
     </div>
     <div class="score-col"><div class="lbl">${esc(t('daysPricier'))}</div><div class="v hot">${read.pct == null ? t('na') : read.pct.toFixed(0) + '%'}</div><div class="hint">${read.days ? esc(t('xOfYDays', { x: read.above, y: read.days })) : ''}</div><div class="prop-bar"><i class="hot" style="width:${read.pct == null ? 0 : Math.min(100, read.pct)}%"></i><i class="ok" style="width:${read.pct == null ? 0 : Math.max(0, 100 - read.pct)}%"></i></div></div>
-    <div class="score-col"><div class="lbl">${esc(t('avgPriceIndex'))}</div><div class="v">${idxShown == null ? t('na') : idxShown.toFixed(1)}</div>${bandPill ? `<span class="band-pill ${bandCls}">${esc(bandPill)}</span>` : ''}</div>
+    <div class="score-col"><div class="lbl">${esc(t('avgPriceIndex'))}</div><div class="v">${idxShown == null ? t('na') : idxShown.toFixed(1)}</div><div class="hint">${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')} ${esc(t('vs'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div>${bandPill ? `<span class="band-pill ${bandCls}">${esc(bandPill)}</span>` : ''}</div>
     <div class="score-col"><div class="lbl">${esc(t('targetBand'))}</div><div class="v">${band ? band.lo + '–' + band.hi : t('na')}</div><div class="hint">${band ? baht(band.baht_lo) + '–' + baht(band.baht_hi) + ' · ' + esc(t('provisional')) : ''}</div></div>
-    <div class="score-col"><div class="lbl">${esc(t('priceCutDays'))}</div><div class="cut-pair"><span class="m">${pct(cutM)}</span><span class="sep">vs</span><span class="c">${pct(cutC)}</span></div>
+    <div class="score-col"><div class="lbl">${esc(t('priceCutDays'))}</div><div class="cut-pair"><span class="m">${pct(cutM)}</span><span class="sep">${esc(t('vs'))}</span><span class="c">${pct(cutC)}</span></div>
       <div class="mini-pair"><div class="track malee"><i style="width:${Math.min(100, pctM)}%"></i></div><div class="track rival"><i style="width:${Math.min(100, pctC)}%"></i></div></div>
       <div class="hint">${esc(t('maleeVsRival', { r: x.cp.brand || t('na') }))}</div></div>
   </div>`;
@@ -698,7 +704,7 @@ function renderLane() {
   const topOther = others.map(b => ({ b, n: W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && w.s <= st.to && w.e >= st.from).length })).sort((a, b) => b.n - a.n).slice(0, 2).map(o => o.b);
   const tracks = ['Malee', x.cp.brand, ...topOther];
   const span = st.to - st.from + DAY;
-  const Wd = 1040, L = 158, R = 78, bandH = 22, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
+  const Wd = 1040, L = 158, R = 36, bandH = 22, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
   const H = 8 + topH + gap + botH + axisH;
   const X = ms => L + (Math.max(st.from, Math.min(st.to + DAY, ms)) - st.from) / span * (Wd - L - R);
   const unit = st.unit;
@@ -730,10 +736,15 @@ function renderLane() {
   const Ydraw = unit === 'p100' ? Yp : Y;
   let svg = `<svg viewBox="0 0 ${Wd} ${H}" id="syncSvg" role="img">`;
   const runs = bandRuns(zs);
+  const wash = { over: 'rgba(239,68,68,0.06)', in: 'rgba(34,197,94,0.06)', under: 'rgba(59,130,246,0.06)' };
   runs.forEach(run => {
     if (run.cls === 'none') return;
     const x0 = X(run.s), x1 = X(run.e + DAY), wd = Math.max(1, x1 - x0);
-    if (run.cls === 'over') svg += `<rect x="${x0}" y="8" width="${wd}" height="${topH + gap + botH}" fill="rgba(254,202,202,0.28)"/>`;
+    svg += `<rect x="${x0}" y="8" width="${wd}" height="${topH + gap + botH}" fill="${wash[run.cls]}"/>`;
+  });
+  runs.forEach(run => {
+    if (run.cls === 'none') return;
+    const x0 = X(run.s), x1 = X(run.e + DAY), wd = Math.max(1, x1 - x0);
     const fill = run.cls === 'over' ? '#FECACA' : run.cls === 'under' ? '#BFDBFE' : '#BBF7D0';
     svg += `<rect x="${x0}" y="10" width="${wd}" height="${bandH}" fill="${fill}"/>`;
     if (wd > 36) svg += `<text x="${x0 + wd / 2}" y="${10 + 15}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${esc(t(run.cls === 'over' ? 'bandOver' : run.cls === 'under' ? 'bandUnder' : 'bandIn'))}</text>`;
@@ -752,22 +763,28 @@ function renderLane() {
     const ws = W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && (st.tourist || !w.tourist) && (st.mech === '__all' || w.mechanic_key === st.mech) && w.s <= st.to && w.e >= st.from);
     ws.forEach(w => {
       const x0 = X(w.s), x1 = X(Math.min(w.e, st.to) + DAY), wd = Math.max(1.5, x1 - x0);
-      const g = mechGroup(w), col = groupCol(g);
+      const g = mechGroup(w), pal = PASTEL[g] || PASTEL.cut;
       const lbl = g === 'nocut' ? t('lblNoCut') : g === 'multi' ? t('lblMulti') : g === 'member' ? t('lblMember') : (w.depth_pct !== '' && w.depth_pct != null ? '-' + Math.round(w.depth_pct) + '%' : t('gCut'));
-      svg += `<rect x="${x0}" y="${y + 2}" width="${wd}" height="16" fill="${col}"/>`;
-      if (wd > 28) svg += `<text x="${x0 + wd / 2}" y="${y + 14}" text-anchor="middle" font-size="9" font-weight="700" fill="${groupInk(g)}">${esc(lbl)}</text>`;
+      svg += `<rect x="${x0}" y="${y + 2}" width="${wd}" height="16" rx="3" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1"${pal.dash ? ' stroke-dasharray="3 2"' : ''}/>`;
+      if (wd > 28) svg += `<text x="${x0 + wd / 2}" y="${y + 14}" text-anchor="middle" font-size="9" font-weight="700" fill="${pal.ink}">${esc(lbl)}</text>`;
     });
   });
   if (unit === 'index' && x.band) {
-    svg += `<rect x="${L}" y="${Yidx(x.band.hi)}" width="${Wd - L - R}" height="${Math.max(1, Yidx(x.band.lo) - Yidx(x.band.hi))}" fill="rgba(21,128,61,0.16)"/>`;
+    const yHi = Yidx(x.band.hi), yLo = Yidx(x.band.lo);
+    svg += `<rect x="${L}" y="${yHi}" width="${Wd - L - R}" height="${Math.max(1, yLo - yHi)}" fill="rgba(34,197,94,0.14)"/>`;
+    svg += `<line x1="${L}" x2="${Wd - R}" y1="${yHi}" y2="${yHi}" stroke="#86EFAC" stroke-width="1"/>`;
+    svg += `<line x1="${L}" x2="${Wd - R}" y1="${yLo}" y2="${yLo}" stroke="#86EFAC" stroke-width="1"/>`;
     svg += `<text x="${L + 8}" y="${plotT - 4}" font-size="11" font-weight="700" fill="#15803D">${esc(t('inBandShaded', { lo: x.band.lo, hi: x.band.hi }))}</text>`;
     svg += `<line x1="${L}" x2="${Wd - R}" y1="${Yidx(100)}" y2="${Yidx(100)}" stroke="${SLATE}" stroke-width="1.5"/>`;
     svg += `<text x="${Wd - R - 4}" y="${Yidx(100) - 4}" text-anchor="end" font-size="10" fill="${SLATE}">${esc(x.cp.brand)} = 100</text>`;
   }
   if (unit !== 'index' && x.band) {
     const a = unit === 'p100' ? p100f(x.band.baht_lo) : x.band.baht_lo, b = unit === 'p100' ? p100f(x.band.baht_hi) : x.band.baht_hi;
-    svg += `<rect x="${L}" y="${Ydraw(b)}" width="${Wd - L - R}" height="${Math.max(1, Ydraw(a) - Ydraw(b))}" fill="rgba(21,128,61,0.16)"/>`;
-    svg += `<text x="${L + 8}" y="${plotT - 4}" font-size="11" font-weight="700" fill="#15803D">${esc(t('inBandShaded', { lo: x.band.lo, hi: x.band.hi }))}</text>`;
+    const yHi = Ydraw(b), yLo = Ydraw(a);
+    svg += `<rect x="${L}" y="${yHi}" width="${Wd - L - R}" height="${Math.max(1, yLo - yHi)}" fill="rgba(34,197,94,0.14)"/>`;
+    svg += `<line x1="${L}" x2="${Wd - R}" y1="${yHi}" y2="${yHi}" stroke="#86EFAC" stroke-width="1"/>`;
+    svg += `<line x1="${L}" x2="${Wd - R}" y1="${yLo}" y2="${yLo}" stroke="#86EFAC" stroke-width="1"/>`;
+    svg += `<text x="${L + 8}" y="${plotT - 4}" font-size="11" font-weight="700" fill="#15803D">${esc(t('inBandBaht', { lo: baht(a), hi: baht(b) }))}</text>`;
   }
   const series = unit === 'index'
     ? [{ key: 'v', col: MALEE, w: 2.4 }]
@@ -788,14 +805,16 @@ function renderLane() {
       svg += `<circle cx="${xx}" cy="${Ydraw(v)}" r="2.4" fill="${s.col}"/>`;
     });
   });
-  const rspRef = (x.band && x.band.comp_rsp) || cRsp || 1;
   for (let g = 0; g <= 4; g++) {
-    const iv = ilo + (ihi - ilo) * g / 4, yy = Yidx(iv);
-    svg += `<text x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#64748B">${iv.toFixed(0)}</text>`;
-    svg += `<text x="${Wd - R + 10}" y="${yy + 4}" text-anchor="start" font-size="11" fill="#64748B">฿${(iv / 100 * rspRef).toFixed(0)}</text>`;
+    if (unit === 'index') {
+      const iv = ilo + (ihi - ilo) * g / 4, yy = Yidx(iv);
+      svg += `<text x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#64748B">${iv.toFixed(0)}</text>`;
+    } else {
+      const bv = lo + (hi - lo) * g / 4, yy = Ydraw(bv);
+      svg += `<text x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#64748B">฿${bv.toFixed(unit === 'p100' ? 2 : 0)}</text>`;
+    }
   }
-  svg += `<text x="16" y="${(plotT + plotB) / 2}" transform="rotate(-90 16 ${(plotT + plotB) / 2})" text-anchor="middle" font-size="11" fill="#64748B">${esc(t('unitIndex'))}</text>`;
-  svg += `<text x="${Wd - 14}" y="${(plotT + plotB) / 2}" transform="rotate(90 ${Wd - 14} ${(plotT + plotB) / 2})" text-anchor="middle" font-size="11" fill="#64748B">฿</text>`;
+  svg += `<text x="16" y="${(plotT + plotB) / 2}" transform="rotate(-90 16 ${(plotT + plotB) / 2})" text-anchor="middle" font-size="11" fill="#64748B">${esc(unit === 'index' ? t('unitIndex') : '฿')}</text>`;
   let lastM = -1;
   wk.forEach(w => { const dt = new Date(w.s + 3 * DAY); const mo = dt.getUTCMonth(); if (mo !== lastM) { lastM = mo; const xx = (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2; svg += `<text x="${xx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#64748B">${fmtM(w.s + 3 * DAY)}</text>`; } });
   svg += `<line id="cross" x1="0" x2="0" y1="8" y2="${H - axisH}" stroke="#0F172A" stroke-width="1" opacity="0"/>`;
@@ -805,7 +824,7 @@ function renderLane() {
   });
   svg += `</svg>`;
   $('syncedChart').innerHTML = svg;
-  $('chartLegend').innerHTML = `<span><i style="background:${CUT}"></i>${esc(t('gCut'))}</span><span><i style="background:${MULTI_C}"></i>${esc(t('gMulti'))}</span><span><i style="background:${MEMBER}"></i>${esc(t('gMember'))}</span><span><i style="background:${GREY}"></i>${esc(t('gNoCut'))}</span><span><i style="background:#FECACA"></i>${esc(t('bandOver'))}</span><span><i style="background:#BBF7D0"></i>${esc(t('bandIn'))}</span><span><i style="background:#BFDBFE"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(21,128,61,.35)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>`;
+  $('chartLegend').innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FECACA"></i>${esc(t('bandOver'))}</span><span><i style="background:#BBF7D0"></i>${esc(t('bandIn'))}</span><span><i style="background:#BFDBFE"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(x.cp.brand)}</span>`}`;
   if ($('laneChartFoot')) $('laneChartFoot').textContent = t('laneChartFoot', { others: topOther.join(', ') || t('na'), rival: x.cp.brand || t('na'), rsp: cRsp == null ? t('na') : baht(cRsp, 0) });
   const svgEl = $('syncSvg'), cross = $('cross'), tip = $('tip');
   svgEl.querySelectorAll('.hov').forEach(rect => {
@@ -813,7 +832,7 @@ function renderLane() {
       const i = +rect.dataset.i, w = wk[i];
       const xx = (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2;
       cross.setAttribute('x1', xx); cross.setAttribute('x2', xx); cross.setAttribute('opacity', '0.7');
-      const mechs = tracks.map(b => { const ww = windowsOnWeek(x.r, x.c, b, w.s, w.e); return ww.length ? `${bn(b)}: ${ww.map(z => ml(z.mechanic_key) + (z.depth_pct ? ' -' + Math.round(z.depth_pct) + '%' : '')).join(', ')}` : `${bn(b)}: ${t('lblNoCut')}`; }).join('<br>');
+      const mechs = tracks.map(b => { const ww = windowsOnWeek(x.r, x.c, b, w.s, w.e); return ww.length ? `${bn(b)}: ${ww.map(z => { const g = mechGroup(z); const name = g === 'nocut' ? t('gNoCut') : ml(z.mechanic_key); return name + (z.depth_pct ? ' -' + Math.round(z.depth_pct) + '%' : ''); }).join(', ')}` : `${bn(b)}: ${t('noPromo')}`; }).join('<br>');
       const idx = w.v == null ? t('na') : w.v.toFixed(1);
       const bandLab = w.cls === 'above' ? t('bandOver') : w.cls === 'below' ? t('bandUnder') : t('bandIn');
       tip.innerHTML = `<b>${fmtD(Math.max(w.s, st.from))} – ${fmtD(Math.min(w.e, st.to))} · ${esc(t('bandStrip'))}: ${esc(bandLab)}</b><br>${esc(bn('Malee'))} ${w.um == null ? t('na') : baht(w.um)} ${esc(t('vs'))} ${esc(x.cp.brand)} ${w.uc == null ? t('na') : baht(w.uc)}<br>${esc(t('index'))}: ${idx}${x.band ? ' · ' + esc(t('tipBand')) + ' ' + x.band.lo + '–' + x.band.hi : ''}<br>${mechs}`;

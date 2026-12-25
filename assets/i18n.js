@@ -632,8 +632,8 @@ Object.assign(window.I18N.en, {
   methodDisc: 'ⓘ Method & limits',
   methodBrief: 'Target band is provisional: Malee’s usual regular-price gap vs each rival ± {h} pts, recomputed for {from} – {to}. Off-promo days use the last clean RSP. Days are not sales-weighted.',
   mainRivals: 'Main rivals', rivals: 'Rivals',
-  gCut: 'Direct price cut', gCutMalee: 'Malee price cut', gMulti: 'Multi-buy', gNoCut: 'No price cut',
-  g_cut: 'Direct price cut', g_multi: 'Multi-buy', g_nocut: 'No price cut',
+  gCut: 'Direct price cut', gCutMalee: 'Malee price cut', gMulti: 'Multi-buy', gNoCut: 'Gift / Non-price',
+  g_cut: 'Direct price cut', g_multi: 'Multi-buy', g_nocut: 'Gift / Non-price',
   tagAdjust: 'ADJUST', tagCheck: 'CHECK', tagDefend: 'DEFEND', tagCovered: 'COVERED',
   callDepth: 'Malee median discount is {m}% vs main rivals {c}% ({g} pts shallower). Deepen Malee cuts where rivals already discount.',
   callDepthOk: 'Malee median discount {m}% vs main rivals {c}%. Depth is not the widest gap in this period.',
@@ -649,7 +649,7 @@ Object.assign(window.I18N.en, {
   unitIndex: 'Index', unitBottle: '฿ / bottle', unitP100: '฿ / 100ml',
   rsp: 'RSP', periodAvg: 'Period avg', xOfY: '{x} of {y} comparable days',
   inBand: 'In-band target', problemWeek: 'Pricier than target',
-  lblNoCut: 'No cut', lblMulti: 'Multi-buy',
+  lblNoCut: 'Gift', lblMulti: 'Multi-buy',
   dWindows: 'Promo windows', dAnom: 'Anomalies', dMatch: 'Competitor match', dMethod: 'Methodology',
   bandProv: 'Target band', thStatus: 'Status', thIdx: 'Avg Index'
 });
@@ -675,8 +675,8 @@ Object.assign(window.I18N.th, {
   methodDisc: 'ⓘ วิธีคำนวณและข้อจำกัด',
   methodBrief: 'กรอบเป้าหมายเป็นค่าชั่วคราว: ส่วนต่างราคาปกติที่มะลิมักมีเทียบคู่แข่งแต่ละราย ± {h} จุด คำนวณใหม่ตามช่วง {from} – {to} วันที่ไม่มีโปรฯ ใช้ RSP ล่าสุดที่ถูกต้อง ไม่ได้ถ่วงน้ำหนักตามยอดขาย',
   mainRivals: 'คู่แข่งหลัก', rivals: 'คู่แข่ง',
-  gCut: 'ลดราคาโดยตรง', gCutMalee: 'มะลิลดราคา', gMulti: 'ซื้อหลายชิ้น', gNoCut: 'ไม่ลดราคา',
-  g_cut: 'ลดราคาโดยตรง', g_multi: 'ซื้อหลายชิ้น', g_nocut: 'ไม่ลดราคา',
+  gCut: 'ลดราคาโดยตรง', gCutMalee: 'มะลิลดราคา', gMulti: 'ซื้อหลายชิ้น', gNoCut: 'ของแถม/ไม่ลดราคา',
+  g_cut: 'ลดราคาโดยตรง', g_multi: 'ซื้อหลายชิ้น', g_nocut: 'ของแถม/ไม่ลดราคา',
   tagAdjust: 'ปรับ', tagCheck: 'ตรวจสอบ', tagDefend: 'ป้องกัน', tagCovered: 'ครอบคลุมแล้ว',
   callDepth: 'มัธยฐานส่วนลดของมะลิ {m}% เทียบคู่แข่งหลัก {c}% (ตื้นกว่า {g} จุด) ควรเพิ่มความลึกส่วนลดในจุดที่คู่แข่งลดราคาอยู่แล้ว',
   callDepthOk: 'มัธยฐานส่วนลดมะลิ {m}% เทียบคู่แข่งหลัก {c}% ความลึกส่วนลดไม่ใช่ช่องว่างที่กว้างที่สุดในช่วงนี้',
@@ -692,7 +692,7 @@ Object.assign(window.I18N.th, {
   unitIndex: 'ดัชนี', unitBottle: '฿ / ขวด', unitP100: '฿ / 100 มล.',
   rsp: 'RSP', periodAvg: 'เฉลี่ยในช่วง', xOfY: '{x} จาก {y} วันที่เทียบได้',
   inBand: 'กรอบเป้าหมาย', problemWeek: 'แพงกว่าเป้าหมาย',
-  lblNoCut: 'ไม่ลด', lblMulti: 'ซื้อหลายชิ้น',
+  lblNoCut: 'ของแถม', lblMulti: 'ซื้อหลายชิ้น',
   dWindows: 'รอบโปรโมชั่น', dAnom: 'ข้อมูลผิดปกติ', dMatch: 'จับคู่คู่แข่ง', dMethod: 'วิธีคำนวณ',
   bandProv: 'กรอบเป้าหมาย', thStatus: 'สถานะ', thIdx: 'ดัชนีเฉลี่ย'
 });
@@ -732,7 +732,7 @@ Object.assign(window.I18N.en, {
   secDualSub: 'Band strip = daily position vs target (Over / In / Under) · light coral wash marks Over stretches · hover any week for ฿, index and mechanic',
   bandStrip: 'Band', bandOver: 'Over', bandIn: 'In', bandUnder: 'Under',
   inBandShaded: 'In-band target {lo}–{hi} (shaded)',
-  laneChartFoot: 'Other rivals shown: {others}. Right axis: index converted to ฿ at {rival} RSP {rsp}. Bars labelled with discount depth vs RSP.',
+  laneChartFoot: 'Other rivals shown: {others}. Bars labelled with discount depth vs RSP. Filled bar = price cut · dashed outline = gift / non-price promo · blank = no promo.',
   secMix3Sub: 'Four groups across every brand in the selected filters. Hover or expand a row for the exact mechanic breakdown.'
 });
 Object.assign(window.I18N.en, {
@@ -744,7 +744,9 @@ Object.assign(window.I18N.en, {
   backLanesN: '← All {n} lanes',
   ourBrand: 'OUR BRAND',
   avgShort: 'Avg',
-  avgPriceIndex: 'Avg price index',
+  avgPriceIndex: 'Avg price & index',
+  inBandBaht: 'In-band target {lo}–{hi} (shaded)',
+  noPromo: 'No promo',
   targetBand: 'Target band',
   priceCutDays: 'Price-cut days',
   provisional: 'provisional',
@@ -789,7 +791,7 @@ Object.assign(window.I18N.th, {
   secDualSub: 'แถบสถานะ = ตำแหน่งรายวันเทียบเป้าหมาย (สูงกว่า / ในกรอบ / ต่ำกว่า) · พื้นชมพูอ่อนคือช่วงที่สูงกว่าเป้า · ชี้ที่สัปดาห์เพื่อดูบาท ดัชนี และกลไก',
   bandStrip: 'แถบ', bandOver: 'สูงกว่า', bandIn: 'ในกรอบ', bandUnder: 'ต่ำกว่า',
   inBandShaded: 'กรอบเป้าหมาย {lo}–{hi} (แรเงา)',
-  laneChartFoot: 'คู่แข่งอื่นที่แสดง: {others} แกนขวา: แปลงดัชนีเป็นบาทที่ RSP ของ {rival} {rsp} แถบระบุความลึกส่วนลดเทียบ RSP',
+  laneChartFoot: 'คู่แข่งอื่นที่แสดง: {others} แถบระบุความลึกส่วนลดเทียบ RSP แถบทึบ = ลดราคา · เส้นประ = ของแถม/ไม่ลดราคา · ว่าง = ไม่มีโปรฯ',
   secMix3Sub: 'สี่กลุ่มกลไกของทุกแบรนด์ตามตัวกรองที่เลือก ชี้หรือขยายแถวเพื่อดูรายละเอียดกลไก'
 });
 Object.assign(window.I18N.th, {
@@ -801,7 +803,9 @@ Object.assign(window.I18N.th, {
   backLanesN: '← ทั้ง {n} ห้าง-ช่องทาง',
   ourBrand: 'แบรนด์ของเรา',
   avgShort: 'เฉลี่ย',
-  avgPriceIndex: 'ดัชนีราคาเฉลี่ย',
+  avgPriceIndex: 'ราคาเฉลี่ยและดัชนี',
+  inBandBaht: 'กรอบเป้าหมาย {lo}–{hi} (แรเงา)',
+  noPromo: 'ไม่มีโปรฯ',
   targetBand: 'กรอบเป้าหมาย',
   priceCutDays: 'วันที่ลดราคา',
   provisional: 'ชั่วคราว',

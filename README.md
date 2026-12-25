@@ -130,6 +130,12 @@ Local assets load with `?v=10.0` (preview redesign) (styles.css, coco_data.js, i
 - Returning from Lane Deep-Dive to Overview restores the previous Overview lane list.
 - Cache version bumped to `?v=10.2`. Data files are unchanged.
 
+## v10.3 preview (v5 Lane Deep-Dive polish)
+- Lane breadcrumb is a read-only `Tops · Super` label. Channel and Account in the top band stay the master filter.
+- Promo bars use soft pastel fills. Gift / non-price promos use a dashed outline.
+- Over / In / Under weeks get a soft vertical wash. The chart uses one left Y-axis, switched by Index or ฿ / bottle.
+- Cache version bumped to `?v=10.3`. Data files are unchanged.
+
 ## v7.5 (number check fixes, from Checky's v7.4 ledger)
 - ETL: when a row's promo price is excluded (e.g. carton price) but its RSP is plausible, the RSP is kept as the list price (7-Eleven Delivery Malee pre-order row 9001, ฿79 from 24 Sep 2026).
 - ETL bands CSV: baht edges now use the page's formula: competitor median RSP per bottle × (baseline rounded to 1 dp ± 5) ÷ 100.
