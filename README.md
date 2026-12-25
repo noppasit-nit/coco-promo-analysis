@@ -118,6 +118,12 @@ Local assets load with `?v=10.0` (preview redesign) (styles.css, coco_data.js, i
 - Every figure is still computed in the browser from `data/coco_data.js` (and the 350 / 330 ml files). Data files are unchanged.
 - Cache version bumped to `?v=10.0`.
 
+## v10.1 preview (v3 layout + Option B chrome)
+- Title is product-agnostic (`Malee's Promotion Analysis` / `วิเคราะห์โปรโมชันมาลี`). Header has a 3 px Malee-orange top edge; tabs and the two-row filter bar share one warm sand band.
+- Filters are dynamic dropdowns: Product Group, Flavor, Size, Channel, Account. Dates show `DD MMM YYYY`. Size changes keep compatible filters.
+- Overview lists active lanes only, with a quiet note for lanes that have no comparable days. Lane Deep-Dive opens on the clicked lane, or on the worst red lane when opened directly.
+- Cache version bumped to `?v=10.1`. Data files are unchanged.
+
 ## v7.5 (number check fixes, from Checky's v7.4 ledger)
 - ETL: when a row's promo price is excluded (e.g. carton price) but its RSP is plausible, the RSP is kept as the list price (7-Eleven Delivery Malee pre-order row 9001, ฿79 from 24 Sep 2026).
 - ETL bands CSV: baht edges now use the page's formula: competitor median RSP per bottle × (baseline rounded to 1 dp ± 5) ÷ 100.
