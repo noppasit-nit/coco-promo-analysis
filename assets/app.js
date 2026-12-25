@@ -6,7 +6,8 @@ let lang = (() => { try { return localStorage.getItem('cocoLang') || 'en'; } cat
 const plur = s => {
   if (typeof s !== 'string') return s;
   s = s.replace(/(\b\d[\d,]*) ([A-Za-z][A-Za-z-]*)\(s\)( are\b)?/g, (m, n, w, are) => { const one = n.replace(/,/g, '') === '1'; return n + ' ' + w + (one ? '' : 's') + (are ? (one ? ' is' : ' are') : ''); });
-  return s.replace(/\b1 (lanes|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more lanes\b/g, '1 more lane');
+  s = s.replace(/(\b\d[\d,]*) ((?:[A-Za-z][A-Za-z0-9'’-]* )+)([A-Za-z][A-Za-z-]*)\(s\)/g, (m, n, mid, w) => n + ' ' + mid + w + (n.replace(/,/g, '') === '1' ? '' : 's'));
+  return s.replace(/\b1 (lanes|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more lanes\b/g, '1 more lane').replace(/\b1 more lane read\b/g, '1 more lane reads').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut');
 };
 const t = (k, v = {}) => { let s = (I[lang] && I[lang][k] != null) ? I[lang][k] : (I.en[k] != null ? I.en[k] : k); for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return lang === 'en' ? plur(s) : s; };
 const ml = k => (MI[lang] && MI[lang][k]) || k;
@@ -686,8 +687,12 @@ function renderOverview() {
   const mNo = mShare.reduce((a, r) => a + (r.g.nocut || 0), 0);
   const cCut = cShare.reduce((a, r) => a + (r.g.cut || 0), 0);
   const calls = [];
-  if (!mCutN && mMed == null) calls.push(['adjust', t('noPriceCutFilter')]);
-  else calls.push(['adjust', t('callDepth2', { u: mUnder, n: mCutN, m: mMed == null ? t('na') : mMed.toFixed(1), c: cMed == null ? t('na') : cMed.toFixed(1), g: gap == null ? t('na') : Math.abs(gap).toFixed(1) })]);
+  const mHasCut = mMed != null && mCutN > 0;
+  const cHasCut = cMed != null && cDepths.length > 0;
+  if (mHasCut && cHasCut) calls.push(['adjust', t('callDepth2', { u: mUnder, n: mCutN, m: mMed.toFixed(1), c: cMed.toFixed(1), g: gap == null ? t('na') : Math.abs(gap).toFixed(1) })]);
+  else if (mHasCut) calls.push(['adjust', t('callDepthMaleeOnly', { m: mMed.toFixed(1) })]);
+  else if (cHasCut) calls.push(['adjust', t('callDepthRivalOnly', { c: cMed.toFixed(1) })]);
+  else calls.push(['adjust', t('noPriceCutFilter')]);
   if (mN || cN) calls.push(['adjust', t('callMech2', { mn: mNo, mt: mN, mp: mN ? Math.round(mNo / mN * 100) : 0, rp: cN ? Math.round(cCut / cN * 100) : 0, mm: mN ? Math.round(mMulti / mN * 100) : 0, cm: cN ? Math.round(cMulti / cN * 100) : 0 })]);
   if (red.length) calls.push(['check', t('callRed', { n: red.length, lanes: red.slice(0, 3).map(o => o.x.r + ' ' + chn(o.x.c)).join(', ') })]);
   else calls.push(['check', t('callRedOk')]);
@@ -728,7 +733,9 @@ function weekBuckets(zs, band) {
     const ds = zs.filter(z => z.d >= s && z.d < s + 7 * DAY && z.i != null);
     if (!ds.length) { wk.push({ s, e: s + 6 * DAY, v: null }); continue; }
     const v = meanOf(ds.map(z => z.i)), cls = band ? (v > band.hi ? 'above' : v < band.lo ? 'below' : 'in') : 'in';
-    wk.push({ s, e: Math.min(s + 6 * DAY, st.to), v, cls, n: ds.length, um: meanOf(ds.map(z => z.um)), uc: meanOf(ds.map(z => z.uc)), mc: ds.filter(z => z.mc).length, cc: ds.filter(z => z.cc).length, days: ds });
+    const um = meanOf(ds.map(z => z.um)), uc = meanOf(ds.map(z => z.uc));
+    const ue = (um != null && v != null && v > 0) ? um / (v / 100) : uc;
+    wk.push({ s, e: Math.min(s + 6 * DAY, st.to), v, cls, n: ds.length, um, uc, ue, mc: ds.filter(z => z.mc).length, cc: ds.filter(z => z.cc).length, days: ds });
   }
   return wk;
 }
@@ -828,10 +835,9 @@ function renderLane() {
   const bahtVals = [];
   wk.forEach(w => {
     if (w.um != null) bahtVals.push(w.um);
-    if (w.uc != null) {
-      bahtVals.push(w.uc);
-      if (x.band) bahtVals.push(w.uc * x.band.lo / 100, w.uc * x.band.hi / 100);
-    }
+    if (w.uc != null) bahtVals.push(w.uc);
+    const ue = w.ue != null ? w.ue : w.uc;
+    if (ue != null && x.band) bahtVals.push(ue * x.band.lo / 100, ue * x.band.hi / 100);
   });
   let blo = Math.min(...bahtVals.filter(v => v != null)), bhi = Math.max(...bahtVals.filter(v => v != null));
   if (!isFinite(blo)) { blo = 0; bhi = 1; }
@@ -843,7 +849,7 @@ function renderLane() {
   let lo = unit === 'index' ? ilo : blo, hi = unit === 'index' ? ihi : bhi;
   if (unit === 'p100') {
     const pvals = [];
-    wk.forEach(w => { if (w.um != null) pvals.push(p100f(w.um)); if (w.uc != null) { const uc = p100f(w.uc); pvals.push(uc); if (x.band) pvals.push(uc * x.band.lo / 100, uc * x.band.hi / 100); } });
+    wk.forEach(w => { if (w.um != null) pvals.push(p100f(w.um)); if (w.uc != null) pvals.push(p100f(w.uc)); const ue = w.ue != null ? w.ue : w.uc; if (ue != null && x.band) { const u = p100f(ue); pvals.push(u * x.band.lo / 100, u * x.band.hi / 100); } });
     lo = Math.min(...pvals.filter(v => v != null)); hi = Math.max(...pvals.filter(v => v != null));
     if (!isFinite(lo)) { lo = 0; hi = 1; }
     const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
@@ -907,9 +913,10 @@ function renderLane() {
     const runsR = [];
     let curR = [];
     wk.forEach(w => {
-      if (w.uc == null) { if (curR.length) { runsR.push(curR); curR = []; } return; }
+      const ue0 = w.ue != null ? w.ue : w.uc;
+      if (ue0 == null) { if (curR.length) { runsR.push(curR); curR = []; } return; }
       const xx = (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2;
-      const uc = conv(w.uc);
+      const uc = conv(ue0);
       curR.push({ x: xx, lo: uc * x.band.lo / 100, hi: uc * x.band.hi / 100 });
     });
     if (curR.length) runsR.push(curR);
