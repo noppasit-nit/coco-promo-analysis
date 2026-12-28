@@ -870,7 +870,7 @@ function renderNextCard(m) {
     defWhy = t('nextDefRedWhy');
   } else if (m.defend.length) {
     defWhat = t('nextDefOkWhat', { m: monthCap(m.defend) });
-    defWhy = t('nextDefOkWhy');
+    defWhy = t('nextDefOkWhy', { m: monthCap(m.defend) });
   } else {
     defWhat = t('nextDefNoneWhat');
     defWhy = t('nextDefNoneWhy');
@@ -1326,14 +1326,14 @@ function methodFacts(m) {
   const f = {};
   const k = (S.keep_examples || [])[0];
   const kEx = k ? (th ? ` ตัวอย่าง: ${sR(k.account)} ${chn(k.format)} ${B(k.brand)}${ml(k.key)} ${ranges([[P(k.start), P(k.end)]])} ราคาป้าย ฿${k.rsp}` : ` Example: ${sR(k.account)} ${k.format}, ${B(k.brand)} ${ml(k.key).toLowerCase()} ${ranges([[P(k.start), P(k.end)]])}, list price ฿${k.rsp}.`) : '';
-  f.keepLi = th ? `<li><b>ไม่ใช้ราคาโปรฯ แต่ยังใช้ราคาป้าย:</b> เมื่อราคาโปรฯ ของแถวถูกตัดออก (ราคายกลัง ราคาโปรฯ ไม่มีหรือผิดปกติ) แต่ RSP อยู่ในช่วงที่สมเหตุสมผล จะยังใช้ RSP นั้นเป็นราคาป้าย${kEx}</li>`
+  f.keepLi = th ? `<li><b>ไม่ใช้ราคาโปรฯ แต่ยังใช้ราคาป้าย:</b> เมื่อราคาโปรฯ ของแถวถูกตัดออก (ราคายกลัง ราคาโปรฯ ไม่มีหรือผิดปกติ) แต่ราคาปกติอยู่ในช่วงที่สมเหตุสมผล จะยังใช้ราคาปกตินั้นเป็นราคาป้าย${kEx}</li>`
     : `<li><b>Promo price dropped, list price kept:</b> when a row's promo price is excluded (carton price, missing or implausible promo price) but its regular price is within the plausible band, the regular price is still used as the list price.${kEx}</li>`;
   const ov = S.same_start_overlaps || [], o = ov[0], oL = o ? ov.filter(x => x.account === o.account && x.format === o.format && x.brand === o.brand && x.pack === o.pack && x.hi === o.hi && x.lo === o.lo) : [];
   const oR = o ? ranges(oL.map(x => [P(x.start), P(x.end)])) : '';
-  f.ovLi = th ? `<li><b>รอบโปรฯ ซ้อนกันแต่ราคาป้ายต่างกัน:</b> ในวันที่ซ้อนกัน ใช้ RSP ของรอบที่เริ่มทีหลัง ถ้าเริ่มวันเดียวกันจะใช้ราคาป้ายที่สูงกว่า${o ? ` (เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.hi} แทน ฿${o.lo} ในช่วง ${oR})` : ''} หลังรอบจบจะใช้ราคาป้ายที่มีผลล่าสุดต่อไป${o ? (o.same_end ? ` เช่น ${sR(o.account)} ${B(o.brand)} ทั้งสองรอบจบวันเดียวกัน (${fmtD(P(o.long_end))}) จึงใช้ ฿${o.long_rsp} ซึ่งสูงกว่า` : ` เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.long_rsp} ของรอบที่จบทีหลัง`) : ''}</li>`
+  f.ovLi = th ? `<li><b>รอบโปรฯ ซ้อนกันแต่ราคาป้ายต่างกัน:</b> ในวันที่ซ้อนกัน ใช้ราคาปกติของรอบที่เริ่มทีหลัง ถ้าเริ่มวันเดียวกันจะใช้ราคาป้ายที่สูงกว่า${o ? ` (เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.hi} แทน ฿${o.lo} ในช่วง ${oR})` : ''} หลังรอบจบจะใช้ราคาป้ายที่มีผลล่าสุดต่อไป${o ? (o.same_end ? ` เช่น ${sR(o.account)} ${B(o.brand)} ทั้งสองรอบจบวันเดียวกัน (${fmtD(P(o.long_end))}) จึงใช้ ฿${o.long_rsp} ซึ่งสูงกว่า` : ` เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.long_rsp} ของรอบที่จบทีหลัง`) : ''}</li>`
     : `<li><b>Overlapping windows with different list prices:</b> on days covered by both, the regular price of the window that started last is used; if they start on the same day, the higher list price is kept${o ? ` (e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.hi} rather than ฿${o.lo} on ${oR})` : ''}. After the windows end, the list price last in force is carried forward${o ? (o.same_end ? `, e.g. ${sR(o.account)} ${B(o.brand)}: both windows end on ${fmtD(P(o.long_end))}, so the higher ฿${o.long_rsp} is carried` : `, e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.long_rsp}, from the window that ended last`) : ''}.</li>`;
   const bl = (S.blocks || [])[0], nF = S.n_flagged != null ? S.n_flagged : m.n_anomalies, nS = S.n_strict != null ? S.n_strict : nF;
-  f.oolLi = th ? `<li><b>RSP ผิดแนว:</b> เทียบ RSP แต่ละแถวกับค่ากลางของ RSP ที่ใช้ได้ 3 แถวก่อนหน้าและ 3 แถวถัดไปของสินค้าเดียวกัน` + (bl ? ` (เช่น ${sR(bl.account)} ${chn(bl.format)} ${B(bl.brand)} ฿${bl.rsp} สองครั้งระหว่าง ฿${bl.around}) จึงมี ${nF} แถวที่ถูกตั้งข้อสังเกต ถ้าดูทีละแถวอย่างเคร่งครัดจะได้ ${nS}</li>` : ` ข้อมูล ${SZ} มล. ไม่มีกลุ่มลักษณะนี้ ${nF} แถวที่ถูกตั้งข้อสังเกตจึงเท่ากับการดูทีละแถวอย่างเคร่งครัด</li>`)
+  f.oolLi = th ? `<li><b>ราคาปกติผิดแนว:</b> เทียบราคาปกติแต่ละแถวกับค่ากลางของราคาปกติที่ใช้ได้ 3 แถวก่อนหน้าและ 3 แถวถัดไปของสินค้าเดียวกัน` + (bl ? ` (เช่น ${sR(bl.account)} ${chn(bl.format)} ${B(bl.brand)} ฿${bl.rsp} สองครั้งระหว่าง ฿${bl.around}) จึงมี ${nF} แถวที่ถูกตั้งข้อสังเกต ถ้าดูทีละแถวอย่างเคร่งครัดจะได้ ${nS}</li>` : ` ข้อมูล ${SZ} มล. ไม่มีกลุ่มลักษณะนี้ ${nF} แถวที่ถูกตั้งข้อสังเกตจึงเท่ากับการดูทีละแถวอย่างเคร่งครัด</li>`)
     : `<li><b>Regular price out of line:</b> each regular price is compared with the median of the 3 previous and the 3 next clean regular prices of the same line.` + (bl ? ` (e.g. ${sR(bl.account)} ${bl.format} ${B(bl.brand)} ฿${bl.rsp} twice between ฿${bl.around}s). That is why ${nF} rows are flagged; a strict one-row-at-a-time reading would give ${nS}.</li>` : ` The ${SZ} ml data has no such block, so the ${nF} flagged rows are the same under a strict one-row-at-a-time reading.</li>`);
   const ax = (S.after_extract || [])[0];
   f.afterEx = ax ? (th ? ` เช่น แถวที่เริ่ม ${fmtD(P(ax.start))} ถูกตัดออก` : `; e.g. a row starting ${fmtD(P(ax.start))} is dropped`) : '';

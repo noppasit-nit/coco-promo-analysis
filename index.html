@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malee's Promotion Analysis</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/styles.css?v=11.0">
+<link rel="stylesheet" href="assets/styles.css?v=11.1">
 </head>
 <body>
 <div class="chrome">
@@ -179,10 +179,10 @@
         <h2 class="sec" data-i18n="secData">Promo windows</h2>
         <div class="log-actions">
           <input id="search" type="search">
-          <a class="btn" id="dlWin" href="data/coco_1000_promo.csv?v=11.0" download data-i18n="dlWin">Download full 1000 ml windows CSV</a>
-          <a class="btn ghost" id="dlDaily" href="data/coco_1000_daily.csv?v=11.0" download data-i18n="dlDaily">Download full 1000 ml daily CSV</a>
-          <a class="btn ghost" id="dlBands" href="data/coco_1000_bands.csv?v=11.0" download data-i18n="dlBands">Download full 1000 ml bands CSV</a>
-          <a class="btn ghost" id="dlZones" href="data/coco_1000_zones_default.csv?v=11.0" download data-i18n="dlZones">Download full 1000 ml daily zones CSV</a>
+          <a class="btn" id="dlWin" href="data/coco_1000_promo.csv?v=11.1" download data-i18n="dlWin">Download full 1000 ml windows CSV</a>
+          <a class="btn ghost" id="dlDaily" href="data/coco_1000_daily.csv?v=11.1" download data-i18n="dlDaily">Download full 1000 ml daily CSV</a>
+          <a class="btn ghost" id="dlBands" href="data/coco_1000_bands.csv?v=11.1" download data-i18n="dlBands">Download full 1000 ml bands CSV</a>
+          <a class="btn ghost" id="dlZones" href="data/coco_1000_zones_default.csv?v=11.1" download data-i18n="dlZones">Download full 1000 ml daily zones CSV</a>
         </div>
       </div>
       <p class="quiet-foot" id="csvExportNote" data-i18n="csvExportNote">CSV downloads export the full unfiltered dataset for the selected size.</p>
@@ -201,7 +201,7 @@
       <h2 class="sec" data-i18n="secMatch">Competitor match</h2>
       <p class="sec-sub" id="matchSub"></p>
       <div class="log-actions" style="margin:0 0 12px">
-        <a class="btn ghost" href="data/competitor_match.csv?v=11.0" download data-i18n="dlMatch">Download match table CSV</a>
+        <a class="btn ghost" href="data/competitor_match.csv?v=11.1" download data-i18n="dlMatch">Download match table CSV</a>
       </div>
       <div id="matchTables"></div>
     </div>
@@ -222,8 +222,8 @@
     </details>
   </div>
 </footer>
-<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=11.0"><\/script>'); })();</script>
-<script src="assets/i18n.js?v=11.0"></script>
-<script src="assets/app.js?v=11.0"></script>
+<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=11.1"><\/script>'); })();</script>
+<script src="assets/i18n.js?v=11.1"></script>
+<script src="assets/app.js?v=11.1"></script>
 </body>
 </html>
