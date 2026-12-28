@@ -139,9 +139,9 @@
       </div>
       <div class="card play-card" id="playRight">
         <h2 class="sec" data-i18n="secTiming">Monthly promo timing · Jan–Dec</h2>
-        <p class="sec-sub" data-i18n="secTimingSub">% of priced days with a price cut, all years 2023–2026, 15 accounts</p>
+        <p class="sec-sub" data-i18n="secTimingSub">% of priced days with a price cut, all years in the file, selected accounts</p>
         <div id="heatmap"></div>
-        <p class="footnote" data-i18n="heatFoot">Rivals = all competitor brands in the 15 accounts, pooled by day. Calendar only — no sell-out volume.</p>
+        <p class="footnote" data-i18n="heatFoot">Rivals = all competitor brands in the selected accounts, pooled by day. Calendar only — no sell-out volume.</p>
       </div>
     </div>
   </section>
@@ -222,7 +222,20 @@
     </details>
   </div>
 </footer>
-<script>(function () { var z = '1000'; try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || '1000'; } catch (e) { } if (z !== '350' && z !== '330') z = '1000'; window.COCO_SIZE = z; document.write('<script src="data/' + (z === '1000' ? 'coco_data.js' : 'coco_data_' + z + '.js') + '?v=11.1"><\/script>'); })();</script>
+<script src="data/sizes.js?v=11.1"></script>
+<script>(function () {
+  var man = window.SIZE_MANIFEST || [];
+  var def = man.filter(function (s) { return s.default; })[0] || man[0] || { id: '1000', file: 'coco_data.js' };
+  var z = def.id;
+  try { z = new URLSearchParams(location.search).get('size') || localStorage.getItem('cocoSize') || def.id; } catch (e) { }
+  var rec = null;
+  for (var i = 0; i < man.length; i++) {
+    if (String(man[i].id) === String(z) || String(man[i].value) === String(z)) { rec = man[i]; break; }
+  }
+  if (!rec) rec = def;
+  window.COCO_SIZE = rec.id;
+  document.write('<script src="data/' + rec.file + '?v=11.1"><\/script>');
+})();</script>
 <script src="assets/i18n.js?v=11.1"></script>
 <script src="assets/app.js?v=11.1"></script>
 </body>
