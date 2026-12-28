@@ -168,10 +168,19 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .method-disc summary::-webkit-details-marker{display:none}
 .method-disc-body{padding:0 16px 14px;font-size:13px;color:#475569;line-height:1.55}
 
+.lane-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:2px 2px 0}
+.lane-jump-lbl{font-size:12.5px;font-weight:700;color:#475569}
+.jump-pill{border:1px solid #E2CDB8;background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;color:#334155}
+.jump-pill:hover{border-color:#0F172A;color:#0F172A}
+#laneStack{display:flex;flex-direction:column;gap:20px;min-width:0}
+.lane-block{display:flex;flex-direction:column;gap:16px;scroll-margin-top:148px;min-width:0}
 .lane-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:2px 2px 0;background:transparent;border:0}
 .lane-crumb .back{border:0;background:transparent;padding:0;font:inherit;font-weight:650;cursor:pointer;color:#334155}
 .lane-crumb .crumb-sep{color:#94A3B8}
 .lane-crumb .crumb-lane{font-size:14px;font-weight:800;color:#0F172A}
+.lane-crumb .crumb-vs{font-size:13px;font-weight:650;color:#475569}
+.back-ov{border:1px solid #E2CDB8;background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:#0F172A}
+.back-ov:hover{border-color:#0F172A;background:#FFF7ED}
 .scorecard{padding:0;overflow:hidden}
 .score-grid{display:grid;grid-template-columns:minmax(520px,2.1fr) repeat(4,minmax(108px,1fr));align-items:stretch}
 .score-col{padding:16px 16px 14px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
@@ -283,8 +292,8 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
   .score-col:nth-child(odd){border-left:0}
 }
 @media (max-width:640px){
-  #syncedChart{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-  #syncedChart svg{width:1040px;min-width:1040px;max-width:none;height:auto}
+  .lane-chart{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .lane-chart svg{width:1040px;min-width:1040px;max-width:none;height:auto}
   .chart-scroll-hint{display:block}
   .filters-toggle{display:inline-flex;align-items:center;margin:8px 0 0;border:1px solid #E2CDB8;background:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;color:#334155}
   #filterRow2{display:none}

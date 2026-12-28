@@ -861,3 +861,15 @@ Object.assign(window.I18N.th, {
   chartScrollHint: 'เลื่อนแนวนอนเพื่อดูไทม์ไลน์ทั้งหมด →'
 });
 
+/* v10.8: multi-account Lane Deep-Dive + Overview jump-back */
+Object.assign(window.I18N.en, {
+  laneJumpN: '{n} accounts (worst first):',
+  backOverview: '← Back to Overview',
+  vsRival: 'vs {r}'
+});
+Object.assign(window.I18N.th, {
+  laneJumpN: '{n} บัญชี (เรียงจากน่าห่วงสุด):',
+  backOverview: '← กลับไปหน้าภาพรวม',
+  vsRival: 'เทียบ {r}'
+});
+

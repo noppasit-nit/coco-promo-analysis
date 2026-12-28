@@ -76,14 +76,15 @@ const W = D.windows.filter(w => w.start && w.end && !/date|size/.test(w.anomaly_
   .map(w => Object.assign(w, { s: parse(w.start), e: parse(w.end) }));
 const MIN_D = Math.min(...D.series.map(s => s.sd)), MAX_D = parse(D.meta.series_end);
 
-const st = { tab: 'overview', dsub: 'windows', group: GROUPS[0], retailer: '__all', channel: '__all', pack: 'single', comp: '__default', variant: '__all', mech: '__all', tourist: false, from: 0, to: MAX_D, page: 0, search: '', laneSearch: '', vs: 'main', unit: 'index', lane: '', more: false };
+const st = { tab: 'overview', dsub: 'windows', group: GROUPS[0], retailer: '__all', channel: '__all', pack: 'single', comp: '__default', variant: '__all', mech: '__all', tourist: false, from: 0, to: MAX_D, page: 0, search: '', laneSearch: '', vs: 'main', unit: 'index', lane: '', more: false, laneComp: {}, laneUnit: {}, drill: null };
 const NAV_KEY = 'cocoNav';
 function saveNav() {
   try {
     sessionStorage.setItem(NAV_KEY, JSON.stringify({
       tab: st.tab, dsub: st.dsub, group: st.group, retailer: st.retailer, channel: st.channel, pack: st.pack,
       comp: st.comp, variant: st.variant, mech: st.mech, tourist: st.tourist, from: st.from, to: st.to,
-      vs: st.vs, unit: st.unit, lane: st.lane, laneSearch: st.laneSearch
+      vs: st.vs, unit: st.unit, lane: st.lane, laneSearch: st.laneSearch,
+      laneComp: st.laneComp, laneUnit: st.laneUnit
     }));
   } catch (e) { }
 }
@@ -97,6 +98,8 @@ function restoreNav() {
     if (o.to) st.to = Math.max(MIN_D, Math.min(MAX_D, o.to));
     if (st.from > st.to) { const x = st.from; st.from = st.to; st.to = x; }
     if (!GROUPS.includes(st.group)) st.group = GROUPS[0];
+    if (o.laneComp && typeof o.laneComp === 'object') st.laneComp = o.laneComp;
+    if (o.laneUnit && typeof o.laneUnit === 'object') st.laneUnit = o.laneUnit;
   } catch (e) { }
 }
 const setPreset = m => { st.to = MAX_D; if (!m) st.from = MIN_D; else { const d = new Date(MAX_D); d.setUTCMonth(d.getUTCMonth() - m); d.setUTCDate(d.getUTCDate() + 1); st.from = Math.max(MIN_D, d.getTime()); } };
@@ -206,9 +209,18 @@ function zoneStats(zs) {
 }
 const medOf = a => { const x = a.filter(v => v != null).sort((p, q) => p - q), n = x.length; return !n ? null : n % 2 ? x[(n - 1) / 2] : (x[n / 2 - 1] + x[n / 2]) / 2; };
 const meanOf = a => a.length ? a.reduce((p, q) => p + q, 0) / a.length : null;
-function laneInfo(l) {
+function compForLane(l) {
+  const pick = st.laneComp && st.laneComp[l];
+  if (!pick) return compFor(l);
   const [r, c] = l.split('|');
-  const m = getS(r, c, 'Malee', st.pack), cp = compFor(l), cs = cp.ok ? getS(r, c, cp.brand, st.pack) : null;
+  const atPack = brandsAt(l, st.pack).filter(b => b !== 'Malee');
+  const anyPack = brandsAt(l).filter(b => b !== 'Malee');
+  if (atPack.includes(pick)) return { brand: pick, ok: true, def: D.defaults[`${r}|${c}|${st.pack}`] };
+  return { brand: pick, ok: false, why: anyPack.includes(pick) ? 'noMatchPack' : 'notSold' };
+}
+function laneInfo(l, useLaneComp) {
+  const [r, c] = l.split('|');
+  const m = getS(r, c, 'Malee', st.pack), cp = useLaneComp ? compForLane(l) : compFor(l), cs = cp.ok ? getS(r, c, cp.brand, st.pack) : null;
   const ms = sStats(m), cst = sStats(cs);
   const ix = idxSeries(m, cs).filter(x => x.i != null);
   const ws = W.filter(w => w.retailer === r && w.channel === c && wFilter(w, { ignoreMech: true }));
@@ -349,7 +361,6 @@ function buildFilters() {
   $('moreBtn').textContent = t('moreBtn');
   $('moreBtn').classList.toggle('on', st.comp !== '__default' || st.pack !== 'single' || st.tourist);
   if ($('laneSearch')) $('laneSearch').placeholder = t('searchLanes');
-  if ($('chartScrollHint')) $('chartScrollHint').textContent = t('chartScrollHint');
   if ($('clearBtn')) $('clearBtn').textContent = t('clearBtn');
   const mechWrap = document.querySelector('.f-mech');
   if (mechWrap) mechWrap.classList.toggle('hidden', st.tab === 'overview');
@@ -366,22 +377,36 @@ function applyLang() {
   $('extractNote').textContent = t('extractNote', { d: fmtD(parse(D.meta.extract_date)) });
   document.querySelectorAll('a[download]').forEach(a => { if (/coco_\d+_/.test(a.getAttribute('href') || '')) a.href = a.getAttribute('href').replace(/coco_\d+_/, 'coco_' + SZ + '_'); });
 }
-function refresh() { applyLang(); buildFilters(); if (st.tab === 'lane') ensureLane(); render(); saveNav(); }
-let overviewScope = { retailer: '__all', channel: '__all', comp: '__default', laneSearch: '' };
-function rememberOverviewScope() {
-  if (st.tab !== 'lane') overviewScope = { retailer: st.retailer, channel: st.channel, comp: st.comp, laneSearch: st.laneSearch };
+function refresh() { applyLang(); buildFilters(); if (st.tab === 'lane') { ensureLane(); syncDrill(); } render(); saveNav(); }
+let overviewScope = null;
+function snapshotFilters() {
+  return {
+    group: st.group, retailer: st.retailer, channel: st.channel, pack: st.pack, comp: st.comp,
+    variant: st.variant, mech: st.mech, tourist: st.tourist, from: st.from, to: st.to,
+    vs: st.vs, unit: st.unit, laneSearch: st.laneSearch
+  };
 }
+function applyFilterSnapshot(o) {
+  if (!o) return;
+  ['group', 'retailer', 'channel', 'pack', 'comp', 'variant', 'mech', 'vs', 'unit', 'laneSearch'].forEach(k => { if (o[k] != null) st[k] = o[k]; });
+  if (typeof o.tourist === 'boolean') st.tourist = o.tourist;
+  if (o.from) st.from = o.from;
+  if (o.to) st.to = o.to;
+}
+function rememberOverviewScope() {
+  if (st.tab !== 'lane') overviewScope = snapshotFilters();
+}
+overviewScope = snapshotFilters();
 function restoreOverviewScope() {
-  st.retailer = overviewScope.retailer || '__all';
-  st.channel = overviewScope.channel || '__all';
-  st.comp = overviewScope.comp || '__default';
-  st.laneSearch = overviewScope.laneSearch || '';
+  applyFilterSnapshot(overviewScope);
   st.lane = '';
+  st.drill = null;
 }
 let openingLane = false;
 function setTab(tab) {
   if (!openingLane && st.tab === 'overview' && tab !== 'overview') rememberOverviewScope();
   if (tab === 'overview' && st.tab !== 'overview') restoreOverviewScope();
+  if (tab === 'lane' && !openingLane) st.drill = null;
   st.tab = tab;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
@@ -406,6 +431,12 @@ function matchingLanes() {
   const active = pool.filter(l => laneRead(laneInfo(l), false).days > 0);
   return active.length ? active : pool;
 }
+function sortedMatchingLanes() {
+  return matchingLanes().slice().sort((a, b) => {
+    const ra = laneRead(laneInfo(a), st.vs === 'all'), rb = laneRead(laneInfo(b), st.vs === 'all');
+    return (rb.pct == null ? -1 : rb.pct) - (ra.pct == null ? -1 : ra.pct) || (rb.days - ra.days);
+  });
+}
 function pickPriorityLane(lanes) {
   const scored = lanes.map(l => ({ l, rd: laneRead(laneInfo(l), false) })).filter(o => o.rd.pct != null);
   scored.sort((a, b) => b.rd.pct - a.rd.pct || b.rd.days - a.rd.days);
@@ -416,8 +447,15 @@ function ensureLane() {
     const want = st.retailer + '|' + st.channel;
     if (laneKnown(want) || allPackLanes().includes(want)) { st.lane = want; return; }
   }
-  st.lane = pickPriorityLane(matchingLanes());
+  const lanes = sortedMatchingLanes();
+  if (!st.lane || !lanes.includes(st.lane)) st.lane = lanes[0] || pickPriorityLane(lanes);
 }
+function syncDrill() {
+  if (!st.drill) return;
+  if (st.retailer + '|' + st.channel !== st.drill) st.drill = null;
+}
+function laneSlug(l) { return String(l || '').replace(/[^A-Za-z0-9]+/g, '-'); }
+function unitFor(l) { return (st.laneUnit && st.laneUnit[l]) || st.unit || 'index'; }
 function switchToPack(p) {
   st.pack = p;
   st.page = 0;
@@ -438,16 +476,22 @@ function laneEmptyHtml(l) {
 function openLane(l) {
   rememberOverviewScope();
   st.lane = l;
+  st.drill = l;
   const [r, c] = l.split('|');
   st.retailer = r; st.channel = c;
   openingLane = true;
   setTab('lane');
   openingLane = false;
 }
+function backToOverview() {
+  st.drill = null;
+  setTab('overview');
+}
 function resetFilters() {
   st.group = GROUPS[0]; st.retailer = '__all'; st.channel = '__all'; st.pack = 'single';
   st.comp = '__default'; st.variant = '__all'; st.mech = '__all'; st.tourist = false;
   st.laneSearch = ''; st.search = ''; st.page = 0; st.vs = 'main'; st.unit = 'index';
+  st.laneComp = {}; st.laneUnit = {}; st.drill = null;
   setPreset(12);
   if (st.tab === 'lane') { st.lane = ''; ensureLane(); }
   else st.lane = '';
@@ -743,34 +787,13 @@ function bandRuns(zs) {
   });
   return runs;
 }
-function renderLane() {
-  ensureLane();
-  const lanes = allPackLanes();
-  const l = st.lane;
-  if (!l) { $('laneBar').innerHTML = `<div class="empty">${esc(t('noPrice'))}</div>`; $('versusHead').innerHTML = ''; $('syncedChart').innerHTML = ''; return; }
-  const x = laneInfo(l);
+function scorecardHtml(x, slug) {
   const read = laneRead(x, false);
-  const activeN = allPackLanes().filter(k => laneRead(laneInfo(k), false).days > 0).length;
-  const scopeN = matchingLanes().length;
-  const scopeCue = (st.retailer === '__all' || st.channel === '__all') && scopeN > 1
-    ? `<span class="crumb-sep">·</span><span class="crumb-scope">${esc(t('worstOfN', { n: scopeN }))}</span>` : '';
-  $('laneBar').innerHTML = `<button type="button" class="back" id="backLanes">${esc(t('backLanesN', { n: activeN }))}</button>
-    <span class="crumb-sep">/</span>
-    <strong class="crumb-lane">${esc(x.r)} · ${esc(chn(x.c))}</strong>
-    ${scopeCue}
-    <span class="crumb-sep">·</span>
-    <span class="status ${read.status[0]}">${esc(t(read.status[1]))}</span>`;
-  $('backLanes').onclick = () => setTab('overview');
-
   const mRsp = rspInfo(x.m), cRsp = rspInfo(x.cs);
   const band = x.band;
-  const p100 = MULTI && x.cp.ok && eqML(x.cp.brand);
-  $('unitP100').classList.toggle('hidden', !p100);
-  if (!p100 && st.unit === 'p100') st.unit = 'bottle';
-  document.querySelectorAll('#unitToggle button').forEach(b => b.classList.toggle('on', b.dataset.unit === st.unit));
   const cutM = x.ms && x.ms.pd, cutC = x.cst && x.cst.pd;
   const prod = bn('Malee') + ' Coco ' + sizeLbl(SZ);
-  const rivals = brandsAt(l, st.pack).filter(b => b !== 'Malee');
+  const rivals = brandsAt(x.l, st.pack).filter(b => b !== 'Malee');
   const rivalSel = x.cp.ok ? x.cp.brand : '';
   const idxShown = x.avgIdx == null ? null : +x.avgIdx.toFixed(1);
   let bandPill = '', bandCls = 'in';
@@ -780,13 +803,13 @@ function renderLane() {
     else { bandCls = 'in'; bandPill = t('inBandPill'); }
   }
   const pctM = cutM == null ? 0 : cutM * 100, pctC = cutC == null ? 0 : cutC * 100;
-  $('versusHead').innerHTML = `<div class="score-grid">
+  return `<div class="score-grid">
     <div class="score-col score-match">
       <div class="vs-side">${shot('Malee')}<div><div class="vs-kicker">${esc(t('ourBrand'))}</div><div class="vs-name">${esc(prod)}</div>
         <div class="vs-meta">${esc(t('rsp'))} ${mRsp == null ? t('na') : baht(mRsp, 0)} · ${esc(t('avgShort'))} ${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')}</div></div></div>
       <div class="vs-mid">${esc(t('vs'))}</div>
       <div class="vs-side">${x.cp.ok ? shot(x.cp.brand) : ''}<div><div class="vs-kicker rival">${esc(t('mainRivalKicker'))}</div>
-        <div class="rival-pick"><select id="laneComp" aria-label="${esc(t('mainRival'))}">${rivals.map(b => `<option value="${esc(b)}"${b === rivalSel ? ' selected' : ''}>${esc(rivalSizeLbl(b))}</option>`).join('')}</select></div>
+        <div class="rival-pick"><select class="lane-comp" data-lane="${esc(x.l)}" id="laneComp-${esc(slug)}" aria-label="${esc(t('mainRival'))}">${rivals.map(b => `<option value="${esc(b)}"${b === rivalSel ? ' selected' : ''}>${esc(rivalSizeLbl(b))}</option>`).join('')}</select></div>
         <div class="vs-meta">${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1), 0)} · ${esc(t('avgShort'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div>
     </div>
     <div class="score-col"><div class="lbl">${esc(t('daysPricier'))}</div><div class="v hot">${read.pct == null ? t('na') : read.pct.toFixed(0) + '%'}</div><div class="hint">${read.days ? esc(t('xOfYDays', { x: read.above, y: read.days })) : ''}</div><div class="prop-bar"><i class="hot" style="width:${read.pct == null ? 0 : Math.min(100, read.pct)}%"></i><i class="ok" style="width:${read.pct == null ? 0 : Math.max(0, 100 - read.pct)}%"></i></div></div>
@@ -796,22 +819,13 @@ function renderLane() {
       <div class="mini-pair"><div class="track malee"><i style="width:${Math.min(100, pctM)}%"></i></div><div class="track rival"><i style="width:${Math.min(100, pctC)}%"></i></div></div>
       <div class="hint">${esc(t('maleeVsRival', { r: x.cp.brand || t('na') }))}</div></div>
   </div>`;
-  if ($('laneComp')) $('laneComp').onchange = e => {
-    const v = e.target.value;
-    const def = D.defaults[`${x.r}|${x.c}|${st.pack}`];
-    st.comp = (def && def.default === v) ? '__default' : v;
-    refresh();
-  };
-
-  if (!x.m || !x.cs || !x.band) {
-    $('versusHead').innerHTML = laneEmptyHtml(l);
-    $('syncedChart').innerHTML = laneEmptyHtml(l);
-    $('chartLegend').innerHTML = '';
-    if ($('laneChartFoot')) $('laneChartFoot').textContent = '';
-    bindPackSwitch($('versusHead'));
-    bindPackSwitch($('syncedChart'));
-    return;
-  }
+}
+function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
+  const l = x.l;
+  let unit = unitFor(l);
+  const p100 = MULTI && x.cp.ok && eqML(x.cp.brand);
+  if (!p100 && unit === 'p100') unit = 'bottle';
+  const cRsp = rspInfo(x.cs);
   const zs = x.zs, wk = weekBuckets(zs, x.band);
   const others = [...new Set(brandsAt(l, st.pack))].filter(b => b !== 'Malee' && b !== x.cp.brand);
   const topOther = others.map(b => ({ b, n: W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && w.s <= st.to && w.e >= st.from).length })).sort((a, b) => b.n - a.n).slice(0, 2).map(o => o.b);
@@ -820,7 +834,6 @@ function renderLane() {
   const Wd = 1040, L = 158, R = 36, bandH = 22, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
   const H = 8 + topH + gap + botH + axisH;
   const X = ms => L + (Math.max(st.from, Math.min(st.to + DAY, ms)) - st.from) / span * (Wd - L - R);
-  const unit = st.unit;
   const p100f = v => v == null ? null : v * 100 / SZ;
   const idxVals = [];
   wk.forEach(w => { if (w.v != null) idxVals.push(w.v, 100, x.band.lo, x.band.hi); });
@@ -851,9 +864,23 @@ function renderLane() {
   }
   const Yp = v => plotT + (hi - v) / (hi - lo) * (plotB - plotT);
   const Ydraw = unit === 'p100' ? Yp : Y;
-  let svg = `<svg viewBox="0 0 ${Wd} ${H}" id="syncSvg" role="img">`;
+  const svgId = 'syncSvg-' + slug, crossId = 'cross-' + slug;
+  let svg = `<svg viewBox="0 0 ${Wd} ${H}" id="${svgId}" class="sync-svg" role="img"><defs>`;
   const runs = bandRuns(zs);
   const wash = { over: 'rgba(239,68,68,0.06)', in: 'rgba(34,197,94,0.06)', under: 'rgba(59,130,246,0.06)' };
+  let clipN = 0;
+  const clipIds = [];
+  tracks.forEach((b, ti) => {
+    const ws = W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && (st.tourist || !w.tourist) && (st.mech === '__all' || w.mechanic_key === st.mech) && w.s <= st.to && w.e >= st.from);
+    ws.forEach(w => {
+      const x0 = X(w.s), x1 = X(Math.min(w.e, st.to) + DAY), wd = Math.max(1.5, x1 - x0);
+      const y = 18 + bandH + ti * trackH;
+      const id = `clip-${slug}-${clipN++}`;
+      clipIds.push(id);
+      svg += `<clipPath id="${id}"><rect x="${x0}" y="${y + 2}" width="${wd}" height="16" rx="3"/></clipPath>`;
+    });
+  });
+  svg += `</defs>`;
   runs.forEach(run => {
     if (run.cls === 'none') return;
     const x0 = X(run.s), x1 = X(run.e + DAY), wd = Math.max(1, x1 - x0);
@@ -867,10 +894,11 @@ function renderLane() {
     if (wd > 36) svg += `<text x="${x0 + wd / 2}" y="${10 + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">${esc(t(run.cls === 'over' ? 'bandOver' : run.cls === 'under' ? 'bandUnder' : 'bandIn'))}</text>`;
   });
   svg += `<text x="${L - 8}" y="${10 + 15}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">${esc(t('bandStrip'))}</text>`;
+  let clipI = 0;
   tracks.forEach((b, ti) => {
     const y = 18 + bandH + ti * trackH;
     const malee = b === 'Malee';
-    svg += `<text x="${L - (malee ? 58 : 8)}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${malee ? 800 : 500}" fill="#0F172A">${esc(bn(b))}${ti === 1 ? ' · ' + esc(t('mainRivalShort')) : ''}</text>`;
+    svg += `<text class="track-lbl" x="${L - (malee ? 58 : 8)}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${malee ? 800 : 500}" fill="#0F172A">${esc(bn(b))}${ti === 1 ? ' · ' + esc(t('mainRivalShort')) : ''}</text>`;
     if (malee) {
       svg += `<rect x="${L - 54}" y="${y + 2}" width="50" height="16" rx="8" fill="#D95F28"/>`;
       svg += `<text x="${L - 29}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(t('ourTag'))}</text>`;
@@ -883,13 +911,14 @@ function renderLane() {
       const x0 = X(w.s), x1 = X(Math.min(w.e, st.to) + DAY), wd = Math.max(1.5, x1 - x0);
       const g = mechGroup(w), pal = PASTEL[g] || PASTEL.cut;
       const lbl = g === 'nocut' ? t('lblNoCut') : g === 'multi' ? t('lblMulti') : g === 'member' ? t('lblMember') : (w.depth_pct !== '' && w.depth_pct != null ? '-' + Math.round(w.depth_pct) + '%' : t('gCut'));
-      svg += `<rect x="${x0}" y="${y + 2}" width="${wd}" height="16" rx="3" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1"${pal.dash ? ' stroke-dasharray="3 2"' : ''}/>`;
+      const clipId = clipIds[clipI++];
+      svg += `<rect class="promo-bar" data-g="${g}" x="${x0}" y="${y + 2}" width="${wd}" height="16" rx="3" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1"${pal.dash ? ' stroke-dasharray="3 2"' : ''}/>`;
       const need = Math.max(28, String(lbl).length * 6.2);
       const cx = x0 + wd / 2, half = String(lbl).length * 3.2;
       const fits = wd >= need;
       const clear = cx - half >= lastLblR + 3;
-      if ((fits && clear) || (!fits && g === 'multi' && clear && wd >= 28)) {
-        svg += `<text x="${cx}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${pal.ink}">${esc(lbl)}</text>`;
+      if (fits && clear) {
+        svg += `<text class="bar-lbl" clip-path="url(#${clipId})" x="${cx}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${pal.ink}">${esc(lbl)}</text>`;
         lastLblR = cx + half;
       }
     });
@@ -956,16 +985,16 @@ function renderLane() {
   svg += `<text x="10" y="${(plotT + plotB) / 2}" transform="rotate(-90 10 ${(plotT + plotB) / 2})" text-anchor="middle" font-size="11" fill="#64748B">${esc(unit === 'index' ? t('unitIndex') : '฿')}</text>`;
   let lastM = -1;
   wk.forEach(w => { const dt = new Date(w.s + 3 * DAY); const mo = dt.getUTCMonth(); if (mo !== lastM) { lastM = mo; const xx = (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2; svg += `<text x="${xx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#64748B">${fmtM(w.s + 3 * DAY)}</text>`; } });
-  svg += `<line id="cross" x1="0" x2="0" y1="8" y2="${H - axisH}" stroke="#0F172A" stroke-width="1" opacity="0"/>`;
+  svg += `<line id="${crossId}" class="crosshair" x1="0" x2="0" y1="8" y2="${H - axisH}" stroke="#0F172A" stroke-width="1" opacity="0"/>`;
   wk.forEach((w, i) => {
     const x0 = X(Math.max(w.s, st.from)), x1 = X(Math.min(w.e, st.to) + DAY);
     svg += `<rect class="hov" data-i="${i}" x="${x0}" y="8" width="${Math.max(1, x1 - x0)}" height="${topH + gap + botH}" fill="transparent"/>`;
   });
   svg += `</svg>`;
-  $('syncedChart').innerHTML = svg;
-  $('chartLegend').innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FECACA"></i>${esc(t('bandOver'))}</span><span><i style="background:#BBF7D0"></i>${esc(t('bandIn'))}</span><span><i style="background:#BFDBFE"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(x.cp.brand)}</span>`}`;
-  if ($('laneChartFoot')) $('laneChartFoot').textContent = t('laneChartFoot', { others: topOther.join(', ') || t('na'), rival: x.cp.brand || t('na'), rsp: cRsp == null ? t('na') : baht(cRsp, 0) });
-  const svgEl = $('syncSvg'), cross = $('cross'), tip = $('tip');
+  chartEl.innerHTML = svg;
+  legendEl.innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FECACA"></i>${esc(t('bandOver'))}</span><span><i style="background:#BBF7D0"></i>${esc(t('bandIn'))}</span><span><i style="background:#BFDBFE"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(x.cp.brand)}</span>`}`;
+  if (footEl) footEl.textContent = t('laneChartFoot', { others: topOther.join(', ') || t('na'), rival: x.cp.brand || t('na'), rsp: cRsp == null ? t('na') : baht(cRsp, 0) });
+  const svgEl = chartEl.querySelector('.sync-svg'), cross = chartEl.querySelector('.crosshair'), tip = $('tip');
   svgEl.querySelectorAll('.hov').forEach(rect => {
     rect.addEventListener('mousemove', ev => {
       const i = +rect.dataset.i, w = wk[i];
@@ -981,6 +1010,107 @@ function renderLane() {
     });
     rect.addEventListener('mouseleave', () => { cross.setAttribute('opacity', '0'); tip.classList.add('hidden'); });
   });
+}
+function renderLaneBlock(l, showBack) {
+  const slug = laneSlug(l);
+  const x = laneInfo(l, true);
+  const read = laneRead(x, false);
+  const unit = unitFor(l);
+  const p100 = MULTI && x.cp.ok && eqML(x.cp.brand);
+  const rivalName = x.cp.brand ? bn(x.cp.brand) : t('na');
+  const backBtn = showBack ? `<button type="button" class="back-ov" data-back-ov>${esc(t('backOverview'))}</button>` : '';
+  const empty = !x.m || !x.cs || !x.band;
+  return `<article class="lane-block" id="lane-block-${esc(slug)}" data-lane="${esc(l)}">
+    <div class="lane-crumb">
+      ${backBtn}
+      <strong class="crumb-lane">${esc(x.r)} · ${esc(chn(x.c))}</strong>
+      <span class="status ${read.status[0]}">${esc(t(read.status[1]))}</span>
+      <span class="crumb-vs">${esc(t('vsRival', { r: rivalName }))}</span>
+    </div>
+    <div class="card scorecard lane-score">${empty ? laneEmptyHtml(l) : scorecardHtml(x, slug)}</div>
+    <div class="card dual-chart">
+      <div class="card-head">
+        <div>
+          <h2 class="sec">${esc(t('secDual'))}</h2>
+          <p class="sec-sub">${esc(t('secDualSub'))}</p>
+        </div>
+        <div class="pills unit-toggle" data-lane="${esc(l)}" role="group">
+          <button type="button" data-unit="index"${unit === 'index' ? ' class="on"' : ''}>${esc(t('unitIndex'))}</button>
+          <button type="button" data-unit="bottle"${unit === 'bottle' ? ' class="on"' : ''}>${esc(t('unitBottle'))}</button>
+          <button type="button" data-unit="p100" class="${[p100 ? '' : 'hidden', unit === 'p100' ? 'on' : ''].filter(Boolean).join(' ')}">${esc(t('unitP100'))}</button>
+        </div>
+      </div>
+      <div class="legend chart-legend"></div>
+      <p class="chart-scroll-hint">${esc(t('chartScrollHint'))}</p>
+      <div class="chart lane-chart"></div>
+      <p class="footnote lane-chart-foot"></p>
+    </div>
+  </article>`;
+}
+function bindLaneBlock(block) {
+  const l = block.dataset.lane;
+  const slug = laneSlug(l);
+  const x = laneInfo(l, true);
+  const score = block.querySelector('.lane-score');
+  const chart = block.querySelector('.lane-chart');
+  const legend = block.querySelector('.chart-legend');
+  const foot = block.querySelector('.lane-chart-foot');
+  const sel = block.querySelector('.lane-comp');
+  if (sel) sel.onchange = e => {
+    if (!st.laneComp) st.laneComp = {};
+    st.laneComp[l] = e.target.value;
+    refresh();
+  };
+  block.querySelectorAll('.unit-toggle button').forEach(btn => {
+    btn.onclick = () => {
+      if (!st.laneUnit) st.laneUnit = {};
+      st.laneUnit[l] = btn.dataset.unit;
+      st.unit = btn.dataset.unit;
+      renderLane();
+      saveNav();
+    };
+  });
+  const back = block.querySelector('[data-back-ov]');
+  if (back) back.onclick = () => backToOverview();
+  if (!x.m || !x.cs || !x.band) {
+    if (chart) chart.innerHTML = laneEmptyHtml(l);
+    if (legend) legend.innerHTML = '';
+    if (foot) foot.textContent = '';
+    bindPackSwitch(score);
+    bindPackSwitch(chart);
+    return;
+  }
+  drawLaneChart(chart, legend, foot, x, slug);
+}
+function renderLane() {
+  ensureLane();
+  const jump = $('laneJump'), stack = $('laneStack');
+  const lanes = sortedMatchingLanes();
+  if (!lanes.length) {
+    jump.classList.add('hidden'); jump.innerHTML = '';
+    stack.innerHTML = `<div class="empty">${esc(t('noPrice'))}</div>`;
+    return;
+  }
+  if (lanes.length > 1) {
+    jump.classList.remove('hidden');
+    jump.innerHTML = `<span class="lane-jump-lbl">${esc(t('laneJumpN', { n: lanes.length }))}</span>` +
+      lanes.map(l => {
+        const [r, c] = l.split('|');
+        return `<button type="button" class="jump-pill" data-jump="${esc(laneSlug(l))}">${esc(r)} · ${esc(chn(c))}</button>`;
+      }).join('');
+    jump.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.onclick = () => {
+        const el = document.getElementById('lane-block-' + btn.dataset.jump);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+  } else {
+    jump.classList.add('hidden');
+    jump.innerHTML = '';
+  }
+  const showBack = !!(st.drill && lanes.length === 1 && lanes[0] === st.drill);
+  stack.innerHTML = lanes.map(l => renderLaneBlock(l, showBack)).join('');
+  stack.querySelectorAll('.lane-block').forEach(bindLaneBlock);
 }
 
 function renderMech() {
@@ -1136,6 +1266,7 @@ function wire() {
   const on = (id, k) => $(id).addEventListener('change', e => {
     st[k] = e.target.value; st.page = 0;
     if (st.tab === 'lane' && (k === 'retailer' || k === 'channel')) st.lane = '';
+    if (k === 'comp') st.laneComp = {};
     refresh();
   });
   on('fRetailer', 'retailer'); on('fChannel', 'channel'); on('fPack', 'pack'); on('fComp', 'comp'); on('fMech', 'mech');
@@ -1146,7 +1277,6 @@ function wire() {
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('cocoLang', lang); } catch (e) { } refresh(); }));
   document.querySelectorAll('#vsToggle button').forEach(b => b.addEventListener('click', () => { st.vs = b.dataset.vs; renderOverview(); saveNav(); }));
-  document.querySelectorAll('#unitToggle button').forEach(b => b.addEventListener('click', () => { st.unit = b.dataset.unit; if (st.tab === 'lane') renderLane(); saveNav(); }));
   document.querySelectorAll('#dataTabs button').forEach(b => b.addEventListener('click', () => { st.dsub = b.dataset.dsub; renderDataTab(); }));
   $('moreBtn').addEventListener('click', e => {
     e.stopPropagation();
@@ -1171,9 +1301,9 @@ function wire() {
   const hideTip = () => tip.classList.add('hidden');
   window.addEventListener('scroll', hideTip, { passive: true, capture: true });
   document.addEventListener('mousemove', e => {
-    if (e.target.closest && e.target.closest('#syncSvg')) return;
+    if (e.target.closest && e.target.closest('.sync-svg')) return;
     const el = e.target.closest && e.target.closest('[data-tip]');
-    if (!el) { if (!e.target.closest || !e.target.closest('#syncedChart')) tip.classList.add('hidden'); return; }
+    if (!el) { if (!e.target.closest || !e.target.closest('.lane-chart')) tip.classList.add('hidden'); return; }
     tip.innerHTML = el.getAttribute('data-tip'); tip.classList.remove('hidden');
     tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 12, e.clientX + 14) + 'px';
     tip.style.top = Math.min(window.innerHeight - tip.offsetHeight - 12, e.clientY + 14) + 'px';
