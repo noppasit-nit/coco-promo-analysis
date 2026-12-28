@@ -93,7 +93,6 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .kpi .lbl{font-size:11px;font-weight:800;color:#64748B;letter-spacing:.04em;text-transform:uppercase}
 .kpi .kpi-val{font-size:32px;font-weight:750;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
 .kpi .kpi-den{font-size:16px;font-weight:650;color:#64748B;margin-left:4px}
-.kpi .kpi-main{font-size:15px;font-weight:700;margin-top:4px;line-height:1.35}
 .kpi .note{font-size:12.5px;color:#475569;margin-top:auto;padding-top:10px}
 .kpi.red{border-top-color:#DC2626}
 .kpi.amber{border-top-color:#D97706}
@@ -135,7 +134,7 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .view-col{min-width:78px;padding-right:16px;white-space:nowrap;overflow:visible}
 .filters-toggle{display:none}
 .filt-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#0F172A;color:#fff;font-size:11px;font-weight:700}
-.csv-note,.quiet-foot#csvExportNote{margin:0 0 8px}
+.quiet-foot#csvExportNote{margin:0 0 8px}
 .quiet-foot{margin:10px 0 0;font-size:12px;color:#64748B}
 
 .status{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
@@ -159,15 +158,7 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .playbook{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
 .playbook > .card{height:100%}
 .play-card{display:flex;flex-direction:column;height:100%}
-.play-card .callouts{margin-top:16px}
 .play-card .footnote{margin-top:auto;padding-top:14px}
-.callouts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.callout{border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;background:#fff}
-.callout .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border-radius:5px;margin-right:6px}
-.callout.adjust .tag{background:#FFF7ED;color:#D95F28;border:1px solid #FDBA74}
-.callout.check .tag{background:#FFFBEB;color:#D97706;border:1px solid #FDE68A}
-.callout.defend .tag{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA}
-.callout.covered .tag{background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0}
 .footnote{margin:10px 0 0;font-size:12px;color:#64748B}
 .chart svg{width:100%;height:auto;display:block}
 .chart-scroll-hint{display:none;margin:0 0 8px;font-size:12px;color:#64748B}
@@ -202,8 +193,6 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .lane-block{display:flex;flex-direction:column;gap:16px;scroll-margin-top:176px;min-width:0}
 .lane-block + .lane-block{margin-top:0;padding-top:38px;border-top:1px solid #E2E8F0}
 .lane-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:2px 2px 0;background:transparent;border:0}
-.lane-crumb .back{border:0;background:transparent;padding:0;font:inherit;font-weight:650;cursor:pointer;color:#334155}
-.lane-crumb .crumb-sep{color:#94A3B8}
 .lane-crumb .crumb-lane,.lane-account{font-size:21px;font-weight:700;color:#0F172A;letter-spacing:-.03em;line-height:1.2}
 .chan-badge{display:inline-flex;align-items:center;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;border-radius:6px;font-size:12px;font-weight:600;padding:2px 8px;line-height:1.3}
 .lane-crumb .crumb-vs{font-size:13px;font-weight:500;color:#64748B}
@@ -279,7 +268,6 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .flag.implied{background:#F1F5F9;color:#475569}
 .flag.anom{background:#FEF2F2;color:#DC2626}
 .flag.member{background:#F0FDFA;color:#0D9488}
-.flag.ns{background:#F1F5F9;color:#64748B;border:1px dashed #CBD5E1}
 .method{font-size:14px}
 .method h3{font-size:15px;margin:14px 0 4px}
 .method ul{margin:4px 0 10px;padding-left:20px}
@@ -292,7 +280,7 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .mbadge-assumed{color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE}
 .mbadge-nodata,.mbadge-other,.mbadge-none{color:#475569;background:#F1F5F9;border:1px solid #CBD5E1}
 .mbadge-excluded{color:#DC2626;background:#FEF2F2;border:1px solid #FECACA}
-.mbadge-unmatched,.mbadge-pending{color:#D97706;background:#FFFBEB;border:1px solid #FDE68A}
+.mbadge-unmatched{color:#D97706;background:#FFFBEB;border:1px solid #FDE68A}
 .data-tabs{margin-bottom:0}
 .dsub.hidden{display:none!important}
 .empty{color:#64748B;padding:18px;text-align:center}

@@ -7,7 +7,7 @@ const plur = s => {
   if (typeof s !== 'string') return s;
   s = s.replace(/(\b\d[\d,]*) ([A-Za-z][A-Za-z-]*)\(s\)( are\b)?/g, (m, n, w, are) => { const one = n.replace(/,/g, '') === '1'; return n + ' ' + w + (one ? '' : 's') + (are ? (one ? ' is' : ' are') : ''); });
   s = s.replace(/(\b\d[\d,]*) ((?:[A-Za-z][A-Za-z0-9'’-]* )+)([A-Za-z][A-Za-z-]*)\(s\)/g, (m, n, mid, w) => n + ' ' + mid + w + (n.replace(/,/g, '') === '1' ? '' : 's'));
-  return s.replace(/\b1 (accounts|lanes|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more accounts\b/g, '1 more account').replace(/\b1 more lanes\b/g, '1 more lane').replace(/\b1 more lane read\b/g, '1 more lane reads').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut');
+  return s.replace(/\b1 (accounts|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more accounts\b/g, '1 more account').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut');
 };
 const t = (k, v = {}) => { let s = (I[lang] && I[lang][k] != null) ? I[lang][k] : (I.en[k] != null ? I.en[k] : k); for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return lang === 'en' ? plur(s) : s; };
 const ml = k => (MI[lang] && MI[lang][k]) || k;
@@ -31,7 +31,7 @@ const vq = VER ? '?v=' + VER : '';
 const pct = (x, d = 0) => x == null ? t('na') : (x * 100).toFixed(d) + '%';
 const n2 = x => x == null || x === '' ? t('na') : Number(x).toFixed(2);
 const baht = (x, d = 2) => x == null ? t('na') : '฿' + Number(x).toFixed(d);
-const MALEE = '#D95F28', SLATE = '#475569', CUT = '#2563EB', MULTI_C = '#7C3AED', MEMBER = '#0D9488', GREY = '#CBD5E1', GREYINK = '#334155';
+const MALEE = '#D95F28', SLATE = '#475569';
 const bottlesOf = p => {
   if (!p || p === 'single' || p === '?') return 1;
   const hit = (D.windows || []).find(w => w.pack_type === p && w.bottles);
@@ -62,8 +62,6 @@ const PASTEL = {
   member: { fill: '#CCFBF1', stroke: '#5EEAD4', ink: '#115E59' },
   nocut: { fill: '#FFFFFF', stroke: '#94A3B8', ink: '#475569', dash: true }
 };
-const groupCol = g => (PASTEL[g] || PASTEL.cut).fill;
-const groupInk = g => (PASTEL[g] || PASTEL.cut).ink;
 const pastelLegend = () => `<div class="legend pastel-legend"><span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span></div>`;
 const pastelSeg = (k, extra = '') => { const p = PASTEL[k] || PASTEL.cut; return `background:${p.fill};color:${p.ink};border:1px ${p.dash ? 'dashed' : 'solid'} ${p.stroke};${extra}`; };
 const GROUPS = [...new Set((D.windows || []).map(w => w.product_group || w.group).filter(Boolean))];
@@ -82,7 +80,7 @@ const W = D.windows.filter(w => w.start && w.end && !/date|size/.test(w.anomaly_
 const MIN_D = Math.min(...D.series.map(s => s.sd)), MAX_D = parse(D.meta.series_end);
 const SERIES_Y0 = new Date(MIN_D).getUTCFullYear(), SERIES_Y1 = new Date(MAX_D).getUTCFullYear();
 
-const st = { tab: 'overview', dsub: 'windows', group: GROUPS[0], retailer: '__all', channel: '__all', pack: 'single', comp: '__default', variant: '__all', mech: '__all', tourist: false, from: 0, to: MAX_D, page: 0, search: '', laneSearch: '', vs: 'main', unit: 'index', lane: '', more: false, laneComp: {}, laneUnit: {}, drill: null };
+const st = { tab: 'overview', dsub: 'windows', group: GROUPS[0], retailer: '__all', channel: '__all', pack: 'single', comp: '__default', variant: '__all', mech: '__all', tourist: false, from: 0, to: MAX_D, page: 0, search: '', laneSearch: '', vs: 'main', unit: 'index', lane: '', laneComp: {}, laneUnit: {}, drill: null };
 const NAV_KEY = 'cocoNav';
 function saveNav() {
   try {
@@ -172,7 +170,6 @@ function idxSeries(m, c) {
   }
   return out;
 }
-const mode = arr => { const c = {}; arr.forEach(x => c[x] = (c[x] || 0) + 1); let best = null, n = 0; for (const [k, v] of Object.entries(c)) if (v > n) { best = k; n = v; } return best; };
 const rnd = (x, n) => { const i = Math.floor(x * 1e6 + 0.5), q = 10 ** (6 - n); return Math.floor((i + q / 2) / q) / 10 ** n; };
 const bandCache = {};
 function bandFor(r, c, p, b) {
@@ -503,12 +500,6 @@ function setTab(tab) {
   refresh();
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
-function worstLane() {
-  const lanes = allPackLanes();
-  const scored = lanes.map(l => ({ l, r: laneRead(laneInfo(l), false) })).filter(o => o.r.pct != null);
-  scored.sort((a, b) => b.r.pct - a.r.pct || b.r.days - a.r.days);
-  return (scored[0] && scored[0].l) || lanes[0] || '';
-}
 function filterLanes(list) {
   return list.filter(l => {
     const [r, c] = l.split('|');
@@ -527,18 +518,13 @@ function sortedMatchingLanes() {
     return (rb.pct == null ? -1 : rb.pct) - (ra.pct == null ? -1 : ra.pct) || (rb.days - ra.days);
   });
 }
-function pickPriorityLane(lanes) {
-  const scored = lanes.map(l => ({ l, rd: laneRead(laneInfo(l), false) })).filter(o => o.rd.pct != null);
-  scored.sort((a, b) => b.rd.pct - a.rd.pct || b.rd.days - a.rd.days);
-  return (scored[0] && scored[0].l) || lanes[0] || '';
-}
 function ensureLane() {
   if (st.retailer !== '__all' && st.channel !== '__all') {
     const want = st.retailer + '|' + st.channel;
     if (laneKnown(want) || allPackLanes().includes(want)) { st.lane = want; return; }
   }
   const lanes = sortedMatchingLanes();
-  if (!st.lane || !lanes.includes(st.lane)) st.lane = lanes[0] || pickPriorityLane(lanes);
+  if (!st.lane || !lanes.includes(st.lane)) st.lane = lanes[0] || '';
 }
 function syncDrill() {
   if (!st.drill) return;
@@ -823,7 +809,6 @@ function renderOverview() {
   const mShare = mixRows.filter(r => r.b === 'Malee');
   const cShare = mixRows.filter(r => r.b !== 'Malee');
   const mN = mShare.reduce((a, r) => a + r.n, 0), cN = cShare.reduce((a, r) => a + r.n, 0);
-  const mMulti = mShare.reduce((a, r) => a + (r.g.multi || 0), 0), cMulti = cShare.reduce((a, r) => a + (r.g.multi || 0), 0);
   const mNo = mShare.reduce((a, r) => a + (r.g.nocut || 0), 0);
   const cCut = cShare.reduce((a, r) => a + (r.g.cut || 0), 0);
   const mHasCut = mMed != null && mCutN > 0;
