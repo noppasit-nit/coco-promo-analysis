@@ -831,7 +831,7 @@ function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
   const topOther = others.map(b => ({ b, n: W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && w.s <= st.to && w.e >= st.from).length })).sort((a, b) => b.n - a.n).slice(0, 2).map(o => o.b);
   const tracks = ['Malee', x.cp.brand, ...topOther];
   const span = st.to - st.from + DAY;
-  const Wd = 1040, L = 158, R = 36, bandH = 22, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
+  const Wd = 1040, L = lang === 'th' ? 228 : 176, R = 36, bandH = 20, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
   const H = 8 + topH + gap + botH + axisH;
   const X = ms => L + (Math.max(st.from, Math.min(st.to + DAY, ms)) - st.from) / span * (Wd - L - R);
   const p100f = v => v == null ? null : v * 100 / SZ;
@@ -880,28 +880,48 @@ function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
       svg += `<clipPath id="${id}"><rect x="${x0}" y="${y + 2}" width="${wd}" height="16" rx="3"/></clipPath>`;
     });
   });
+  const bandClip = 'bandclip-' + slug;
+  const bandY = 10, bandW = Wd - L - R;
+  svg += `<clipPath id="${bandClip}"><rect x="${L}" y="${bandY}" width="${bandW}" height="${bandH}" rx="6"/></clipPath>`;
   svg += `</defs>`;
   runs.forEach(run => {
     if (run.cls === 'none') return;
     const x0 = X(run.s), x1 = X(run.e + DAY), wd = Math.max(1, x1 - x0);
     svg += `<rect x="${x0}" y="8" width="${wd}" height="${topH + gap + botH}" fill="${wash[run.cls]}"/>`;
   });
+  const bandFill = { over: '#FDECEB', in: '#E6F6EC', under: '#E8F1FD' };
+  const bandAccent = { over: '#D9483B', in: '#16A34A', under: '#2563EB' };
+  const bandInk = { over: '#B42318', in: '#15803D', under: '#1D4ED8' };
+  svg += `<g clip-path="url(#${bandClip})">`;
+  svg += `<rect x="${L}" y="${bandY}" width="${bandW}" height="${bandH}" fill="#F8FAFC"/>`;
+  let bandDrawn = 0;
   runs.forEach(run => {
     if (run.cls === 'none') return;
     const x0 = X(run.s), x1 = X(run.e + DAY), wd = Math.max(1, x1 - x0);
-    const fill = run.cls === 'over' ? '#FECACA' : run.cls === 'under' ? '#BFDBFE' : '#BBF7D0';
-    svg += `<rect x="${x0}" y="10" width="${wd}" height="${bandH}" fill="${fill}"/>`;
-    if (wd > 36) svg += `<text x="${x0 + wd / 2}" y="${10 + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">${esc(t(run.cls === 'over' ? 'bandOver' : run.cls === 'under' ? 'bandUnder' : 'bandIn'))}</text>`;
+    svg += `<rect x="${x0}" y="${bandY}" width="${wd}" height="${bandH}" fill="${bandFill[run.cls]}"/>`;
+    svg += `<rect x="${x0}" y="${bandY}" width="${wd}" height="2" fill="${bandAccent[run.cls]}"/>`;
+    if (bandDrawn) svg += `<line x1="${x0}" x2="${x0}" y1="${bandY}" y2="${bandY + bandH}" stroke="#FFFFFF" stroke-width="1"/>`;
+    if (wd > 36) svg += `<text x="${x0 + wd / 2}" y="${bandY + 14}" text-anchor="middle" font-size="11" font-weight="600" fill="${bandInk[run.cls]}">${esc(t(run.cls === 'over' ? 'bandOver' : run.cls === 'under' ? 'bandUnder' : 'bandIn'))}</text>`;
+    bandDrawn++;
   });
-  svg += `<text x="${L - 8}" y="${10 + 15}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">${esc(t('bandStrip'))}</text>`;
+  svg += `</g>`;
+  svg += `<rect x="${L}" y="${bandY}" width="${bandW}" height="${bandH}" rx="6" fill="none" stroke="#E2E8F0" stroke-width="1"/>`;
+  svg += `<text x="${L - 8}" y="${bandY + 14}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">${esc(t('bandStrip'))}</text>`;
   let clipI = 0;
   tracks.forEach((b, ti) => {
     const y = 18 + bandH + ti * trackH;
     const malee = b === 'Malee';
-    svg += `<text class="track-lbl" x="${L - (malee ? 58 : 8)}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${malee ? 800 : 500}" fill="#0F172A">${esc(bn(b))}${ti === 1 ? ' · ' + esc(t('mainRivalShort')) : ''}</text>`;
-    if (malee) {
-      svg += `<rect x="${L - 54}" y="${y + 2}" width="50" height="16" rx="8" fill="#D95F28"/>`;
-      svg += `<text x="${L - 29}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(t('ourTag'))}</text>`;
+    const rival = ti === 1;
+    const tag = malee ? t('ourTag') : rival ? t('rivalTag') : '';
+    const tagW = tag ? Math.max(50, Math.ceil(String(tag).length * (lang === 'th' ? 11 : 7.2) + 16)) : 0;
+    const tagX = L - tagW - 4;
+    const nameFill = malee || rival ? '#0F172A' : '#64748B';
+    const nameWt = malee || rival ? 700 : 400;
+    const nameX = tag ? tagX - 4 : L - 8;
+    svg += `<text class="track-lbl" x="${nameX}" y="${y + 16}" text-anchor="end" font-size="11" font-weight="${nameWt}" fill="${nameFill}">${esc(bn(b))}</text>`;
+    if (tag) {
+      svg += `<rect class="${malee ? 'our-pill' : 'rival-pill'}" x="${tagX}" y="${y + 2}" width="${tagW}" height="16" rx="8" fill="${malee ? '#D95F28' : '#334155'}"/>`;
+      svg += `<text x="${tagX + tagW / 2}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(tag)}</text>`;
     }
     svg += `<rect x="${L}" y="${y}" width="${Wd - L - R}" height="20" fill="#FFFFFF" stroke="#E2E8F0"/>`;
     if (malee) svg += `<rect x="${L}" y="${y}" width="3" height="20" fill="#D95F28"/>`;
@@ -992,7 +1012,7 @@ function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
   });
   svg += `</svg>`;
   chartEl.innerHTML = svg;
-  legendEl.innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FECACA"></i>${esc(t('bandOver'))}</span><span><i style="background:#BBF7D0"></i>${esc(t('bandIn'))}</span><span><i style="background:#BFDBFE"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(x.cp.brand)}</span>`}`;
+  legendEl.innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FDECEB"></i>${esc(t('bandOver'))}</span><span><i style="background:#E6F6EC"></i>${esc(t('bandIn'))}</span><span><i style="background:#E8F1FD"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(x.cp.brand)}</span>`}`;
   if (footEl) footEl.textContent = t('laneChartFoot', { others: topOther.join(', ') || t('na'), rival: x.cp.brand || t('na'), rsp: cRsp == null ? t('na') : baht(cRsp, 0) });
   const svgEl = chartEl.querySelector('.sync-svg'), cross = chartEl.querySelector('.crosshair'), tip = $('tip');
   svgEl.querySelectorAll('.hov').forEach(rect => {
@@ -1023,7 +1043,8 @@ function renderLaneBlock(l, showBack) {
   return `<article class="lane-block" id="lane-block-${esc(slug)}" data-lane="${esc(l)}">
     <div class="lane-crumb">
       ${backBtn}
-      <strong class="crumb-lane">${esc(x.r)} · ${esc(chn(x.c))}</strong>
+      <strong class="lane-account crumb-lane">${esc(x.r)}</strong>
+      <span class="chan-badge">${esc(chn(x.c))}</span>
       <span class="status ${read.status[0]}">${esc(t(read.status[1]))}</span>
       <span class="crumb-vs">${esc(t('vsRival', { r: rivalName }))}</span>
     </div>

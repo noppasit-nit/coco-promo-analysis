@@ -873,3 +873,11 @@ Object.assign(window.I18N.th, {
   vsRival: 'เทียบ {r}'
 });
 
+/* v10.9: lane header, slim band ribbon, RIVAL pill */
+Object.assign(window.I18N.en, {
+  rivalTag: 'RIVAL'
+});
+Object.assign(window.I18N.th, {
+  rivalTag: 'คู่แข่งหลัก'
+});
+
