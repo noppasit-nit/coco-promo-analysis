@@ -881,3 +881,13 @@ Object.assign(window.I18N.th, {
   rivalTag: 'คู่แข่งหลัก'
 });
 
+/* v10.10: compact sticky filters */
+Object.assign(window.I18N.en, {
+  filtersCompact: 'Filters ▾',
+  hideFilters: 'Hide filters ▴'
+});
+Object.assign(window.I18N.th, {
+  filtersCompact: 'ตัวกรอง ▾',
+  hideFilters: 'ซ่อนตัวกรอง ▴'
+});
+
