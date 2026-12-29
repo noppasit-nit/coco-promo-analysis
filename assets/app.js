@@ -337,6 +337,7 @@ function laneRead(x, vsAll) {
   else status = ['green', 'stOk'];
   return { pct: p, idx: x.avgIdx, mAvg: x.ms && x.ms.avg, cAvg: x.cst && x.cst.avg, days: x.zst.n, above: x.zst.above, status, rival: x.cp.brand };
 }
+const hasRealStatus = r => !!(r && r.status && r.status[1] && r.status[1] !== 'stNoData' && r.pct != null);
 
 const LOGOS = { 'Tops': 'tops', 'Tops Daily': 'tops', 'Big C': 'bigc', 'Big C Mini': 'bigc-mini', 'CJ Express': 'cj', "Lotus's": 'lotuss', "Lotus's Go Fresh": 'lotuss', '7-Eleven (CPALL)': '7-eleven', 'Makro': 'makro', 'Villa': 'villa', 'The Mall': 'themall', 'Foodland': 'foodland', 'Max Valu': 'maxvalu', 'CFW': 'cfw', 'Jiffy': 'jiffy', 'PT': 'pt' };
 const RET_ALIAS = { 'Tops': ['ท็อปส์', 'tops'], 'Tops Daily': ['ท็อปส์', 'tops daily'], 'Big C': ['บิ๊กซี', 'big c'], 'Big C Mini': ['บิ๊กซี มินิ'], 'CJ Express': ['ซีเจ'], "Lotus's": ['โลตัส', 'โลตัสไฮเปอร์'], "Lotus's Go Fresh": ['โลตัส'], '7-Eleven (CPALL)': ['เซเว่น', 'เซเว่นอีเลฟเว่น'], 'Makro': ['แม็คโคร', 'แมคโคร', 'makro'], 'Villa': ['วิลล่า'], 'The Mall': ['เดอะมอลล์'], 'Foodland': ['ฟู้ดแลนด์'], 'Max Valu': ['แม็กซ์แวลู'], 'CFW': ['ซีเอฟดับบลิว'], 'Jiffy': ['จิฟฟี่'], 'PT': ['พีที'] };
@@ -648,7 +649,7 @@ function filterLanes(list) {
 function matchingLanes() {
   const packMatch = filterLanes(allPackLanes()).filter(l => maleeHasPack(l) || brandsAt(l, st.pack).length);
   const pool = packMatch.filter(l => brandsAt(l, st.pack).some(b => b !== 'Malee') || maleeHasPack(l));
-  const active = pool.filter(l => laneRead(laneInfo(l, false), false).days > 0);
+  const active = pool.filter(l => hasRealStatus(laneRead(laneInfo(l, false), false)));
   return active.length ? active : pool.filter(l => maleeHasPack(l));
 }
 function sortedMatchingLanes() {
@@ -882,12 +883,12 @@ function renderOverview() {
   const ws = windowsInScope({ ignoreMech: true });
   const rivalLanes = rivalScopeLanes();
   const lanesSet = new Set(rivalLanes);
-  const mDepths = ws.filter(w => w.brand === 'Malee' && w.depth_pct > 0 && maleeHasPack(w.retailer + '|' + w.channel)).map(w => +w.depth_pct);
+  const mDepths = ws.filter(w => w.brand === 'Malee' && w.depth_pct > 0).map(w => +w.depth_pct);
   const cDepths = ws.filter(w => rivalWindowOk(w) && w.depth_pct > 0).map(w => +w.depth_pct);
   const mMed = medOf(mDepths), cMed = medOf(cDepths);
   const gapRaw = mMed != null && cMed != null ? mMed - cMed : null;
   const gap = mMed != null && cMed != null ? (Math.round(parseFloat(mMed.toFixed(1)) * 10) - Math.round(parseFloat(cMed.toFixed(1)) * 10)) / 10 : null;
-  const mWins = ws.filter(w => w.brand === 'Malee' && maleeHasPack(w.retailer + '|' + w.channel));
+  const mWins = ws.filter(w => w.brand === 'Malee');
   const cWins = ws.filter(rivalWindowOk);
   const mCutN = mWins.filter(w => w.depth_pct > 0).length;
   const mUnder = mWins.filter(w => w.depth_pct > 0 && w.depth_pct < 10).length;
@@ -895,23 +896,23 @@ function renderOverview() {
   const mDeep = mWins.filter(w => w.depth_pct >= 25).length;
   const redSorted = red.slice().sort((a, b) => b.r.pct - a.r.pct);
   const redRivals = [...new Set(redSorted.map(o => o.r.rival))].join(', ');
-  const active = reads.filter(o => o.r.days > 0);
-  const zero = reads.filter(o => !o.r.days);
+  const active = reads.filter(o => hasRealStatus(o.r));
+  const zero = reads.filter(o => !hasRealStatus(o.r));
   const nLanes = active.length;
   const gapPts = gap == null ? null : gap;
   const depthMax = Math.max(mMed || 0, cMed || 0, 1);
   const kpiEmpty = !nLanes;
   const gapNote = mCutN ? t('kpiGapNote3', { u: mUnder, n: mCutN, d: cDeep }) : t('noMaleeCuts');
-  const depthHasCuts = mMed != null || cMed != null;
+  const depthHasCuts = !kpiEmpty && (mMed != null || cMed != null);
   $('kpiStrip').innerHTML = `
     <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${fmtPricier(o.r.pct)}</span>`).join('') || nowrapView(t('callRedOk')))}</div>${kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : ((red.length || (st.vs !== 'all' && st.comp !== '__default')) ? `<div class="note">${esc(kpiEachNote(redRivals))}</div>` : '')}</div>
     <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${fmtPricier(o.r.pct)} ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(t('na')))}</div>${(kpiEmpty || !list.length) ? (kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : '') : `<div class="note">${esc(t(list.length === 1 ? 'kpiWatchNote2One' : 'kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : (st.comp !== '__default' ? bn(st.comp) : t('vsMainRivalShort')) }))}</div>`}</div>
     <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${!depthHasCuts ? '—' : `${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts > 0 ? '+' : gapPts < 0 ? '−' : '+') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}`}</div>
       <div class="depth-bars">
-        <div class="depth-bar malee"><span>${esc(bn('Malee'))}</span><span class="track"><i style="width:${mMed == null ? 0 : Math.min(100, mMed / depthMax * 100)}%"></i></span><span>${mMed == null ? t('na') : mMed.toFixed(1) + '%'}</span></div>
-        <div class="depth-bar rival"><span>${esc(rivalNoun(true))}</span><span class="track"><i style="width:${cMed == null ? 0 : Math.min(100, cMed / depthMax * 100)}%"></i></span><span>${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span></div>
+        <div class="depth-bar malee"><span>${esc(bn('Malee'))}</span><span class="track"><i style="width:${!depthHasCuts || mMed == null ? 0 : Math.min(100, mMed / depthMax * 100)}%"></i></span><span>${!depthHasCuts || mMed == null ? t('na') : mMed.toFixed(1) + '%'}</span></div>
+        <div class="depth-bar rival"><span>${esc(rivalNoun(true))}</span><span class="track"><i style="width:${!depthHasCuts || cMed == null ? 0 : Math.min(100, cMed / depthMax * 100)}%"></i></span><span>${!depthHasCuts || cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span></div>
       </div>
-      <div class="note">${esc(!mCutN ? t('noMaleeCuts') : gapNote)}</div></div>`;
+      <div class="note">${esc(kpiEmpty ? t('noCmpData') : (!mCutN ? t('noMaleeCuts') : gapNote))}</div></div>`;
   $('lanesTitle').textContent = active.length ? t(active.length === 1 ? 'secLanesOne' : 'secLanesN', { n: active.length }) : t('secLanesNone');
   const packSub = st.pack === 'single' ? t('packSingleSub') : packLbl(st.pack);
   const vsLbl = st.vs === 'all' ? t('lanesVsAll') : (st.comp !== '__default' ? t('lanesVsComp', { c: bn(st.comp) }) : t('lanesVsMain'));
@@ -998,10 +999,10 @@ function renderOverview() {
   const playSub = document.querySelector('#playLeft .sec-sub');
   if (playSub) playSub.textContent = t('secPlaybookSub', { r: rivalNoun(true) });
 
-  const cm = depthBins(ws, w => w.brand === 'Malee' && maleeHasPack(w.retailer + '|' + w.channel));
+  const cm = depthBins(ws, w => w.brand === 'Malee');
   const cc = depthBins(ws, rivalWindowOk);
   depthChart($('ovDepth'), cm, cc, bn('Malee'), rivalNoun(true));
-  const mixWs = ws.filter(w => (w.brand === 'Malee' && maleeHasPack(w.retailer + '|' + w.channel)) || rivalWindowOk(w));
+  const mixWs = ws.filter(w => w.brand === 'Malee' || rivalWindowOk(w));
   const mixRows = mixGroups(mixWs);
   shareStack($('ovMix'), mixRows.filter(r => r.b === 'Malee'), mixRows.filter(r => r.b !== 'Malee'));
 
@@ -1560,7 +1561,7 @@ function renderLane() {
 function renderMech() {
   const ws = windowsInScope();
   renderMixRows($('mix'), mixGroups(ws), true);
-  const cm = depthBins(ws, w => w.brand === 'Malee' && maleeHasPack(w.retailer + '|' + w.channel));
+  const cm = depthBins(ws, w => w.brand === 'Malee');
   const cc = depthBins(ws, rivalWindowOk);
   depthChart($('depth'), cm, cc, bn('Malee'), rivalNoun(true));
 }
