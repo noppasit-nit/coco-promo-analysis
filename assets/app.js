@@ -7,7 +7,7 @@ const plur = s => {
   if (typeof s !== 'string') return s;
   s = s.replace(/(\b\d[\d,]*) ([A-Za-z][A-Za-z-]*)\(s\)( are\b)?/g, (m, n, w, are) => { const one = n.replace(/,/g, '') === '1'; return n + ' ' + w + (one ? '' : 's') + (are ? (one ? ' is' : ' are') : ''); });
   s = s.replace(/(\b\d[\d,]*) ((?:[A-Za-z][A-Za-z0-9'’-]* )+)([A-Za-z][A-Za-z-]*)\(s\)/g, (m, n, mid, w) => n + ' ' + mid + w + (n.replace(/,/g, '') === '1' ? '' : 's'));
-  return s.replace(/\b1 (accounts|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more accounts\b/g, '1 more account').replace(/\b(\d+)\/1 Malee cuts are\b/g, '$1/1 Malee cut is').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut');
+  return s.replace(/\b1 (accounts|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more accounts\b/g, '1 more account').replace(/\b(\d+)\/1 Malee cuts are\b/g, '$1/1 Malee cut is').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut').replace(/^1 of (\d[\d,]*) comparable accounts were pricier/, '1 of $1 comparable accounts was pricier');
 };
 const t = (k, v = {}) => { let s = (I[lang] && I[lang][k] != null) ? I[lang][k] : (I.en[k] != null ? I.en[k] : k); for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return lang === 'en' ? plur(s) : s; };
 const ml = k => (MI[lang] && MI[lang][k]) || k;
