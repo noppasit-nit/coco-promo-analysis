@@ -310,7 +310,7 @@ function avgComp(l) {
     if (mu != null && cu.length) { idx.push(mu / meanOf(cu) * 100); mavg.push(mu); cavg.push(meanOf(cu)); }
     if (mrsp && cr.length) ridx.push(mrsp / meanOf(cr) * 100);
   }
-  const base = medOf(ridx), pr = idx.length && base != null ? idx.filter(i => i > base + 5).length / idx.length * 100 : null;
+  const base = medOf(ridx), pr = idx.length && base != null ? idx.filter(i => i > base + D.meta.band_half).length / idx.length * 100 : null;
   return (acCache[key] = { n: comps.length, brands: comps.map(x => x.b), mCut: ms.pd, cCut: meanOf(comps.map(x => x.st.pd).filter(v => v != null)),
     mAvg: meanOf(mavg), cAvg: meanOf(cavg), rsp: base, avg: meanOf(idx), pricier: pr, days: idx.length });
 }
@@ -1746,7 +1746,7 @@ function renderAnom() {
 }
 function methodFacts(m) {
   const S = m.method_stats || {}, th = lang === 'th';
-  const P = x => parse(x), sR = r => r.replace(/ \(CPALL\)$/, ''), B = b => th && b === 'Malee' ? 'มาลี' : b;
+  const P = x => parse(x), sR = r => r.replace(/ \(CPALL\)$/, ''), B = b => bn(b);
   const mo = ms => { const d = new Date(ms); return th ? d.toLocaleDateString('th-TH-u-ca-gregory', { month: 'short', timeZone: 'UTC' }) : MON[d.getUTCMonth()]; };
   const dy = ms => new Date(ms).getUTCDate(), yr = ms => new Date(ms).getUTCFullYear();
   const ranges = list => {
@@ -1756,30 +1756,32 @@ function methodFacts(m) {
   };
   const f = {};
   const k = (S.keep_examples || [])[0];
-  const kEx = k ? (th ? ` ตัวอย่าง: ${sR(k.account)} ${chn(k.format)} ${B(k.brand)}${ml(k.key)} ${ranges([[P(k.start), P(k.end)]])} ราคาป้าย ฿${k.rsp}` : ` Example: ${sR(k.account)} ${k.format}, ${B(k.brand)} ${ml(k.key).toLowerCase()} ${ranges([[P(k.start), P(k.end)]])}, list price ฿${k.rsp}.`) : '';
-  f.keepLi = th ? `<li><b>ไม่ใช้ราคาโปรฯ แต่ยังใช้ราคาป้าย:</b> เมื่อราคาโปรฯ ของแถวถูกตัดออก (ราคายกลัง ราคาโปรฯ ไม่มีหรือผิดปกติ) แต่ราคาปกติอยู่ในช่วงที่สมเหตุสมผล จะยังใช้ราคาปกตินั้นเป็นราคาป้าย${kEx}</li>`
-    : `<li><b>Promo price dropped, list price kept:</b> when a row's promo price is excluded (carton price, missing or implausible promo price) but its regular price is within the plausible band, the regular price is still used as the list price.${kEx}</li>`;
+  const kEx = k ? (th ? ` ตัวอย่าง: ${sR(k.account)} ${chn(k.format)} ${B(k.brand)} ${ml(k.key)} ${ranges([[P(k.start), P(k.end)]])} ราคาปกติ ฿${k.rsp}` : ` Example: ${sR(k.account)} ${k.format}, ${B(k.brand)} ${ml(k.key).toLowerCase()} ${ranges([[P(k.start), P(k.end)]])}, regular price ฿${k.rsp}.`) : '';
+  f.keepLi = th ? `<li><b>ไม่ใช้ราคาโปรฯ แต่ยังใช้ราคาปกติ:</b> หากตัดออกเฉพาะราคาโปรฯ ราคาปกติที่ถูกต้องของแถวนั้นยังใช้ต่อ${kEx}</li>`
+    : `<li><b>Promo price dropped, regular price kept:</b> if only the promo price is excluded, the row's valid regular price is still used.${kEx}</li>`;
   const ov = S.same_start_overlaps || [], o = ov[0], oL = o ? ov.filter(x => x.account === o.account && x.format === o.format && x.brand === o.brand && x.pack === o.pack && x.hi === o.hi && x.lo === o.lo) : [];
   const oR = o ? ranges(oL.map(x => [P(x.start), P(x.end)])) : '';
-  f.ovLi = th ? `<li><b>รอบโปรฯ ซ้อนกันแต่ราคาป้ายต่างกัน:</b> ในวันที่ซ้อนกัน ใช้ราคาปกติของรอบที่เริ่มทีหลัง ถ้าเริ่มวันเดียวกันจะใช้ราคาป้ายที่สูงกว่า${o ? ` (เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.hi} แทน ฿${o.lo} ในช่วง ${oR})` : ''} หลังรอบจบจะใช้ราคาป้ายที่มีผลล่าสุดต่อไป${o ? (o.same_end ? ` เช่น ${sR(o.account)} ${B(o.brand)} ทั้งสองรอบจบวันเดียวกัน (${fmtD(P(o.long_end))}) จึงใช้ ฿${o.long_rsp} ซึ่งสูงกว่า` : ` เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.long_rsp} ของรอบที่จบทีหลัง`) : ''}</li>`
-    : `<li><b>Overlapping windows with different list prices:</b> on days covered by both, the regular price of the window that started last is used; if they start on the same day, the higher list price is kept${o ? ` (e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.hi} rather than ฿${o.lo} on ${oR})` : ''}. After the windows end, the list price last in force is carried forward${o ? (o.same_end ? `, e.g. ${sR(o.account)} ${B(o.brand)}: both windows end on ${fmtD(P(o.long_end))}, so the higher ฿${o.long_rsp} is carried` : `, e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.long_rsp}, from the window that ended last`) : ''}.</li>`;
-  const bl = (S.blocks || [])[0], nF = S.n_flagged != null ? S.n_flagged : m.n_anomalies, nS = S.n_strict != null ? S.n_strict : nF;
-  f.oolLi = th ? `<li><b>ราคาปกติผิดแนว:</b> เทียบราคาปกติแต่ละแถวกับค่ากลางของราคาปกติที่ใช้ได้ 3 แถวก่อนหน้าและ 3 แถวถัดไปของสินค้าเดียวกัน` + (bl ? ` (เช่น ${sR(bl.account)} ${chn(bl.format)} ${B(bl.brand)} ฿${bl.rsp} สองครั้งระหว่าง ฿${bl.around}) จึงมี ${nF} แถวที่ถูกตั้งข้อสังเกต ถ้าดูทีละแถวอย่างเคร่งครัดจะได้ ${nS}</li>` : ` ข้อมูล ${SZ} มล. ไม่มีกลุ่มลักษณะนี้ ${nF} แถวที่ถูกตั้งข้อสังเกตจึงเท่ากับการดูทีละแถวอย่างเคร่งครัด</li>`)
-    : `<li><b>Regular price out of line:</b> each regular price is compared with the median of the 3 previous and the 3 next clean regular prices of the same line.` + (bl ? ` (e.g. ${sR(bl.account)} ${bl.format} ${B(bl.brand)} ฿${bl.rsp} twice between ฿${bl.around}s). That is why ${nF} rows are flagged; a strict one-row-at-a-time reading would give ${nS}.</li>` : ` The ${SZ} ml data has no such block, so the ${nF} flagged rows are the same under a strict one-row-at-a-time reading.</li>`);
+  f.ovLi = th ? `<li><b>โปรโมชันทับซ้อนกันแต่ราคาปกติต่างกัน:</b> ในวันที่ทับซ้อนกัน ใช้ราคาปกติของโปรโมชันที่เริ่มหลังสุด หากเริ่มวันเดียวกันใช้ราคาที่สูงกว่า${o ? ` (เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.hi} แทน ฿${o.lo} ในช่วง ${oR})` : ''} หลังจากนั้นใช้ราคาปกติที่มีผลล่าสุดต่อไป${o ? (o.same_end ? ` เช่น ${sR(o.account)} ${B(o.brand)} ทั้งสองโปรโมชันจบวันเดียวกัน (${fmtD(P(o.long_end))}) จึงใช้ ฿${o.long_rsp} ซึ่งสูงกว่า` : ` เช่น ${sR(o.account)} ${B(o.brand)} ใช้ ฿${o.long_rsp} ของโปรโมชันที่จบทีหลัง`) : ''}</li>`
+    : `<li><b>Overlapping promotions with different regular prices:</b> on the shared days, the regular price of the promotion that started last is used, or the higher one if both start together${o ? ` (e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.hi} rather than ฿${o.lo} on ${oR})` : ''}. Afterwards the regular price last in force is carried forward${o ? (o.same_end ? `, e.g. ${sR(o.account)} ${B(o.brand)}: both promotions end on ${fmtD(P(o.long_end))}, so the higher ฿${o.long_rsp} is carried` : `, e.g. ${sR(o.account)} ${B(o.brand)} ฿${o.long_rsp}, from the promotion that ended last`) : ''}.</li>`;
+  const bl = (S.blocks || [])[0], nF = S.n_flagged != null ? S.n_flagged : m.n_anomalies;
+  f.oolLi = th ? `<li><b>ราคาปกติที่ต่างจากช่วงใกล้เคียง:</b> ต่างเกิน {pct}% ทั้งจากมัธยฐานของราคาปกติที่ถูกต้องก่อนหน้าไม่เกิน 3 แถว และหลังแถวนั้นไม่เกิน 3 แถวของสินค้าเดียวกัน แถวแรกและแถวสุดท้ายของสินค้าจะไม่ถูกตรวจ แถวติดกัน 2 แถวที่ราคาเท่ากันอาจถูกตรวจพบทั้งคู่${bl ? ` (เช่น ${sR(bl.account)} ${chn(bl.format)} ${B(bl.brand)} ฿${bl.rsp})` : ''}</li>`
+    : `<li><b>Out-of-line regular price:</b> more than {pct}% away from both the median of up to 3 valid regular prices before it and the median of up to 3 after it for the same product line. The first and last rows of a line are not tested. Two consecutive rows with the same value can both be caught${bl ? ` (e.g. ${sR(bl.account)} ${bl.format} ${B(bl.brand)} ฿${bl.rsp})` : ''}.</li>`;
   const ax = (S.after_extract || [])[0];
   f.afterEx = ax ? (th ? ` เช่น แถวที่เริ่ม ${fmtD(P(ax.start))} ถูกตัดออก` : `; e.g. a row starting ${fmtD(P(ax.start))} is dropped`) : '';
   f.p100 = MULTI ? (th ? `ราคาต่อขวด × 100 ÷ ขนาดสินค้า (มล.) (÷ ${SZ / 100} สำหรับขวด ${SZ} มล.)` : `per-bottle price × 100 ÷ SKU size in ml (÷ ${SZ / 100} for a ${SZ} ml bottle)`) : (th ? `ราคาต่อขวด ÷ ${SZ / 100}` : `per-bottle price ÷ ${SZ / 100}`);
   const ey = S.end_years || [];
-  f.endYr = ey.length ? (th ? `ปีสิ้นสุด ${ey.join(', ')} ` : `end year ${ey.join(', ')}, `) : '';
+  f.endYr = ey.length ? (th ? ` (ในข้อมูลนี้คือปี ${ey.join(', ')})` : ` (in this data: ${ey.join(', ')})`) : '';
   f.ndup = S.n_dup != null ? S.n_dup : m.n_duplicates;
-  const nAcct = [...new Set((D.series || []).filter(s => s.b === 'Malee').map(s => s.r))].length;
-  f.cutBase = MULTI ? (th ? `ห้าง-ช่องทางของมุมมอง 1000 มล. ช่วง 12 เดือน (${SZ} มล. ใช้เกณฑ์เดียวกัน)` : `the accounts of the 1000 ml view over 12 months (the same cut-offs are used for ${SZ} ml)`) : (th ? `${nAcct} ห้าง-ช่องทางช่วง 12 เดือน` : `the ${nAcct} accounts over 12 months`);
-  f.ver = VER || '–'; f.sz = SZ;
+  f.nRows = m.n_actual_rows;
+  f.nFlag = nF;
+  const per = m.per100_band || [];
+  f.perLo = per[0]; f.perHi = per[1];
+  f.nOther = Object.entries(m.excluded_counts || {}).filter(([k]) => k.startsWith('other')).reduce((a, [, v]) => a + v, 0);
   const os = S.malee_other_sizes || {}, ok = Object.keys(os).map(Number).sort((a, b) => a - b);
   const pk = z => os[z].packs.map(x => /x\s*(\d+)/i.test(x) ? (th ? 'แพ็ก ' : 'x') + x.match(/x\s*(\d+)/i)[1] : (th ? 'ขวดเดี่ยว' : 'single')).filter((v, i, a) => a.indexOf(v) === i).join(th ? ' และ ' : ' and ');
-  const fl = z => Object.entries(os[z].flavor).map(([a, n]) => `${a}${Object.keys(os[z].flavor).length > 1 ? ' ' + n : ''}`).join(', ');
-  f.otherSizes = ok.length ? (th ? `มาลีโคโค่ขนาดอื่นในไฟล์ไม่อยู่ในมุมมองนี้: ` + ok.map(z => `${z} มล. (${os[z].rows} แถว เกิดขึ้นจริง ${os[z].actual} แถว; ${pk(z)}; Flavor = ${fl(z)})`).join(' และ ')
-    : `Other Malee Coco sizes in the file are not in this view: ` + ok.map(z => `${z} ml (${os[z].rows} ${os[z].rows === 1 ? 'row' : 'rows'}, ${os[z].actual} Actual; ${pk(z)}; Flavor = ${fl(z)})`).join(' and ') + '.') : '';
+  const fl = z => Object.entries(os[z].flavor).map(([a, n]) => `${th ? vrn(a) : a}${Object.keys(os[z].flavor).length > 1 ? ' ' + n : ''}`).join(', ');
+  f.otherSizes = ok.length ? (th ? `มาลีโคโค่ขนาดอื่นในไฟล์ที่ไม่อยู่ในมุมมองนี้: ` + ok.map(z => `${z} มล. (${os[z].rows} แถว เกิดขึ้นจริง ${os[z].actual} แถว; ${pk(z)}; รสชาติ = ${fl(z)})`).join('; ') + ' (นับจากทุกแถวของขนาดนั้นในไฟล์)'
+    : `Other Malee Coco sizes in the file are not in this view: ` + ok.map(z => `${z} ml (${os[z].rows} ${os[z].rows === 1 ? 'row' : 'rows'}, ${os[z].actual} Actual; ${pk(z)}; flavor = ${fl(z)})`).join('; ') + '. These counts cover every row of that size in the file.') : '';
   return f;
 }
 function renderData() {
@@ -1801,7 +1803,7 @@ function renderMethod() {
   const m = D.meta, MF = methodFacts(m);
   const MH = (window.METHOD_SIZE || {})[SZ] || {}; const MR = (window.METHOD_SIZE_REPL || {})[SZ] || {};
   const extractLbl = fmtD(parse(m.extract_date));
-  $('method').innerHTML = ((MULTI ? (MH[lang] || '') : '') + (MULTI ? (MR[lang] || []).reduce((h, [x, y]) => h.split(x).join(y), window.METHOD_HTML[lang]) : window.METHOD_HTML[lang])).replace(/\{(keepLi|ovLi|oolLi|afterEx|p100|endYr|ndup|cutBase|ver|sz|otherSizes)\}/g, (a, k) => MF[k]).replace(/\{stale\}/g, m.stale_days).replace(/\{lo\}/g, m.band_single[0]).replace(/\{hi\}/g, m.band_single[1]).replace(/\{pct\}/g, m.out_of_line_pct).replace('{j0}', fmtD(parse(m.jaccard_window[0]))).replace('{b0}', fmtD(parse(m.band_window[0]))).replace('{b1}', fmtD(parse(m.band_window[1]))).replace(/\{h\}/g, m.band_half).replace('{j1}', fmtD(parse(m.jaccard_window[1]))).replace(/\{d\}/g, extractLbl);
+  $('method').innerHTML = ((MULTI ? (MH[lang] || '') : '') + (MULTI ? (MR[lang] || []).reduce((h, [x, y]) => h.split(x).join(y), window.METHOD_HTML[lang]) : window.METHOD_HTML[lang])).replace(/\{(keepLi|ovLi|oolLi|afterEx|p100|endYr|ndup|otherSizes|nRows|nFlag|perLo|perHi|nOther)\}/g, (a, k) => MF[k]).replace(/\{stale\}/g, m.stale_days).replace(/\{lo\}/g, m.band_single[0]).replace(/\{hi\}/g, m.band_single[1]).replace(/\{pct\}/g, m.out_of_line_pct).replace('{j0}', fmtD(parse(m.jaccard_window[0]))).replace('{b0}', fmtD(parse(m.band_window[0]))).replace('{b1}', fmtD(parse(m.band_window[1]))).replace(/\{h\}/g, m.band_half).replace('{j1}', fmtD(parse(m.jaccard_window[1]))).replace(/\{d\}/g, extractLbl);
 }
 function badgeStatus(stt) {
   const s = String(stt || '');
