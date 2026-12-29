@@ -278,7 +278,9 @@ Object.assign(window.I18N.en, {
   nextAdjHoldWhyDeep: 'Malee\'s median cut ({m}%) is {g} pts deeper than main rivals ({c}%); rivals ran {d} cuts ≥25% vs Malee\'s {md}.',
   nextAdjHoldWhyClose: 'Malee\'s median cut ({m}%) is within 2 pts of main rivals ({c}%); rivals ran {d} cuts ≥25% vs Malee\'s {md}.',
   noCmpData: 'No comparable data',
-  noCmpRival: 'No comparable rival prices for this account in the selected dates.'
+  noCmpRival: 'No comparable rival prices for this account in the selected dates.',
+  noCmpRivalView: 'No comparable rival data in this view',
+  noMaleeCuts: 'No Malee promo cuts in this view'
 });
 Object.assign(window.I18N.th, {
   nextAdjShallowWhatAll: 'พิจารณาเพิ่มส่วนลดให้เกิน 10% หรือปรับโปรฯ ไม่ลดราคาเป็นการลดราคาโดยตรง ในบัญชีที่เลือก หรือทบทวนราคาปกติ หากลดลึกกว่านี้ไม่ได้',
@@ -291,6 +293,8 @@ Object.assign(window.I18N.th, {
   nextAdjHoldWhyDeep: 'มัธยฐานส่วนลดมาลี ({m}%) ลึกกว่าคู่แข่งหลัก ({c}%) {g} จุด โดยคู่แข่งลดลึก ≥25% จำนวน {d} รอบ เทียบมาลี {md} รอบ',
   nextAdjHoldWhyClose: 'มัธยฐานส่วนลดมาลี ({m}%) ไม่เกิน 2 จุดจากคู่แข่งหลัก ({c}%) โดยคู่แข่งลดลึก ≥25% จำนวน {d} รอบ เทียบมาลี {md} รอบ',
   noCmpData: 'ไม่มีข้อมูลเปรียบเทียบ',
-  noCmpRival: 'ไม่มีราคาคู่แข่งที่เทียบได้ของบัญชีนี้ในช่วงวันที่ที่เลือก'
+  noCmpRival: 'ไม่มีราคาคู่แข่งที่เทียบได้ของบัญชีนี้ในช่วงวันที่ที่เลือก',
+  noCmpRivalView: 'ไม่มีข้อมูลคู่แข่งเปรียบเทียบในช่วงที่เลือก',
+  noMaleeCuts: 'ไม่มีการลดราคาของมาลีในช่วงที่เลือก'
 });
 

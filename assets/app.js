@@ -340,8 +340,9 @@ const setByLbl = s => {
 };
 function kpiEachNote(redRivals) {
   if (st.vs === 'all') return t('kpiRedAll');
-  if (st.comp !== '__default') return t('kpiRedComp', { c: bn(st.comp) });
-  return t('kpiRedEach', { rivals: redRivals || t('na') });
+  if (st.comp !== '__default') return st.comp ? t('kpiRedComp', { c: bn(st.comp) }) : t('noCmpRivalView');
+  if (!redRivals) return t('noCmpRivalView');
+  return t('kpiRedEach', { rivals: redRivals });
 }
 function secondaryFilterCount() {
   let n = 0;
@@ -770,15 +771,17 @@ function renderOverview() {
   const nLanes = active.length;
   const gapPts = gap == null ? null : gap;
   const depthMax = Math.max(mMed || 0, cMed || 0, 1);
+  const kpiEmpty = !nLanes;
+  const gapNote = mCutN ? t('kpiGapNote3', { u: mUnder, n: mCutN, d: cDeep }) : t('noMaleeCuts');
   $('kpiStrip').innerHTML = `
-    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span></div><div class="chip-row">${redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(nLanes ? t('callRedOk') : t('noCmpData'))}</div><div class="note">${esc(nLanes ? kpiEachNote(redRivals) : t('noCmpData'))}</div></div>
-    <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span></div><div class="chip-row">${watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(nLanes ? t('na') : t('noCmpData'))}</div>${(!nLanes || !list.length) ? '' : `<div class="note">${esc(t('kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : t('vsMainRivalShort') }))}</div>`}</div>
-    <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${!nLanes || (mMed == null && cMed == null) ? esc(t('noCmpData')) : `${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts >= 0 ? '+' : '−') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}`}</div>
+    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(t('callRedOk')))}</div><div class="note">${esc(kpiEmpty ? t('noCmpData') : kpiEachNote(redRivals))}</div></div>
+    <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(t('na')))}</div>${(kpiEmpty || !list.length) ? (kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : '') : `<div class="note">${esc(t('kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : t('vsMainRivalShort') }))}</div>`}</div>
+    <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${kpiEmpty || (mMed == null && cMed == null) ? '—' : `${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts >= 0 ? '+' : '−') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}`}</div>
       <div class="depth-bars">
         <div class="depth-bar malee"><span>${esc(bn('Malee'))}</span><span class="track"><i style="width:${mMed == null ? 0 : Math.min(100, mMed / depthMax * 100)}%"></i></span><span>${mMed == null ? t('na') : mMed.toFixed(1) + '%'}</span></div>
         <div class="depth-bar rival"><span>${esc(t('rivals'))}</span><span class="track"><i style="width:${cMed == null ? 0 : Math.min(100, cMed / depthMax * 100)}%"></i></span><span>${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span></div>
       </div>
-      <div class="note">${esc(t('kpiGapNote3', { u: mUnder, n: mCutN, d: cDeep }))}</div></div>`;
+      <div class="note">${esc(kpiEmpty && !mCutN ? t('noMaleeCuts') : gapNote)}</div></div>`;
   $('lanesTitle').textContent = t('secLanesN', { n: active.length });
   const packSub = st.pack === 'single' ? t('packSingleSub') : packLbl(st.pack);
   $('lanesSub').textContent = t('lanesSub', { from: fmtD(st.from), to: fmtD(st.to), n: active.length, pack: packSub, vs: st.vs === 'all' ? t('lanesVsAll') : t('lanesVsMain') });
