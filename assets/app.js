@@ -7,7 +7,7 @@ const plur = s => {
   if (typeof s !== 'string') return s;
   s = s.replace(/(\b\d[\d,]*) ([A-Za-z][A-Za-z-]*)\(s\)( are\b)?/g, (m, n, w, are) => { const one = n.replace(/,/g, '') === '1'; return n + ' ' + w + (one ? '' : 's') + (are ? (one ? ' is' : ' are') : ''); });
   s = s.replace(/(\b\d[\d,]*) ((?:[A-Za-z][A-Za-z0-9'’-]* )+)([A-Za-z][A-Za-z-]*)\(s\)/g, (m, n, mid, w) => n + ' ' + mid + w + (n.replace(/,/g, '') === '1' ? '' : 's'));
-  return s.replace(/\b1 (accounts|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more accounts\b/g, '1 more account').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut');
+  return s.replace(/\b1 (accounts|cuts|days|windows)\b/g, (m, w) => '1 ' + w.slice(0, -1)).replace(/\b1 more accounts\b/g, '1 more account').replace(/\b(\d+)\/1 Malee cuts are\b/g, '$1/1 Malee cut is').replace(/\b1 Malee cuts\b/g, '1 Malee cut').replace(/\bran 1 cuts\b/g, 'ran 1 cut');
 };
 const t = (k, v = {}) => { let s = (I[lang] && I[lang][k] != null) ? I[lang][k] : (I.en[k] != null ? I.en[k] : k); for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return lang === 'en' ? plur(s) : s; };
 const ml = k => (MI[lang] && MI[lang][k]) || k;
@@ -775,7 +775,7 @@ function renderOverview() {
   const kpiEmpty = !nLanes;
   const gapNote = mCutN ? t('kpiGapNote3', { u: mUnder, n: mCutN, d: cDeep }) : t('noMaleeCuts');
   $('kpiStrip').innerHTML = `
-    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(t('callRedOk')))}</div>${kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : (red.length ? `<div class="note">${esc(kpiEachNote(redRivals))}</div>` : '')}</div>
+    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(t('callRedOk')))}</div>${kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : ((red.length || (st.vs !== 'all' && st.comp !== '__default')) ? `<div class="note">${esc(kpiEachNote(redRivals))}</div>` : '')}</div>
     <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(t('na')))}</div>${(kpiEmpty || !list.length) ? (kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : '') : `<div class="note">${esc(t(list.length === 1 ? 'kpiWatchNote2One' : 'kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : t('vsMainRivalShort') }))}</div>`}</div>
     <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${kpiEmpty || (mMed == null && cMed == null) ? '—' : `${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts > 0 ? '+' : gapPts < 0 ? '−' : '+') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}`}</div>
       <div class="depth-bars">
@@ -1466,7 +1466,9 @@ function renderMatch() {
   const isOwn = r => r.competitor_brand === 'Malee' && r.competitor_size_ml === r.malee_size && r.malee_size === 1000;
   const packNote = t('matchPackNoteLong');
   let html = `<div class="match-note"><p>${esc(packNote)}</p><p>${esc(t('matchEditNote'))}</p></div>`;
-  const head = `<thead><tr>${['thMBrand', 'thMSize', 'thMPack', 'thMBasis', 'thMSet', 'thMStatus', 'thMRows', 'thMChans', 'thMDates'].map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead>`;
+  const headOf = rowsKey => `<thead><tr>${['thMBrand', 'thMSize', 'thMPack', 'thMBasis', 'thMSet', 'thMStatus', rowsKey, 'thMChans', 'thMDates'].map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead>`;
+  const head = headOf('thMRows');
+  const exclHead = headOf('thMRowsExcl');
   function rowHtml(r) {
     const brand = r.competitor_brand ? esc(bn(r.competitor_brand)) + (r.competitor_size_ml && r.competitor_size_ml !== r.malee_size ? ` <span class="hint">${esc(sizeLbl(r.competitor_size_ml))}</span>` : '') : '—';
     const size = r.competitor_size_ml ? esc(sizeLbl(r.competitor_size_ml)) : '—';
@@ -1484,7 +1486,7 @@ function renderMatch() {
     html += `<div class="tablewrap"><table class="tbl small match-tbl">${head}<tbody>${rs.map(rowHtml).join('')}</tbody></table></div>`;
   });
   html += `<h3 class="sec match-h">${esc(t('matchExclHead'))}</h3>`;
-  html += `<div class="tablewrap"><table class="tbl small match-tbl">${head}<tbody>${rows.filter(isExcl).map(rowHtml).join('')}</tbody></table></div>`;
+  html += `<div class="tablewrap"><table class="tbl small match-tbl">${exclHead}<tbody>${rows.filter(isExcl).map(rowHtml).join('')}</tbody></table></div>`;
   $('matchTables').innerHTML = html;
 }
 function renderDataTab() {
