@@ -107,9 +107,9 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .chip.rose{background:#FEF2F2;color:#DC2626}
 .chip.amber{background:#FFFBEB;color:#D97706}
 .pts-badge{display:inline-flex;align-items:center;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F1F5F9;color:#334155;vertical-align:middle}
-.depth-bars{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.depth-bar{display:grid;grid-template-columns:minmax(52px,max-content) 1fr 42px;gap:8px;align-items:center;font-size:12px;color:#334155}
-.depth-bar span:first-child{white-space:nowrap}
+.depth-bars{display:flex;flex-direction:column;gap:6px;margin-top:10px;--depth-lab:52px}
+.depth-bar{display:grid;grid-template-columns:var(--depth-lab) 1fr 42px;gap:8px;align-items:center;font-size:12px;color:#334155}
+.depth-bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .depth-bar .track{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden}
 .depth-bar .track i{display:block;height:100%;border-radius:99px}
 .depth-bar.malee .track i{background:#D95F28}

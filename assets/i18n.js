@@ -255,6 +255,7 @@ Object.assign(window.I18N.th, { kpiRed: 'ห้าง-ช่องทางร�
 /* v10.8: multi-account Lane Deep-Dive + Overview jump-back */
 Object.assign(window.I18N.en, { laneJumpN: '{n} accounts (worst first):', backOverview: '← Back to Overview', vsRival: 'vs {r}' });
 Object.assign(window.I18N.th, { laneJumpN: '{n} บัญชี (เรียงจากน่าห่วงสุด):', backOverview: '← กลับไปหน้าภาพรวม', vsRival: 'เทียบ {r}' });
+Object.assign(window.I18N.th, { vsRival: 'เทียบ {r}' });
 
 /* v10.9: lane header, slim band ribbon, RIVAL pill */
 Object.assign(window.I18N.en, { rivalTag: 'RIVAL' });
@@ -304,7 +305,12 @@ Object.assign(window.I18N.en, {
   thAvgP: 'Avg Price (฿) · Malee vs rival',
   statusRuleAll: 'Status uses one rule per account: ≥50% of days pricier = red; 35% to under 50% = amber; under 35% but Malee’s list price is ≥6% above the average rival = “List-price premium” (amber). Index = Malee ÷ average price of all rivals per 100 ml × 100.',
   statusRule: 'Status uses one rule per account: ≥50% of days pricier = red; 35% to under 50% = amber; under 35% but Malee’s list price is ≥6% above the average rival = “List-price premium” (amber). Index = Malee ÷ main rival price per 100 ml × 100.',
-  secPlaybookSub: 'Promo windows in the selected period · Malee vs {r} of each account',
+  secPlaybookSub: 'Promo windows in the selected period · Malee vs the main rival of each account',
+  secPlaybookSubComp: 'Promo windows in the selected period · Malee vs {r}',
+  statusRuleComp: 'Status uses one rule per account: ≥50% of days pricier = red; 35% to under 50% = amber; under 35% but Malee’s list price is ≥6% above the average rival = “List-price premium” (amber). Index = Malee ÷ rival price per 100 ml × 100.',
+  thRivalPick: 'Rival',
+  noMaleePack: 'Malee has no {p} records here.',
+  notePackNoMalee: 'Pack reset: Malee does not sell {p}.',
   lanesVsComp: 'each account vs {c}',
   mlEquiv: '{z} equiv.',
   unitBottleEq: '฿ / {z} equiv.',
@@ -319,7 +325,7 @@ Object.assign(window.I18N.en, {
   noWindows: 'No promo windows match these filters.',
   noDepthCuts: 'No price-cut windows to show.',
   noChartDays: 'No comparable days to chart.',
-  noMaleeHere: 'Malee is not sold here.',
+  noMaleeHere: 'Malee has no records for this pack here.',
   noCmpPick: 'No comparable days vs {c}.',
   noCompPack: 'No records for {c} in this pack.',
   noCmpAccounts: 'No comparable accounts',
@@ -360,7 +366,12 @@ Object.assign(window.I18N.th, {
   thAvgP: 'ราคาเฉลี่ย (฿) · มาลี เทียบ คู่แข่ง',
   statusRuleAll: 'สถานะใช้เกณฑ์เดียวกันทุกแห่ง: แพงกว่าเป้า ≥50% ของวัน = แดง · 35% ถึงต่ำกว่า 50% = ส้ม · ต่ำกว่า 35% แต่ราคาป้ายมาลีสูงกว่าค่าเฉลี่ยคู่แข่ง ≥6% = ราคาป้ายสูงกว่า (ส้ม) ดัชนี = ราคามาลี ÷ ราคาเฉลี่ยของคู่แข่งทั้งหมด ต่อ 100 มล. × 100',
   statusRule: 'สถานะใช้เกณฑ์เดียวกันทุกแห่ง: แพงกว่าเป้า ≥50% ของวัน = แดง · 35% ถึงต่ำกว่า 50% = ส้ม · ต่ำกว่า 35% แต่ราคาป้ายมาลีสูงกว่าค่าเฉลี่ยคู่แข่ง ≥6% = ราคาป้ายสูงกว่า (ส้ม) ดัชนี = ราคามาลี ÷ คู่แข่งหลัก ต่อ 100 มล. × 100',
-  secPlaybookSub: 'รอบโปรฯ ในช่วงที่เลือก · มาลีเทียบ {r} ของแต่ละห้าง-ช่องทาง',
+  secPlaybookSub: 'รอบโปรฯ ในช่วงที่เลือก · มาลี เทียบคู่แข่งหลักของแต่ละห้าง-ช่องทาง',
+  secPlaybookSubComp: 'รอบโปรฯ ในช่วงที่เลือก · มาลี เทียบ {r}',
+  statusRuleComp: 'สถานะใช้เกณฑ์เดียวกันทุกแห่ง: แพงกว่าเป้า ≥50% ของวัน = แดง · 35% ถึงต่ำกว่า 50% = ส้ม · ต่ำกว่า 35% แต่ราคาป้ายมาลีสูงกว่าค่าเฉลี่ยคู่แข่ง ≥6% = ราคาป้ายสูงกว่า (ส้ม) ดัชนี = ราคามาลี ÷ คู่แข่ง ต่อ 100 มล. × 100',
+  thRivalPick: 'คู่แข่ง',
+  noMaleePack: 'ไม่มีข้อมูลมาลีใน{p}ที่นี่',
+  notePackNoMalee: 'รีเซ็ตแพ็ก: มาลีไม่มีขาย {p}',
   lanesVsComp: 'แต่ละแห่งเทียบ {c}',
   mlEquiv: 'เทียบ {z}',
   unitBottleEq: '฿ / เทียบ {z}',
@@ -375,7 +386,7 @@ Object.assign(window.I18N.th, {
   noWindows: 'ไม่พบรอบโปรฯ ที่ตรงกับตัวกรองนี้',
   noDepthCuts: 'ไม่มีรอบลดราคาให้แสดง',
   noChartDays: 'ไม่มีวันที่เทียบได้สำหรับกราฟ',
-  noMaleeHere: 'มาลีไม่มีขายที่นี่',
+  noMaleeHere: 'ไม่มีข้อมูลมาลีในแพ็กนี้ที่นี่',
   noCmpPick: 'ไม่มีวันที่เทียบได้กับ {c}',
   noCompPack: 'ไม่พบข้อมูล {c} ในแพ็กนี้',
   noCmpAccounts: 'ไม่มีห้าง-ช่องทางที่เทียบได้',

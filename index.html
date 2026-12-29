@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malee's Promotion Analysis</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/styles.css?v=12.0">
+<link rel="stylesheet" href="assets/styles.css?v=12.1">
 </head>
 <body>
 <div class="chrome">
@@ -180,10 +180,10 @@
         <h2 class="sec" data-i18n="secData">Promo windows</h2>
         <div class="log-actions">
           <input id="search" type="search">
-          <a class="btn" id="dlWin" href="data/coco_1000_promo.csv?v=12.0" download data-i18n="dlWin">Download full 1000 ml windows CSV</a>
-          <a class="btn ghost" id="dlDaily" href="data/coco_1000_daily.csv?v=12.0" download data-i18n="dlDaily">Download full 1000 ml daily CSV</a>
-          <a class="btn ghost" id="dlBands" href="data/coco_1000_bands.csv?v=12.0" download data-i18n="dlBands">Download full 1000 ml bands CSV</a>
-          <a class="btn ghost" id="dlZones" href="data/coco_1000_zones_default.csv?v=12.0" download data-i18n="dlZones">Download full 1000 ml daily zones CSV</a>
+          <a class="btn" id="dlWin" href="data/coco_1000_promo.csv?v=12.1" download data-i18n="dlWin">Download full 1000 ml windows CSV</a>
+          <a class="btn ghost" id="dlDaily" href="data/coco_1000_daily.csv?v=12.1" download data-i18n="dlDaily">Download full 1000 ml daily CSV</a>
+          <a class="btn ghost" id="dlBands" href="data/coco_1000_bands.csv?v=12.1" download data-i18n="dlBands">Download full 1000 ml bands CSV</a>
+          <a class="btn ghost" id="dlZones" href="data/coco_1000_zones_default.csv?v=12.1" download data-i18n="dlZones">Download full 1000 ml daily zones CSV</a>
         </div>
       </div>
       <p class="quiet-foot" id="csvExportNote" data-i18n="csvExportNote">CSV downloads export the full unfiltered dataset for the selected size.</p>
@@ -202,7 +202,7 @@
       <h2 class="sec" data-i18n="secMatch">Competitor match</h2>
       <p class="sec-sub" id="matchSub"></p>
       <div class="log-actions" style="margin:0 0 12px">
-        <a class="btn ghost" href="data/competitor_match.csv?v=12.0" download data-i18n="dlMatch">Download match table CSV</a>
+        <a class="btn ghost" href="data/competitor_match.csv?v=12.1" download data-i18n="dlMatch">Download match table CSV</a>
       </div>
       <div id="matchTables"></div>
     </div>
@@ -223,7 +223,7 @@
     </details>
   </div>
 </footer>
-<script src="data/sizes.js?v=12.0"></script>
+<script src="data/sizes.js?v=12.1"></script>
 <script>(function () {
   var man = window.SIZE_MANIFEST || [];
   var def = man.filter(function (s) { return s.default; })[0] || man[0] || { id: '1000', file: 'coco_data.js' };
@@ -234,9 +234,9 @@
     if (String(man[i].id) === String(z) || String(man[i].value) === String(z)) { rec = man[i]; break; }
   }
   if (!rec) rec = def;
-  document.write('<script src="data/' + rec.file + '?v=12.0"><\/script>');
+  document.write('<script src="data/' + rec.file + '?v=12.1"><\/script>');
 })();</script>
-<script src="assets/i18n.js?v=12.0"></script>
-<script src="assets/app.js?v=12.0"></script>
+<script src="assets/i18n.js?v=12.1"></script>
+<script src="assets/app.js?v=12.1"></script>
 </body>
 </html>

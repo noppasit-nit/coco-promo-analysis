@@ -380,7 +380,10 @@ const proposedBrands = () => {
 const viewHasProposed = () => {
   if (!vsAllMode()) return false;
   const prop = proposedBrands();
-  return rivalScopeLanes().some(l => brandsAt(l, st.pack).some(b => prop.has(b) || [...prop].some(p => b === p || b.startsWith(p.replace(/ \d+ ml$/, '')))));
+  return rivalScopeLanes().some(l => {
+    const a = avgComp(l);
+    return !!(a && a.brands && a.brands.some(b => prop.has(b)));
+  });
 };
 const equivLbl = brand => (MULTI && brand && eqML(brand)) ? ' (' + t('mlEquiv', { z: sizeLbl(SZ) }) + ')' : '';
 const avgWithEquiv = (v, brand) => v == null ? t('na') : baht(v) + equivLbl(brand);
@@ -533,18 +536,29 @@ function buildFilters() {
   if (st.channel !== '__all' && !chans.includes(st.channel)) { note = t('noteChanReset', { c: chn(st.channel), z: sizeLbl(SZ) }); st.channel = '__all'; }
   opt($('fChannel'), [['__all', t('allChannels')], ...chans.map(c => [c, chn(c)])], st.channel);
   const rets = [...new Set(LANES.filter(l => st.channel === '__all' || l.endsWith('|' + st.channel)).map(l => l.split('|')[0]))].sort((a, b) => a.localeCompare(b));
-  if (st.retailer !== '__all' && !rets.includes(st.retailer)) { note = t(st.channel === '__all' ? 'noteAcctResetSize' : 'noteAcctReset', { a: st.retailer, z: sizeLbl(SZ) }); st.retailer = '__all'; }
+  if (st.retailer !== '__all' && !rets.includes(st.retailer)) {
+    const acctInSize = LANES.some(l => l.startsWith(st.retailer + '|'));
+    note = t(!acctInSize || st.channel === '__all' ? 'noteAcctResetSize' : 'noteAcctReset', { a: st.retailer, z: sizeLbl(SZ) });
+    st.retailer = '__all';
+  }
   opt($('fRetailer'), [['__all', t('allAccounts')], ...rets.map(r => [r, r])], st.retailer);
   const packPool = (st.tab === 'data' ? dataPacksInFile() : maleePacksInFile()).filter(p => LANES.some(l => brandsAt(l, p).length) || p === 'single');
   const packs = packPool.length ? packPool : ['single'];
-  if (!packs.includes(st.pack)) { note = t('notePackReset', { p: packLbl(st.pack) }); st.pack = packs.includes('single') ? 'single' : packs[0]; }
+  if (!packs.includes(st.pack)) {
+    const maleeSells = maleePacksInFile().includes(st.pack);
+    note = t(maleeSells ? 'notePackReset' : 'notePackNoMalee', { p: packLbl(st.pack) });
+    st.pack = packs.includes('single') ? 'single' : packs[0];
+  }
   opt($('fPack'), packs.map(p => [p, packLbl(p)]), st.pack);
   dropStaleLaneComp();
   const compLanes = st.tab === 'lane'
     ? (st.retailer !== '__all' && st.channel !== '__all' ? [st.retailer + '|' + st.channel] : lanesSel().filter(l => brandsAt(l, st.pack).length))
     : lanesSel();
   const comps = [...new Set(compLanes.flatMap(l => brandsAt(l, st.pack)).filter(b => b !== 'Malee'))].sort();
-  if (st.comp !== '__default' && !comps.includes(st.comp)) { note = t('noteCompReset', { c: bn(st.comp) }); st.comp = '__default'; }
+  if (st.comp !== '__default' && !comps.includes(st.comp)) {
+    const keepForPack = lanesSel().some(l => maleePacksAt(l).some(p => p !== st.pack && getS(l.split('|')[0], l.split('|')[1], 'Malee', p) && brandsAt(l, p).includes(st.comp)));
+    if (!keepForPack) { note = t('noteCompReset', { c: bn(st.comp) }); st.comp = '__default'; }
+  }
   opt($('fComp'), [['__default', t('defComp')], ...comps.map(c => [c, rivalSizeLbl(c)])], st.comp);
   const mechKeys = [...new Set(W.map(w => w.mechanic_key).filter(Boolean))].sort();
   if (st.mech !== '__all' && !mechKeys.includes(st.mech)) st.mech = '__all';
@@ -687,8 +701,8 @@ function bindPackSwitch(root) {
 function laneEmptyHtml(l, x) {
   const next = multiPacksAt(l)[0];
   let msg = t('noCmpRival');
-  if (x && !x.m) msg = t('noMaleeHere');
-  else if (x && x.cp && !x.cp.ok && st.comp !== '__default') msg = t('noCompPack', { c: bn(st.comp) });
+  if (x && !x.m) msg = t('noMaleePack', { p: packLbl(st.pack) });
+  else if (x && x.cp && !x.cp.ok && st.comp !== '__default') msg = brandsAt(l, st.pack).includes(st.comp) ? t('noCmpRival') : t('noCompPack', { c: bn(st.comp) });
   else if (x && x.cp && x.cp.brand && (!x.cs || !x.band)) msg = t('noCmpPick', { c: bn(x.cp.brand) });
   const btn = next ? `<button type="button" class="pack-switch" data-pack-switch="${esc(next)}">${esc(t('switchPack', { p: packLbl(next) }))}</button>` : '';
   return `<div class="empty lane-empty"><p>${esc(msg)}</p>${btn}</div>`;
@@ -711,7 +725,6 @@ function openLane(l) {
   openingLane = false;
 }
 function backToOverview() {
-  st.drill = null;
   setTab('overview');
 }
 function resetFilters() {
@@ -790,7 +803,7 @@ function depthBins(ws, sel) {
 function depthChart(el, cm, cc, maleeLbl, rivalLbl) {
   const bins = [[0, 5], [5, 10], [10, 15], [15, 20], [20, 25], [25, 101]];
   if (![...cm, ...cc].some(v => v)) { el.innerHTML = `<div class="empty">${esc(t('noDepthCuts'))}</div>`; return; }
-  const mx = Math.max(1, ...cm, ...cc), narrow = (window.innerWidth || 1440) <= 768, Wd = narrow ? 360 : 640, H = narrow ? 240 : 220, L = 42, B = 40, T = 12, bw = (Wd - L - 16) / bins.length;
+  const mx = Math.max(1, ...cm, ...cc), narrow = (window.innerWidth || 1440) <= 640, Wd = narrow ? 360 : 640, H = narrow ? 240 : 220, L = 42, B = 40, T = 12, bw = (Wd - L - 16) / bins.length;
   const fs = narrow ? 13 : 11;
   let svg = `<svg viewBox="0 0 ${Wd} ${H}" role="img">`;
   bins.forEach((bin, i) => {
@@ -895,7 +908,7 @@ function renderOverview() {
   const cDeep = cWins.filter(w => w.depth_pct >= 25).length;
   const mDeep = mWins.filter(w => w.depth_pct >= 25).length;
   const redSorted = red.slice().sort((a, b) => b.r.pct - a.r.pct);
-  const redRivals = [...new Set(redSorted.map(o => o.r.rival))].join(', ');
+  const redRivals = [...new Set(redSorted.map(o => bn(o.r.rival)))].join(', ');
   const active = reads.filter(o => hasRealStatus(o.r));
   const zero = reads.filter(o => !hasRealStatus(o.r));
   const nLanes = active.length;
@@ -913,6 +926,8 @@ function renderOverview() {
         <div class="depth-bar rival"><span>${esc(rivalNoun(true))}</span><span class="track"><i style="width:${!depthHasCuts || cMed == null ? 0 : Math.min(100, cMed / depthMax * 100)}%"></i></span><span>${!depthHasCuts || cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span></div>
       </div>
       <div class="note">${esc(kpiEmpty ? t('noCmpData') : (!mCutN ? t('noMaleeCuts') : gapNote))}</div></div>`;
+  const depthLab = Math.max(52, Math.ceil(Math.max(String(bn('Malee')).length, String(rivalNoun(true)).length) * (lang === 'th' ? 12 : 7.4) + 8));
+  $('kpiStrip').style.setProperty('--depth-lab', depthLab + 'px');
   $('lanesTitle').textContent = active.length ? t(active.length === 1 ? 'secLanesOne' : 'secLanesN', { n: active.length }) : t('secLanesNone');
   const packSub = st.pack === 'single' ? t('packSingleSub') : packLbl(st.pack);
   const vsLbl = st.vs === 'all' ? t('lanesVsAll') : (st.comp !== '__default' ? t('lanesVsComp', { c: bn(st.comp) }) : t('lanesVsMain'));
@@ -940,7 +955,7 @@ function renderOverview() {
   }).filter(Boolean);
   const showPackHint = packOffer.length > 0 && (q || st.retailer !== '__all' || !sorted.length);
   const packHintOffer = packOffer[0];
-  const rivalHead = st.vs === 'all' ? t('thBenchmark') : t('thRival');
+  const rivalHead = st.vs === 'all' ? t('thBenchmark') : (st.comp !== '__default' ? t('thRivalPick') : t('thRival'));
   const head = `<tr><th>${esc(t('thLane'))}</th><th>${esc(rivalHead)}</th><th>${esc(t('thPricier'))}</th><th>${esc(t('thAvgP'))}</th><th>${esc(t('thIdx'))}</th><th>${esc(t('thStatus'))}</th><th class="view-col"></th></tr>`;
   const body = sorted.map(({ x, r }) => {
     const p = r.pct, barCls = p >= 50 ? 'hot' : p >= 35 ? 'warn' : '';
@@ -950,12 +965,12 @@ function renderOverview() {
     return `<tr data-lane="${esc(x.l)}" tabindex="0"><td>${laneLabel(x.l)}</td><td>${esc(r.rival === t('allRivals') ? r.rival : bn(r.rival))}</td><td>${bar}</td><td class="num">${avg}</td><td class="num">${r.idx == null ? t('na') : r.idx.toFixed(1)}</td><td><span class="status ${r.status[0]}">${esc(t(r.status[1]))}</span></td><td class="view-link view-col"><button type="button" class="view-btn" data-open-lane="${esc(x.l)}">${esc(t('viewLane'))}</button></td></tr>`;
   }).join('');
   const emptyHint = (() => {
-    if (q && !sorted.length) return esc(t('noSearchLanes'));
     if (showPackHint && packHintOffer) return `${esc(t('packAvailHint', { a: packHintOffer.r, p: packLbl(packHintOffer.pack) }))} <button type="button" class="pack-switch" data-pack-switch="${esc(packHintOffer.pack)}">${esc(t('switchPack', { p: packLbl(packHintOffer.pack) }))}</button>`;
+    if (q && !sorted.length) return esc(t('noSearchLanes'));
     if (!sorted.length && scopedLanes.length === 1) {
       const only = scopedLanes[0];
-      if (!maleeHasPack(only)) return esc(t('noMaleeHere'));
-      if (!multiPacksAt(only).length) return esc(st.comp !== '__default' ? t('noCompPack', { c: bn(st.comp) }) : t('noCmpRival'));
+      if (!maleeHasPack(only)) return esc(t('noMaleePack', { p: packLbl(st.pack) }));
+      if (!multiPacksAt(only).length) return esc(st.comp !== '__default' && !brandsAt(only, st.pack).includes(st.comp) ? t('noCompPack', { c: bn(st.comp) }) : t('noCmpRival'));
     }
     if (!sorted.length) return esc(t('noCmpAccounts'));
     return esc(t('noPrice'));
@@ -984,20 +999,26 @@ function renderOverview() {
   }
   const zn = $('zeroLaneNote');
   if (zero.length) {
-    const laneTxt = zero.map(o => o.x.r + ' ' + chn(o.x.c)).join(', ');
-    zn.textContent = st.comp !== '__default'
-      ? t(zero.length === 1 ? 'zeroLanesCompOne' : 'zeroLanesComp', { n: zero.length, c: bn(st.comp), lanes: laneTxt })
-      : t(zero.length === 1 ? 'zeroLanesOne' : 'zeroLanes', { n: zero.length, lanes: laneTxt });
+    const bits = [];
+    if (st.vs !== 'all' && st.comp !== '__default') {
+      const absent = zero.filter(o => !brandsAt(o.x.l, st.pack).includes(st.comp));
+      const nodays = zero.filter(o => brandsAt(o.x.l, st.pack).includes(st.comp));
+      if (absent.length) bits.push(t(absent.length === 1 ? 'zeroLanesCompOne' : 'zeroLanesComp', { n: absent.length, c: bn(st.comp), lanes: absent.map(o => o.x.r + ' ' + chn(o.x.c)).join(', ') }));
+      if (nodays.length) bits.push(t(nodays.length === 1 ? 'zeroLanesOne' : 'zeroLanes', { n: nodays.length, lanes: nodays.map(o => o.x.r + ' ' + chn(o.x.c)).join(', ') }));
+    } else {
+      bits.push(t(zero.length === 1 ? 'zeroLanesOne' : 'zeroLanes', { n: zero.length, lanes: zero.map(o => o.x.r + ' ' + chn(o.x.c)).join(', ') }));
+    }
+    zn.textContent = bits.join(' ');
     zn.classList.remove('hidden');
   } else zn.classList.add('hidden');
   const sr = $('statusRule');
   if (sr) {
-    sr.textContent = st.vs === 'all' ? t('statusRuleAll') : t('statusRule');
-    if (st.vs === 'all' && viewHasProposed()) sr.textContent += ' ' + t('proposedNote');
-    if (st.vs === 'all' && st.comp !== '__default') sr.textContent += ' ' + t('vsAllPickNote', { c: bn(st.comp) });
+    sr.textContent = st.vs === 'all' ? t('statusRuleAll') : (st.comp !== '__default' ? t('statusRuleComp') : t('statusRule'));
+    if (st.vs === 'all' && viewHasProposed()) sr.textContent += ' · ' + t('proposedNote');
+    if (st.vs === 'all' && st.comp !== '__default') sr.textContent += ' · ' + t('vsAllPickNote', { c: bn(st.comp) });
   }
   const playSub = document.querySelector('#playLeft .sec-sub');
-  if (playSub) playSub.textContent = t('secPlaybookSub', { r: rivalNoun(true) });
+  if (playSub) playSub.textContent = st.comp !== '__default' ? t('secPlaybookSubComp', { r: bn(st.comp) }) : t('secPlaybookSub');
 
   const cm = depthBins(ws, w => w.brand === 'Malee');
   const cc = depthBins(ws, rivalWindowOk);
@@ -1220,9 +1241,12 @@ function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
   const topOther = others.map(b => ({ b, n: W.filter(w => w.retailer === x.r && w.channel === x.c && w.brand === b && w.pack_type === st.pack && w.s <= st.to && w.e >= st.from).length })).sort((a, b) => b.n - a.n).slice(0, 2).map(o => o.b);
   const tracks = ['Malee', x.cp.brand, ...topOther];
   const span = st.to - st.from + DAY;
-  const nameLens = tracks.map(b => String(bn(b) || '').length);
-  const Lneed = Math.max(lang === 'th' ? 228 : 176, Math.max(...nameLens) * (lang === 'th' ? 9 : 7.2) + 78);
-  const Wd = 1040, L = Math.min(320, Math.ceil(Lneed)), R = 36, bandH = 20, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
+  const textPx = (s, bold) => [...String(s || '')].reduce((a, ch) => a + (/[\u0E00-\u0E7F]/.test(ch) ? 11.5 : (bold ? 7.8 : 7.2)), 0);
+  const tagOur = textPx(t('ourTag'), true) + 20;
+  const tagRiv = textPx(t('rivalTag'), true) + 20;
+  const nameNeed = Math.max(...tracks.map((b, i) => textPx(bn(b), i < 2) + (i === 0 ? tagOur : i === 1 ? tagRiv : 0) + 16));
+  const Lneed = Math.max(lang === 'th' ? 228 : 176, nameNeed, textPx(t('bandStrip'), true) + 16);
+  const Wd = 1040, L = Math.min(420, Math.ceil(Lneed)), R = 36, bandH = 20, trackH = 26, topH = 18 + bandH + tracks.length * trackH, botH = 220, gap = 18, axisH = 24;
   const H = 8 + topH + gap + botH + axisH;
   const X = ms => L + (Math.max(st.from, Math.min(st.to + DAY, ms)) - st.from) / span * (Wd - L - R);
   const p100f = v => v == null ? null : v * 100 / SZ;
@@ -1403,18 +1427,23 @@ function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
     }
   }
   svg += `<text x="10" y="${(plotT + plotB) / 2}" transform="rotate(-90 10 ${(plotT + plotB) / 2})" text-anchor="middle" font-size="11" fill="#64748B">${esc(unit === 'index' ? t('unitIndex') : '฿')}</text>`;
-  let lastM = -1, lastLX = -1e9;
-  const minGap = Math.max(36, Math.min(72, (Wd - L - R) / 10));
+  const monthMarks = [];
+  let seenM = -1;
   wk.forEach(w => {
     const inside = Math.max(w.s, st.from);
-    const dt = new Date(inside);
-    const mo = dt.getUTCMonth();
-    if (mo === lastM) return;
-    lastM = mo;
-    const xx = (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2;
-    if (xx - lastLX < minGap) return;
-    lastLX = xx;
-    svg += `<text x="${xx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#64748B">${fmtM(inside)}</text>`;
+    const mo = new Date(inside).getUTCMonth();
+    if (mo === seenM) return;
+    seenM = mo;
+    monthMarks.push({ xx: (X(Math.max(w.s, st.from)) + X(Math.min(w.e, st.to) + DAY)) / 2, lab: fmtM(inside) });
+  });
+  const plotW = Wd - L - R;
+  const fitAll = monthMarks.length <= 14 && (monthMarks.length < 2 || plotW / monthMarks.length >= 44);
+  let lastLX = -1e9;
+  const minGap = fitAll ? 0 : 52;
+  monthMarks.forEach(m => {
+    if (!fitAll && m.xx - lastLX < minGap) return;
+    lastLX = m.xx;
+    svg += `<text x="${m.xx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#64748B">${m.lab}</text>`;
   });
   svg += `<line id="${crossId}" class="crosshair" x1="0" x2="0" y1="8" y2="${H - axisH}" stroke="#0F172A" stroke-width="1" opacity="0"/>`;
   wk.forEach((w, i) => {
@@ -1423,7 +1452,7 @@ function drawLaneChart(chartEl, legendEl, footEl, x, slug) {
   });
   svg += `</svg>`;
   chartEl.innerHTML = svg;
-  legendEl.innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FDECEB"></i>${esc(t('bandOver'))}</span><span><i style="background:#E6F6EC"></i>${esc(t('bandIn'))}</span><span><i style="background:#DCEBFF"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(x.cp.brand)}</span>`}`;
+  legendEl.innerHTML = `<span class="leg-pill cut">${esc(t('gCut'))}</span><span class="leg-pill multi">${esc(t('gMulti'))}</span><span class="leg-pill member">${esc(t('gMember'))}</span><span class="leg-pill nocut">${esc(t('gNoCut'))}</span><span><i style="background:#FDECEB"></i>${esc(t('bandOver'))}</span><span><i style="background:#E6F6EC"></i>${esc(t('bandIn'))}</span><span><i style="background:#DCEBFF"></i>${esc(t('bandUnder'))}</span><span><i style="background:rgba(34,197,94,.28)"></i>${esc(t('inBand'))}</span><span style="color:${MALEE};font-weight:700">— ${esc(bn('Malee'))}</span>${unit === 'index' ? '' : `<span style="color:${SLATE};font-weight:700">— ${esc(bn(x.cp.brand))}</span>`}`;
   if (footEl) {
     const othersBit = topOther.length ? t('laneChartOthers', { others: topOther.map(bn).join(', ') }) + ' ' : '';
     footEl.textContent = othersBit + t('laneChartFoot');
@@ -1454,7 +1483,7 @@ function renderLaneBlock(l, showBack) {
   const read = laneRead(x, false);
   const unit = unitFor(l);
   const p100 = MULTI && x.cp.ok && eqML(x.cp.brand);
-  const rivalName = x.cp.brand ? bn(x.cp.brand) : '';
+  const rivalName = x.cp.brand ? rivalSizeLbl(x.cp.brand) : '';
   const backBtn = showBack ? `<button type="button" class="back-ov" data-back-ov>${esc(t('backOverview'))}</button>` : '';
   const empty = !x.m || !x.cs || !x.band;
   const vsBit = rivalName ? `<span class="crumb-vs">${esc(t('vsRival', { r: rivalName }))}</span>` : '';
@@ -1463,7 +1492,7 @@ function renderLaneBlock(l, showBack) {
   const scoreInner = empty
     ? `${laneEmptyHtml(l, x)}${rivalPickHtml(x, slug)}`
     : scorecardHtml(x, slug);
-  const chartBlock = empty ? `<div class="card dual-chart"><p class="empty">${esc(!x.m ? t('noMaleeHere') : t('noChartDays'))}</p></div>` : `<div class="card dual-chart">
+  const chartBlock = empty ? `<div class="card dual-chart"><p class="empty">${esc(!x.m ? t('noMaleePack', { p: packLbl(st.pack) }) : t('noChartDays'))}</p></div>` : `<div class="card dual-chart">
       <div class="card-head">
         <div>
           <h2 class="sec">${esc(t('secDual'))}</h2>
@@ -1529,7 +1558,11 @@ function bindLaneBlock(block) {
 function renderLane() {
   ensureLane();
   const jump = $('laneJump'), stack = $('laneStack');
-  const lanes = sortedMatchingLanes();
+  let lanes = sortedMatchingLanes();
+  if (!lanes.length) {
+    const fallback = lanesSel().filter(l => brandsAt(l, st.pack).length || maleePacksAt(l).length);
+    if (fallback.length) lanes = fallback;
+  }
   if (!lanes.length) {
     jump.classList.add('hidden'); jump.innerHTML = '';
     stack.innerHTML = `<div class="empty">${esc(t('noCmpAccounts'))}</div>`;
