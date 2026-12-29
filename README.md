@@ -1,4 +1,4 @@
-# Malee Coco – Promo Analysis (1000 ml, 350 ml and 330 ml, v9.1)
+# Malee Coco – Promo Analysis (1000 ml, 350 ml and 330 ml, v10.0 preview)
 
 Static dashboard (no backend). Open `index.html` through any static web server (e.g. `python3 -m http.server`) or GitHub Pages.
 EN / ไทย toggle at the top right.
@@ -111,7 +111,30 @@ Logos are trademarks of their owners and are used only to identify retailers in 
 - The Overview ignores the mechanic and tourist filters (a note says which tabs they apply to).
 
 ### Cache busting
-Local assets load with `?v=9.1` (was `?v=9.0` in v9.0) (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=9.1` in `index.html` with the new version (one of them sits inside the size loader script). Nothing else needs to change.
+Local assets load with `?v=10.0` (preview redesign) (styles.css, coco_data.js, i18n.js, app.js and the CSV links in `index.html`). app.js reads the version from its own `<script src="assets/app.js?v=…">` and appends it to the logo and packshot URLs. To publish a new version, replace every `?v=10.0` in `index.html` with the new version (one of them sits inside the size loader script). Nothing else needs to change.
+
+## v10.0 preview (4-tab management UI)
+- Four tabs: Overview, Lane Deep-Dive, Mechanics, Data. Size, retailer, channel and dates stay on a sticky filter bar; niche filters sit in More.
+- Every figure is still computed in the browser from `data/coco_data.js` (and the 350 / 330 ml files). Data files are unchanged.
+- Cache version bumped to `?v=10.0`.
+
+## v10.1 preview (v3 layout + Option B chrome)
+- Title is product-agnostic (`Malee's Promotion Analysis` / `วิเคราะห์โปรโมชันมาลี`). Header has a 3 px Malee-orange top edge; tabs and the two-row filter bar share one warm sand band.
+- Filters are dynamic dropdowns: Product Group, Flavor, Size, Channel, Account. Dates show `DD MMM YYYY`. Size changes keep compatible filters.
+- Overview lists active lanes only, with a quiet note for lanes that have no comparable days. Lane Deep-Dive opens on the clicked lane, or on the worst red lane when opened directly.
+- Cache version bumped to `?v=10.1`. Data files are unchanged.
+
+## v10.2 preview (v4 scorecards + single filter bar)
+- Mechanic sits in row 2 of the warm sand filter band. Lane Deep-Dive uses a quiet breadcrumb instead of a second white filter bar.
+- Overview uses a 3-card executive scorecard. Lane Deep-Dive uses one hairlined scorecard with an inline main-rival picker.
+- Returning from Lane Deep-Dive to Overview restores the previous Overview lane list.
+- Cache version bumped to `?v=10.2`. Data files are unchanged.
+
+## v10.3 preview (v5 Lane Deep-Dive polish)
+- Lane breadcrumb is a read-only `Tops · Super` label. Channel and Account in the top band stay the master filter.
+- Promo bars use soft pastel fills. Gift / non-price promos use a dashed outline.
+- Over / In / Under weeks get a soft vertical wash. The chart uses one left Y-axis, switched by Index or ฿ / bottle.
+- Cache version bumped to `?v=10.3`. Data files are unchanged.
 
 ## v7.5 (number check fixes, from Checky's v7.4 ledger)
 - ETL: when a row's promo price is excluded (e.g. carton price) but its RSP is plausible, the RSP is kept as the list price (7-Eleven Delivery Malee pre-order row 9001, ฿79 from 24 Sep 2026).
