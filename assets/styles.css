@@ -135,7 +135,6 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .hbar.warn i{background:#D97706}
 .view-link{color:#D95F28;font-weight:700;white-space:nowrap}
 .view-btn{border:0;background:transparent;padding:0;font:inherit;color:#D95F28;font-weight:700;cursor:pointer}
-.nowrap{white-space:nowrap}
 .next-empty{grid-column:1/-1;padding:8px 0}
 .next-empty p{margin:0;font-size:13.5px;font-weight:700;color:#0F172A}
 #ovEmpty{margin-top:10px}

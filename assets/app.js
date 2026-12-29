@@ -48,7 +48,6 @@ const fmtPricier = p => {
   if ((p < 35 && shown >= 35) || (p < 50 && shown >= 50)) return (Math.floor(p * 10 + 1e-9) / 10).toFixed(1) + '%';
   return shown + '%';
 };
-const nowrapView = s => lang === 'th' ? String(s).split('มุมมองนี้').join('<span class="nowrap">มุมมองนี้</span>') : esc(s);
 const MALEE = '#D95F28', SLATE = '#475569';
 const bottlesOf = p => {
   if (!p || p === 'single' || p === '?') return 1;
@@ -953,7 +952,7 @@ function renderOverview() {
   const gapNote = !mCutN ? t('noMaleeCuts') : ((mCutN === 1 ? t(mUnder ? 'kpiGapSmallYes' : 'kpiGapSmallNo') : ta('kpiGapSmall', { u: mUnder, n: mCutN })) + ' · ' + ta('kpiGapDeep', { dr: depthRival, d: cDeep }));
   const depthHasCuts = !kpiEmpty && (mMed != null || cMed != null);
   $('kpiStrip').innerHTML = `
-    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${fmtPricier(o.r.pct)}</span>`).join('') || nowrapView(t('callRedOk')))}</div>${kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : ((red.length || (st.vs !== 'all' && st.comp !== '__default')) ? `<div class="note">${esc(kpiEachNote(redRivals, nLanes, red.length, redSorted[0] ? bn(redSorted[0].r.rival) : (active[0] ? bn(active[0].r.rival) : '')))}</div>` : '')}</div>
+    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${fmtPricier(o.r.pct)}</span>`).join('') || esc(t('callRedOk')))}</div>${kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : ((red.length || (st.vs !== 'all' && st.comp !== '__default')) ? `<div class="note">${esc(kpiEachNote(redRivals, nLanes, red.length, redSorted[0] ? bn(redSorted[0].r.rival) : (active[0] ? bn(active[0].r.rival) : '')))}</div>` : '')}</div>
     <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${kpiEmpty ? '—' : `${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span>`}</div><div class="chip-row">${kpiEmpty ? '' : (watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${fmtPricier(o.r.pct)} ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(t('na')))}</div>${(kpiEmpty || !list.length) ? (kpiEmpty ? `<div class="note">${esc(t('noCmpData'))}</div>` : '') : `<div class="note">${esc(t(list.length === 1 ? 'kpiWatchNote2One' : 'kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : (st.comp !== '__default' ? bn(st.comp) : t('vsMainRivalShort')) }))}</div>`}</div>
     <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${!depthHasCuts ? '—' : `${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts > 0 ? '+' : gapPts < 0 ? '−' : '+') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}`}</div>
       <div class="depth-bars">
@@ -1230,7 +1229,7 @@ function renderNextCard() {
   const who = named || ta('dr_main');
   const maleeSel = lanesSel().filter(l => maleeHasPack(l));
   const solo = N === 1 && maleeSel.length === 1 && maleeSel[0] === one.x.l;
-  const sc = solo ? ta('sc_1') : ta('sc_N', { k: scope.length });
+  const sc = solo ? ta('sc_1') : ta(scope.length === 1 ? 'sc_N1' : 'sc_N', { k: scope.length });
   const M = bn('Malee');
   const sideLine = (w, s) => !s.k ? ta('F_miss', { who: w }) : ta(s.k === 1 ? 'F_side1' : 'F_side', { who: w, v: s.m.toFixed(1), k: s.k });
   const pairLines = (left, right, w = who) => [sideLine(M, left), sideLine(w, right)];
