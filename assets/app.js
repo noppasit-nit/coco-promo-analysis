@@ -93,20 +93,34 @@ function saveNav() {
   } catch (e) { }
 }
 function restoreNav() {
+  const clearNav = () => { try { sessionStorage.removeItem(NAV_KEY); } catch (e) { } };
   try {
     const raw = sessionStorage.getItem(NAV_KEY); if (!raw) return;
     const o = JSON.parse(raw);
-    ['tab', 'dsub', 'group', 'retailer', 'channel', 'pack', 'comp', 'variant', 'mech', 'vs', 'unit', 'lane', 'laneSearch'].forEach(k => { if (o[k] != null) st[k] = o[k]; });
+    if (!o || typeof o !== 'object' || Array.isArray(o)) { clearNav(); return; }
+    const strKeys = ['tab', 'dsub', 'group', 'retailer', 'channel', 'pack', 'comp', 'variant', 'mech', 'vs', 'unit', 'lane', 'laneSearch'];
+    for (const k of strKeys) {
+      if (o[k] == null) continue;
+      if (typeof o[k] !== 'string') { clearNav(); return; }
+    }
+    if (o.tab != null && !['overview', 'lane', 'mech', 'data'].includes(o.tab)) { clearNav(); return; }
+    if (o.dsub != null && !['windows', 'anom', 'match', 'method'].includes(o.dsub)) { clearNav(); return; }
+    if (o.vs != null && !['main', 'all'].includes(o.vs)) { clearNav(); return; }
+    if (o.unit != null && !['index', 'bottle', 'p100'].includes(o.unit)) { clearNav(); return; }
+    if (o.from != null && (typeof o.from !== 'number' || !Number.isFinite(o.from))) { clearNav(); return; }
+    if (o.to != null && (typeof o.to !== 'number' || !Number.isFinite(o.to))) { clearNav(); return; }
+    if (o.tourist != null && typeof o.tourist !== 'boolean') { clearNav(); return; }
+    if (o.laneComp != null && (typeof o.laneComp !== 'object' || Array.isArray(o.laneComp))) { clearNav(); return; }
+    if (o.laneUnit != null && (typeof o.laneUnit !== 'object' || Array.isArray(o.laneUnit))) { clearNav(); return; }
+    strKeys.forEach(k => { if (o[k] != null) st[k] = o[k]; });
     if (typeof o.tourist === 'boolean') st.tourist = o.tourist;
-    if (o.from) st.from = Math.max(MIN_D, Math.min(MAX_D, o.from));
-    if (o.to) st.to = Math.max(MIN_D, Math.min(MAX_D, o.to));
+    if (o.from != null) st.from = Math.max(MIN_D, Math.min(MAX_D, o.from));
+    if (o.to != null) st.to = Math.max(MIN_D, Math.min(MAX_D, o.to));
     if (st.from > st.to) { const x = st.from; st.from = st.to; st.to = x; }
     if (!GROUPS.includes(st.group)) st.group = GROUPS[0];
-    if (!['overview', 'lane', 'mech', 'data'].includes(st.tab)) st.tab = 'overview';
-    if (!['windows', 'anom', 'match', 'method'].includes(st.dsub)) st.dsub = 'windows';
-    if (o.laneComp && typeof o.laneComp === 'object') st.laneComp = o.laneComp;
-    if (o.laneUnit && typeof o.laneUnit === 'object') st.laneUnit = o.laneUnit;
-  } catch (e) { }
+    if (o.laneComp) st.laneComp = o.laneComp;
+    if (o.laneUnit) st.laneUnit = o.laneUnit;
+  } catch (e) { clearNav(); }
 }
 const setPreset = m => { st.to = MAX_D; if (!m) st.from = MIN_D; else { const d = new Date(MAX_D); d.setUTCMonth(d.getUTCMonth() - m); d.setUTCDate(d.getUTCDate() + 1); st.from = Math.max(MIN_D, d.getTime()); } };
 setPreset(12);
@@ -288,7 +302,24 @@ const rivalSizeLbl = b => (hasSizeTok(b) || hasSizeTok(bn(b))) ? bn(b) : (bn(b) 
 const laneHay = (r, c) => [r, c, chn(c), ...(RET_ALIAS[r] || [])].join(' ').toLowerCase();
 const laneKnown = l => ALL_LANES.includes(l) || LANES.includes(l);
 const maleePacksAt = l => { const [r, c] = l.split('|'); return PACKS.filter(p => getS(r, c, 'Malee', p)); };
-const multiPacksAt = l => maleePacksAt(l).filter(p => p !== st.pack && bottlesOf(p) > 1);
+const pricedOn = (ser, d) => {
+  if (!ser) return null;
+  const i = Math.round((d - ser.sd) / DAY);
+  if (i < 0 || i >= ser.u.length) return null;
+  return st.tourist ? ser.ut[i] : ser.u[i];
+};
+const packHasComparableRivalDays = (l, p) => {
+  const [r, c] = l.split('|');
+  const m = getS(r, c, 'Malee', p); if (!m) return false;
+  const rivals = D.series.filter(s => s.r === r && s.c === c && s.p === p && s.b !== 'Malee');
+  if (!rivals.length) return false;
+  for (let d = Math.max(st.from, m.sd); d <= Math.min(st.to, m.ed); d += DAY) {
+    if (pricedOn(m, d) == null) continue;
+    if (rivals.some(cs => pricedOn(cs, d) != null)) return true;
+  }
+  return false;
+};
+const multiPacksAt = l => maleePacksAt(l).filter(p => p !== st.pack && bottlesOf(p) > 1 && packHasComparableRivalDays(l, p));
 const packLbl = p => {
   const k = 'pack_' + p;
   if ((I[lang] && I[lang][k] != null) || (I.en && I.en[k] != null)) return t(k);
@@ -544,9 +575,9 @@ function bindPackSwitch(root) {
 }
 function laneEmptyHtml(l) {
   const next = multiPacksAt(l)[0];
-  const msg = st.pack === 'single' ? t('noCmpSingle') : t('stNoData');
+  const msg = next ? '' : t('noCmpRival');
   const btn = next ? `<button type="button" class="pack-switch" data-pack-switch="${esc(next)}">${esc(t('switchPack', { p: packLbl(next) }))}</button>` : '';
-  return `<div class="empty lane-empty"><p>${esc(msg)}</p>${btn}</div>`;
+  return `<div class="empty lane-empty">${msg ? `<p>${esc(msg)}</p>` : ''}${btn}</div>`;
 }
 function openLane(l) {
   rememberOverviewScope();
@@ -740,9 +771,9 @@ function renderOverview() {
   const gapPts = gap == null ? null : gap;
   const depthMax = Math.max(mMed || 0, cMed || 0, 1);
   $('kpiStrip').innerHTML = `
-    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span></div><div class="chip-row">${redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(t('callRedOk'))}</div><div class="note">${esc(kpiEachNote(redRivals))}</div></div>
-    <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span></div><div class="chip-row">${watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(t('na'))}</div><div class="note">${esc(t('kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : t('vsMainRivalShort') }))}</div></div>
-    <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts >= 0 ? '+' : '−') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}</div>
+    <div class="kpi red"><div class="lbl">${esc(t('kpiRed'))}</div><div class="kpi-val">${red.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span></div><div class="chip-row">${redSorted.map(o => `<span class="chip rose">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}%</span>`).join('') || esc(nLanes ? t('callRedOk') : t('noCmpData'))}</div><div class="note">${esc(nLanes ? kpiEachNote(redRivals) : t('noCmpData'))}</div></div>
+    <div class="kpi amber"><div class="lbl">${esc(t('kpiWatch'))}</div><div class="kpi-val">${watch.length}<span class="kpi-den">/ ${nLanes} ${esc(nLanes === 1 ? t('laneWord') : t('lanesWord'))}</span></div><div class="chip-row">${watch.map(o => `<span class="chip amber">${esc(o.x.r)} · ${esc(chn(o.x.c))} ${o.r.pct.toFixed(0)}% ${esc(t('vs'))} ${esc(bn(o.r.rival))}</span>`).join('') || esc(nLanes ? t('na') : t('noCmpData'))}</div>${(!nLanes || !list.length) ? '' : `<div class="note">${esc(t('kpiWatchNote2', { l: list.length, vs: st.vs === 'all' ? t('vsAllRivalsShort') : t('vsMainRivalShort') }))}</div>`}</div>
+    <div class="kpi gap"><div class="lbl">${esc(t('kpiGap'))}</div><div class="kpi-val">${!nLanes || (mMed == null && cMed == null) ? esc(t('noCmpData')) : `${mMed == null ? t('na') : mMed.toFixed(1) + '%'} <span class="vs-rivals">${esc(t('vs'))} ${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span>${gapPts == null ? '' : `<span class="pts-badge">${(gapPts >= 0 ? '+' : '−') + Math.abs(gapPts).toFixed(1)} ${esc(t('pts'))}</span>`}`}</div>
       <div class="depth-bars">
         <div class="depth-bar malee"><span>${esc(bn('Malee'))}</span><span class="track"><i style="width:${mMed == null ? 0 : Math.min(100, mMed / depthMax * 100)}%"></i></span><span>${mMed == null ? t('na') : mMed.toFixed(1) + '%'}</span></div>
         <div class="depth-bar rival"><span>${esc(t('rivals'))}</span><span class="track"><i style="width:${cMed == null ? 0 : Math.min(100, cMed / depthMax * 100)}%"></i></span><span>${cMed == null ? t('na') : cMed.toFixed(1) + '%'}</span></div>
@@ -781,9 +812,12 @@ function renderOverview() {
     const avg = r.mAvg == null ? t('na') : `<span style="color:#D95F28;font-weight:700">${baht(r.mAvg)}</span> <span class="hint">${esc(t('vs'))}</span> ${r.cAvg == null ? t('na') : baht(r.cAvg)}`;
     return `<tr data-lane="${esc(x.l)}"><td>${laneLabel(x.l)}</td><td>${esc(r.rival === t('allRivals') ? r.rival : bn(r.rival))}</td><td>${bar}</td><td class="num">${avg}</td><td class="num">${r.idx == null ? t('na') : r.idx.toFixed(1)}</td><td><span class="status ${r.status[0]}">${esc(t(r.status[1]))}</span></td><td class="view-link view-col">${esc(t('viewLane'))}</td></tr>`;
   }).join('');
-  const emptyCell = showPackHint && packHintOffer
-    ? `<tr><td colspan="7" class="empty">${esc(t('packAvailHint', { a: packHintOffer.r, p: packLbl(packHintOffer.pack) }))} <button type="button" class="pack-switch" data-pack-switch="${esc(packHintOffer.pack)}">${esc(t('switchPack', { p: packLbl(packHintOffer.pack) }))}</button></td></tr>`
-    : `<tr><td colspan="7" class="empty">${esc(t('noPrice'))}</td></tr>`;
+  const emptyHint = (() => {
+    if (showPackHint && packHintOffer) return `${esc(t('packAvailHint', { a: packHintOffer.r, p: packLbl(packHintOffer.pack) }))} <button type="button" class="pack-switch" data-pack-switch="${esc(packHintOffer.pack)}">${esc(t('switchPack', { p: packLbl(packHintOffer.pack) }))}</button>`;
+    if (!sorted.length && scopedLanes.length === 1 && !multiPacksAt(scopedLanes[0]).length) return esc(t('noCmpRival'));
+    return esc(t('noPrice'));
+  })();
+  const emptyCell = `<tr><td colspan="7" class="empty">${emptyHint}</td></tr>`;
   $('ovTable').innerHTML = `<thead>${head}</thead><tbody>${body || emptyCell}</tbody>`;
   $('ovTable').querySelectorAll('tbody tr[data-lane]').forEach(tr => tr.addEventListener('click', () => openLane(tr.dataset.lane)));
   bindPackSwitch($('ovTable'));
@@ -851,17 +885,34 @@ function renderNextCard(m) {
   if ($('nextTitle')) $('nextTitle').textContent = t('nextTitle');
   if ($('nextFoot')) $('nextFoot').textContent = t('nextFoot');
   let adjWhat, adjWhy;
-  if (m.mHasCut && m.cHasCut && (m.gap <= -2 || m.mUnderPct >= 40)) {
-    adjWhat = t('nextAdjShallowWhat');
+  const rwAdj = (m.red && m.red.length || 0) + (m.watch && m.watch.length || 0);
+  if (m.mHasCut && m.cHasCut && m.gap <= -2) {
+    const deepen = m.mMed < 10 || m.mUnderPct >= 40;
+    adjWhat = t(deepen ? (rwAdj ? 'nextAdjShallowWhat' : 'nextAdjShallowWhatAll') : (rwAdj ? 'nextAdjShallowMildWhat' : 'nextAdjShallowMildWhatAll'));
     adjWhy = t('nextAdjShallowWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), g: Math.abs(m.gap).toFixed(1), u: m.mUnder, n: m.mCutN });
     if (m.mNoPct >= 20) adjWhy += t('nextAdjShallowWhyNo', { mp: m.mNoPct });
-  } else if (m.mHasCut && m.cHasCut && m.mNoPct >= 25) {
-    adjWhat = t('nextAdjMixWhat');
-    adjWhy = t('nextAdjMixWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), mn: m.mNo, mt: m.mN, mp: m.mNoPct, rp: m.cCutPct });
+  } else if (m.mHasCut && m.cHasCut && m.gap >= 2) {
+    if (m.mNoPct >= 25) {
+      adjWhat = t('nextAdjMixWhat');
+      adjWhy = t('nextAdjDeepMixWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), g: m.gap.toFixed(1), mn: m.mNo, mt: m.mN, mp: m.mNoPct, rp: m.cCutPct });
+    } else if (m.mUnderPct >= 40) {
+      adjWhat = t('nextAdjDeepSmallWhat');
+      adjWhy = t('nextAdjDeepSmallWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), g: m.gap.toFixed(1), u: m.mUnder, n: m.mCutN });
+    } else {
+      adjWhat = t('nextAdjHoldWhat');
+      adjWhy = t('nextAdjHoldWhyDeep', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), g: m.gap.toFixed(1), d: m.cDeep, md: m.mDeep });
+    }
   } else if (m.mHasCut && m.cHasCut) {
-    const rel = m.gap >= 0 ? t('nextAdjHoldRelDeep') : t('nextAdjHoldRelClose');
-    adjWhat = t('nextAdjHoldWhat');
-    adjWhy = t('nextAdjHoldWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), rel, d: m.cDeep, md: m.mDeep });
+    if (m.mNoPct >= 25) {
+      adjWhat = t('nextAdjMixWhat');
+      adjWhy = t('nextAdjMixWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), mn: m.mNo, mt: m.mN, mp: m.mNoPct, rp: m.cCutPct });
+    } else if (m.gap >= 0 && m.mUnderPct >= 40) {
+      adjWhat = t('nextAdjDeepSmallWhat');
+      adjWhy = t('nextAdjCloseSmallWhy', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), u: m.mUnder, n: m.mCutN });
+    } else {
+      adjWhat = t('nextAdjHoldWhat');
+      adjWhy = t('nextAdjHoldWhyClose', { m: m.mMed.toFixed(1), c: m.cMed.toFixed(1), d: m.cDeep, md: m.mDeep });
+    }
   } else if (!m.mHasCut && m.cHasCut) {
     adjWhat = t('nextAdjRivalOnlyWhat');
     adjWhy = t('nextAdjRivalOnlyWhy', { c: m.cMed.toFixed(1) });
@@ -973,11 +1024,11 @@ function scorecardHtml(x, slug) {
   return `<div class="score-grid">
     <div class="score-col score-match">
       <div class="vs-side">${shot('Malee')}<div><div class="vs-kicker">${esc(t('ourBrand'))}</div><div class="vs-name">${esc(prod)}</div>
-        <div class="vs-meta">${esc(t('rsp'))} ${mRsp == null ? t('na') : baht(mRsp, 0)} · ${esc(t('avgShort'))} ${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')}</div></div></div>
+        <div class="vs-meta"><div>${esc(t('rsp'))} ${mRsp == null ? t('na') : baht(mRsp, 0)}</div><div>${esc(t('avgShort'))} ${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')}</div></div></div></div>
       <div class="vs-mid">${esc(t('vs'))}</div>
       <div class="vs-side">${x.cp.ok ? shot(x.cp.brand) : ''}<div><div class="vs-kicker rival">${esc(t('mainRivalKicker'))}</div>
         <div class="rival-pick"><select class="lane-comp" data-lane="${esc(x.l)}" id="laneComp-${esc(slug)}" aria-label="${esc(t('mainRival'))}">${rivals.map(b => `<option value="${esc(b)}"${b === rivalSel ? ' selected' : ''}>${esc(rivalSizeLbl(b))}</option>`).join('')}</select></div>
-        <div class="vs-meta">${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1), 0)} · ${esc(t('avgShort'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div>
+        <div class="vs-meta"><div>${esc(t('rsp'))} ${cRsp == null ? t('na') : baht(cRsp * ((x.cs && x.cs.ml) ? x.cs.ml / SZ : 1), 0)}</div><div>${esc(t('avgShort'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div></div></div></div>
     </div>
     <div class="score-col"><div class="lbl">${esc(t('daysPricier'))}</div><div class="v hot">${read.pct == null ? t('na') : read.pct.toFixed(0) + '%'}</div><div class="hint">${read.days ? esc(t('xOfYDays', { x: read.above, y: read.days })) : ''}</div><div class="prop-bar"><i class="hot" style="width:${read.pct == null ? 0 : Math.min(100, read.pct)}%"></i><i class="ok" style="width:${read.pct == null ? 0 : Math.max(0, 100 - read.pct)}%"></i></div></div>
     <div class="score-col"><div class="lbl">${esc(t('avgPriceIndex'))}</div><div class="v">${idxShown == null ? t('na') : idxShown.toFixed(1)}</div><div class="hint">${x.ms && x.ms.avg != null ? baht(x.ms.avg) : t('na')} ${esc(t('vs'))} ${x.cst && x.cst.avg != null ? baht(x.cst.avg) : t('na')}</div>${bandPill ? `<span class="band-pill ${bandCls}">${esc(bandPill)}</span>` : ''}</div>
@@ -1262,11 +1313,10 @@ function bindLaneBlock(block) {
   const back = block.querySelector('[data-back-ov]');
   if (back) back.onclick = () => backToOverview();
   if (!x.m || !x.cs || !x.band) {
-    if (chart) chart.innerHTML = laneEmptyHtml(l);
+    if (chart) chart.innerHTML = '';
     if (legend) legend.innerHTML = '';
     if (foot) foot.textContent = '';
     bindPackSwitch(score);
-    bindPackSwitch(chart);
     return;
   }
   drawLaneChart(chart, legend, foot, x, slug);
@@ -1320,7 +1370,7 @@ function renderAnom() {
   $('exclCards').innerHTML = c('exAnom', D.meta.n_anomalies, 'exAnomNote') + c('exDup', D.meta.n_duplicates, 'exDupNote') + c('exPlan', ex['status=Plan'] || 0, 'exPlanNote') + c('exCancel', ex['status=Cancel'] || 0, 'exCancelNote') + (MULTI ? c('exOther', Object.entries(ex).filter(([k]) => /^other/.test(k)).reduce((a, [, v]) => a + v, 0), 'exOtherNote') : '');
   const eff = w => { const ty = w.anomaly_type || ''; return [/date|size/.test(ty) && t('effRow'), /rsp/.test(ty) && t('effRsp'), /price/.test(ty) && t('effPrice')].filter(Boolean).join(' · '); };
   const head = ['thRow', 'fRetailer', 'fChannel', 'thBrand', 'thPack', 'thStart', 'thEnd', 'thMechRaw', 'thDetail', 'thRSP', 'thIssue', 'thUsed'];
-  $('anomTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + all.sort((a, b) => (a.retailer + a.brand).localeCompare(b.retailer + b.brand)).map(w => `<tr><td class="num">${w.row_id}</td><td>${retName(w.retailer)}</td><td>${esc(chn(w.channel))}</td><td>${esc(bn(w.brand))}</td><td>${esc(t('pack_' + w.pack_type) || w.pack_type)}</td><td class="date-cell">${esc(w.start || t('na'))}</td><td class="date-cell">${esc(w.end || t('na'))}</td><td>${esc(mr(w.mechanic_raw, w.mechanic_key))}</td><td>${esc(String(detTr(w.detail ?? '')).slice(0, 80))}</td><td class="num">${esc(w.rsp ?? '')}</td><td><span class="flag anom">${esc(anomTr(w.anomaly))}</span></td><td>${esc(eff(w))}</td></tr>`).join('') + `</tbody>`;
+  $('anomTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + all.sort((a, b) => (a.retailer + a.brand).localeCompare(b.retailer + b.brand)).map(w => `<tr><td class="num">${w.row_id}</td><td>${retName(w.retailer)}</td><td>${esc(chn(w.channel))}</td><td>${esc(bn(w.brand))}</td><td>${esc(packLbl(w.pack_type) || w.pack_type)}</td><td class="date-cell">${esc(w.start || t('na'))}</td><td class="date-cell">${esc(w.end || t('na'))}</td><td>${esc(mr(w.mechanic_raw, w.mechanic_key))}</td><td>${esc(String(detTr(w.detail ?? '')).slice(0, 80))}</td><td class="num">${esc(w.rsp ?? '')}</td><td><span class="flag anom">${esc(anomTr(w.anomaly))}</span></td><td>${esc(eff(w))}</td></tr>`).join('') + `</tbody>`;
 }
 function methodFacts(m) {
   const S = m.method_stats || {}, th = lang === 'th';
@@ -1369,7 +1419,7 @@ function renderData() {
   const head = ['fRetailer', 'fChannel', 'thBrand', 'thPack', 'thVariant', 'thStart', 'thEnd', 'thMech', 'thRSP', 'thPromo', 'thUnit', 'thP100', 'thDepthPct', 'thFlags'];
   const flags = w => [w.tourist && `<span class="flag tourist">${esc(t('fgTourist'))}</span>`, w.implied && `<span class="flag implied">${esc(t('fgImplied'))}</span>`, w.member_only && `<span class="flag member">${esc(t('fgMember'))}</span>`, w.anomaly && `<span class="flag anom">${esc(t('fgAnom'))}</span>`].filter(Boolean).join('');
   const rowsHtml = ws.length
-    ? ws.slice(st.page * per, st.page * per + per).map(w => `<tr><td>${retName(w.retailer)}</td><td>${esc(chn(w.channel))}</td><td>${esc(bn(w.brand))}</td><td>${esc(t('pack_' + w.pack_type))}</td><td>${esc(vrn(w.variant))}</td><td class="date-cell">${esc(w.start)}</td><td class="date-cell">${esc(w.end)}</td><td>${esc(ml(w.mechanic_key))}</td><td class="num">${w.rsp === '' || w.rsp == null ? t('na') : w.rsp}</td><td class="num">${n2(w.promo_pack_price)}</td><td class="num">${n2(w.unit_price)}</td><td class="num">${n2(w.per100ml)}</td><td class="num">${w.depth_pct === '' || w.depth_pct == null ? t('na') : w.depth_pct + '%'}</td><td>${flags(w)}</td></tr>`).join('')
+    ? ws.slice(st.page * per, st.page * per + per).map(w => `<tr><td>${retName(w.retailer)}</td><td>${esc(chn(w.channel))}</td><td>${esc(bn(w.brand))}</td><td>${esc(packLbl(w.pack_type))}</td><td>${esc(vrn(w.variant))}</td><td class="date-cell">${esc(w.start)}</td><td class="date-cell">${esc(w.end)}</td><td>${esc(ml(w.mechanic_key))}</td><td class="num">${w.rsp === '' || w.rsp == null ? t('na') : w.rsp}</td><td class="num">${n2(w.promo_pack_price)}</td><td class="num">${n2(w.unit_price)}</td><td class="num">${n2(w.per100ml)}</td><td class="num">${w.depth_pct === '' || w.depth_pct == null ? t('na') : w.depth_pct + '%'}</td><td>${flags(w)}</td></tr>`).join('')
     : `<tr><td colspan="14" class="empty">${esc(st.search ? t('noSearchMatch') : t('noPrice'))}</td></tr>`;
   $('dataTable').innerHTML = `<thead><tr>${head.map(h => `<th>${esc(t(h))}</th>`).join('')}</tr></thead><tbody>` + rowsHtml + '</tbody>';
   $('pager').innerHTML = `<button id="pPrev" ${st.page ? '' : 'disabled'}>${esc(t('prev'))}</button><span>${esc(t('page', { p: st.page + 1, n: pages }))}</span><button id="pNext" ${st.page < pages - 1 ? '' : 'disabled'}>${esc(t('next'))}</button>`;

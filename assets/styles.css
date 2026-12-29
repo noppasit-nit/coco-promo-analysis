@@ -36,8 +36,8 @@ a{color:var(--malee)}
 
 .filter-box{padding:10px 0 0;background:transparent;border:0}
 .filter-compact{display:none;align-items:center;justify-content:space-between;gap:10px;min-height:36px;height:36px}
-.filter-chips{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;flex:1}
-.filter-chip{display:inline-flex;align-items:center;max-width:100%;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #E2CDB8;color:#334155;font-size:12px;font-weight:650;white-space:nowrap}
+.filter-chips{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;flex:1;-webkit-overflow-scrolling:touch}
+.filter-chip{display:inline-flex;align-items:center;flex:none;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #E2CDB8;color:#334155;font-size:12px;font-weight:650;white-space:nowrap}
 .filter-chip-sep{color:#94A3B8;font-weight:700;flex:none}
 .compact-toggle{flex:none;border:1px solid #E2CDB8;background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;color:#334155}
 .chrome-folded .filter-compact,.chrome-expanded .filter-compact{display:flex}
@@ -202,14 +202,15 @@ main{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
 .score-grid{display:grid;grid-template-columns:minmax(520px,2.1fr) repeat(4,minmax(108px,1fr));align-items:stretch}
 .score-col{padding:16px 16px 14px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .score-col + .score-col{border-left:1px solid #E2E8F0}
-.score-match{border-left:3px solid #D95F28;display:grid;grid-template-columns:max-content auto max-content;justify-content:start;gap:20px;align-items:center}
+.score-match{border-left:3px solid #D95F28;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;overflow:hidden}
 .vs-mid{padding:0 6px}
-.vs-side{display:flex;gap:10px;align-items:center;min-width:max-content}
+.vs-side{display:flex;gap:10px;align-items:center;min-width:0;overflow:hidden}
+.vs-side > div{min-width:0}
 .pshot{height:56px;width:auto;object-fit:contain;flex:none}
 .vs-kicker{font-size:11px;font-weight:800;letter-spacing:.06em;color:#D95F28}
 .vs-kicker.rival{color:#64748B}
-.vs-name{font-weight:700;font-size:15px;white-space:nowrap}
-.vs-meta{font-size:12.5px;color:#334155;font-variant-numeric:tabular-nums}
+.vs-name{font-weight:700;font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.vs-meta{font-size:12.5px;color:#334155;font-variant-numeric:tabular-nums;line-height:1.35}
 .vs-mid{font-weight:700;color:#94A3B8;font-size:13px}
 .rival-pick{display:inline-flex;align-items:center;gap:4px;margin-top:2px}
 .rival-pick select{font:inherit;font-size:13px;font-weight:700;padding:2px 18px 2px 0;border:0;background:transparent;color:#0F172A;max-width:180px}
