@@ -687,3 +687,5 @@ Object.assign(window.I18N.th, {
   "noCmpRivalMany": "ไม่มีราคาคู่แข่งที่เทียบได้ในช่วงวันที่ที่เลือก",
   "noMaleeHere": "ไม่มีข้อมูลมาลีสำหรับแพ็กนี้ที่นี่"
 });
+Object.assign(window.I18N.en, { fSize: 'Size', 'pack_?': 'Size missing', pack_x6: 'Pack of 6 (x6)', pack_x12: 'Pack of 12 (x12)', pack_x24: 'Pack of 24 (x24)', pack_x36: 'Pack of 36 (x36)' });
+Object.assign(window.I18N.th, { fSize: 'ขนาด', 'pack_?': 'ไม่ระบุขนาด', pack_x6: 'แพ็ก 6 ขวด (x6)', pack_x12: 'แพ็ก 12 ขวด (x12)', pack_x24: 'แพ็ก 24 ขวด (x24)', pack_x36: 'แพ็ก 36 ขวด (x36)' });

@@ -736,6 +736,7 @@ function openLane(l) {
   drillUnedited = true;
   st.lane = l;
   st.drill = l;
+  if (st.laneComp) delete st.laneComp[l];
   const [r, c] = l.split('|');
   st.retailer = r; st.channel = c;
   openingLane = true;
@@ -1896,7 +1897,7 @@ function wire() {
   document.querySelectorAll('#fPreset button').forEach(b => b.addEventListener('click', () => { setPreset(+b.dataset.m); st.page = 0; markScopeEdited(); refresh(); }));
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('cocoLang', lang); } catch (e) { } refresh(); }));
-  document.querySelectorAll('#vsToggle button').forEach(b => b.addEventListener('click', () => { st.vs = b.dataset.vs; renderOverview(); saveNav(); }));
+  document.querySelectorAll('#vsToggle button').forEach(b => b.addEventListener('click', () => { st.vs = b.dataset.vs; renderOverview(); fillMethodBrief(); saveNav(); }));
   document.querySelectorAll('#dataTabs button').forEach(b => b.addEventListener('click', () => { st.dsub = b.dataset.dsub; renderDataTab(); saveNav(); }));
   if ($('footDataLink')) $('footDataLink').addEventListener('click', () => setTab('data'));
   if ($('dataBackBtn')) $('dataBackBtn').addEventListener('click', () => setTab('overview'));
