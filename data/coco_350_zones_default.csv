@@ -2249,37 +2249,37 @@
 2025-08-21,7-Eleven (CPALL),Delivery,single,if,25.0,19.0,False,True,131.6,95.0,105.0,above,2,comp_promo
 2025-08-22,7-Eleven (CPALL),Delivery,single,if,25.0,19.0,False,True,131.6,95.0,105.0,above,2,comp_promo
 2025-08-23,7-Eleven (CPALL),Delivery,single,if,25.0,19.0,False,True,131.6,95.0,105.0,above,2,comp_promo
-2025-08-24,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-25,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-26,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-27,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-28,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-29,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-30,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-08-31,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-01,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-02,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-03,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-04,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-05,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-06,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-07,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-08,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-09,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-10,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-11,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-12,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-13,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-14,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-15,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-16,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-17,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-18,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-19,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-20,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-21,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-22,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2025-09-23,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
+2025-08-24,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-25,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-26,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-27,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-28,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-29,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-30,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-08-31,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-01,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-02,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-03,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-04,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-05,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-06,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-07,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-08,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-09,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-10,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-11,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-12,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-13,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-14,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-15,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-16,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-17,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-18,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-19,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-20,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-21,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-22,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
+2025-09-23,7-Eleven (CPALL),Delivery,single,if,18.4,25.0,True,False,73.6,95.0,105.0,below,2,malee_promo
 2025-09-24,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
 2025-09-25,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
 2025-09-26,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
@@ -2461,37 +2461,37 @@
 2026-03-21,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
 2026-03-22,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
 2026-03-23,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-24,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-25,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-26,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-27,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-28,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-29,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-30,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-03-31,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-01,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-02,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-03,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-04,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-05,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-06,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-07,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-08,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-09,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-10,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-11,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-12,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-13,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-14,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-15,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-16,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-17,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-18,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-19,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-20,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-21,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-22,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
-2026-04-23,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
+2026-03-24,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-25,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-26,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-27,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-28,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-29,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-30,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-03-31,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-01,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-02,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-03,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-04,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-05,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-06,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-07,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-08,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-09,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-10,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-11,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-12,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-13,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-14,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-15,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-16,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-17,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-18,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-19,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-20,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-21,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-22,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
+2026-04-23,7-Eleven (CPALL),Delivery,single,if,18.6,25.0,True,False,74.4,95.0,105.0,below,2,malee_promo
 2026-04-24,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
 2026-04-25,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
 2026-04-26,7-Eleven (CPALL),Delivery,single,if,25.0,25.0,False,False,100.0,95.0,105.0,in,0,
@@ -3193,27 +3193,27 @@
 2024-06-24,Big C,Hyper,single,Coco Love,16.67,25.0,True,False,66.7,87.6,97.6,below,2,malee_promo
 2024-06-25,Big C,Hyper,single,Coco Love,16.67,25.0,True,False,66.7,87.6,97.6,below,2,malee_promo
 2024-06-26,Big C,Hyper,single,Coco Love,16.67,25.0,True,False,66.7,87.6,97.6,below,2,malee_promo
-2024-06-27,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-06-28,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-06-29,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-06-30,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-01,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-02,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-03,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-04,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-05,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-06,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-07,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-08,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-09,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-10,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-11,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-12,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-13,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-14,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-15,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-16,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
-2024-07-17,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
+2024-06-27,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-06-28,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-06-29,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-06-30,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-01,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-02,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-03,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-04,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-05,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-06,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-07,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-08,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-09,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-10,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-11,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-12,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-13,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-14,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-15,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-16,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
+2024-07-17,Big C,Hyper,single,Coco Love,20.0,25.0,True,False,80.0,87.6,97.6,below,2,malee_promo
 2024-07-18,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
 2024-07-19,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
 2024-07-20,Big C,Hyper,single,Coco Love,25.0,25.0,False,False,100.0,87.6,97.6,above,1,neither
@@ -3410,62 +3410,62 @@
 2025-01-27,Big C,Hyper,single,Coco Love,20.0,26.0,True,False,76.9,87.6,97.6,below,2,malee_promo
 2025-01-28,Big C,Hyper,single,Coco Love,20.0,26.0,True,False,76.9,87.6,97.6,below,2,malee_promo
 2025-01-29,Big C,Hyper,single,Coco Love,20.0,26.0,True,False,76.9,87.6,97.6,below,2,malee_promo
-2025-01-30,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-01-31,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-01,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-02,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-03,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-04,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-05,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-06,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-07,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-08,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-09,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-10,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-11,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-12,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-13,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-14,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-15,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-16,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-17,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-18,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-19,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-20,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-21,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-22,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-23,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-24,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-25,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-26,Big C,Hyper,single,Coco Love,25.0,26.0,False,False,96.2,87.6,97.6,in,0,
-2025-02-27,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-02-28,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-01,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-02,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-03,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-04,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-05,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-06,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-07,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-08,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-09,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-10,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-11,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-12,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-13,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-14,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-15,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-16,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-17,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-18,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-19,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-20,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-21,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-22,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-23,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-24,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-25,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
-2025-03-26,Big C,Hyper,single,Coco Love,25.0,20.0,False,True,125.0,87.6,97.6,above,2,comp_promo
+2025-01-30,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-01-31,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-01,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-02,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-03,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-04,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-05,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-06,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-07,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-08,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-09,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-10,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-11,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-12,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-13,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-14,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-15,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-16,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-17,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-18,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-19,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-20,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-21,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-22,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-23,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-24,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-25,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-26,Big C,Hyper,single,Coco Love,22.5,26.0,True,False,86.5,87.6,97.6,below,1,malee_promo
+2025-02-27,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-02-28,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-01,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-02,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-03,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-04,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-05,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-06,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-07,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-08,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-09,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-10,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-11,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-12,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-13,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-14,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-15,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-16,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-17,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-18,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-19,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-20,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-21,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-22,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-23,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-24,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-25,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
+2025-03-26,Big C,Hyper,single,Coco Love,22.5,20.0,True,True,112.5,87.6,97.6,above,2,both_shallower
 2025-03-27,Big C,Hyper,single,Coco Love,22.5,22.5,True,True,100.0,87.6,97.6,above,1,both_shallower
 2025-03-28,Big C,Hyper,single,Coco Love,22.5,22.5,True,True,100.0,87.6,97.6,above,1,both_shallower
 2025-03-29,Big C,Hyper,single,Coco Love,22.5,22.5,True,True,100.0,87.6,97.6,above,1,both_shallower

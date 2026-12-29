@@ -222,7 +222,8 @@ window.METHOD_SIZE_REPL = {
 /* v8.0: Thai for mechanic labels and anomaly reasons that only appear in the 350 ml data */
 Object.assign(window.TH_DATA.mraw, {
   'Combo': 'คอมโบ (ซื้อคู่กับสินค้าอื่น)', 'Star Campaign': 'แคมเปญสะสมดาว', '4 For xx': 'ซื้อ 4 ชิ้นราคาพิเศษ', '5 For xx': 'ซื้อ 5 ชิ้นราคาพิเศษ', '6 For xx': 'ซื้อ 6 ชิ้นราคาพิเศษ',
-  'Buy 4 get 1': 'ซื้อ 4 แถม 1', 'Buy 4 get 1 ( Tourist )': 'ซื้อ 4 แถม 1 (นักท่องเที่ยว)', 'Buy 10 get 1 ( Tourist )': 'ซื้อ 10 แถม 1 (นักท่องเที่ยว)', 'PWP': 'แลกซื้อ (PWP)'
+  'Buy 4 get 1': 'ซื้อ 4 แถม 1', 'Buy 4 get 1 ( Tourist )': 'ซื้อ 4 แถม 1 (นักท่องเที่ยว)', 'Buy 10 get 1 ( Tourist )': 'ซื้อ 10 แถม 1 (นักท่องเที่ยว)', 'PWP': 'แลกซื้อ (PWP)',
+  'Slab Price 4': 'ราคาขั้นบันได (4 ชิ้น)'
 });
 window.TH_DATA.anom.push(
   [/^RSP (\d+(?:\.\d+)?) outside plausible band (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/, 'ราคาปกติ $1 อยู่นอกช่วงที่สมเหตุสมผล $2–$3 บาท'],

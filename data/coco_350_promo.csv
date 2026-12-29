@@ -56,13 +56,13 @@
 8727,7-Eleven (CPALL),CVS,if,350,single,1,All,2026-09-24,2026-09-30,7-day promotion,7day,7 days promotion,cut,20.0,,,,20.0,20.0,5.714,,False,False,False,Blank RSP,rsp,False,True,,True,Actual
 1237,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2024-03-24,2024-04-23,Multi-buy (N for ฿),nfor,3 For xx,multi,63.0,,,25.0,21.0,21.0,6.0,16.0,True,False,False,,,True,True,,True,Actual
 1406,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2024-04-24,2024-05-23,Multi-buy (N for ฿),nfor,4 For xx,multi,85.0,,,25.0,21.25,21.25,6.071,15.0,True,False,False,,,True,True,,True,Actual
-1946,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2024-08-24,2024-09-23,Other,other,6 For xx,nocut,6 get 3 THB,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
+1946,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2024-08-24,2024-09-23,Multi-buy (N for ฿),nfor,6 For xx,multi,6 get 3 THB,,,25.0,,,,,False,False,False,Multi-buy price missing,price,True,False,,False,Actual
 2754,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2025-01-24,2025-02-23,Multi-buy (N for ฿),nfor,4 For xx,multi,89.0,,,25.0,22.25,22.25,6.357,11.0,True,False,False,,,True,True,,True,Actual
 3294,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2025-03-24,2025-04-23,Multi-buy (N for ฿),nfor,3 For xx,multi,67.0,,,25.0,22.33,22.33,6.381,10.7,True,False,False,,,True,True,,True,Actual
 3993,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2025-05-24,2025-06-23,Multi-buy (N for ฿),nfor,4 For xx,multi,76.0,,,25.0,19.0,19.0,5.429,24.0,True,False,False,,,True,True,,True,Actual
-4963,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2025-08-24,2025-09-23,Other,other,5 For xx,nocut,92.0,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
+4963,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2025-08-24,2025-09-23,Multi-buy (N for ฿),nfor,5 For xx,multi,92.0,,,25.0,18.4,18.4,5.257,26.4,True,False,False,,,True,True,,True,Actual
 6594,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2026-01-24,2026-02-23,Multi-buy (N for ฿),nfor,4 For xx,multi,75.0,,,25.0,18.75,18.75,5.357,25.0,True,False,False,,,True,True,,True,Actual
-7284,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2026-03-24,2026-04-23,Other,other,5 For xx,nocut,93.0,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
+7284,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2026-03-24,2026-04-23,Multi-buy (N for ฿),nfor,5 For xx,multi,93.0,,,25.0,18.6,18.6,5.314,25.6,True,False,False,,,True,True,,True,Actual
 7285,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2026-03-24,2026-04-23,Multi-buy (N for ฿),nfor,3 For xx,multi,85.0,,,25.0,28.33,28.33,8.095,,True,False,False,Promo price 28.3333 above RSP 25,price,True,False,,False,Actual
 9002,7-Eleven (CPALL),Delivery,Malee,350,single,1,All,2026-09-24,2026-10-23,Multi-buy (N for ฿),nfor,3 For xx,multi,75.0,,,27.0,25.0,25.0,7.143,7.4,True,False,False,,,True,True,,True,Actual
 4608,7-Eleven (CPALL),Delivery,if,350,single,1,All,2025-07-24,2025-08-23,Multi-buy (N for ฿),nfor,3 For xx,multi,57.0,,,25.0,19.0,19.0,5.429,24.0,True,False,False,,,True,True,,True,Actual
@@ -86,9 +86,9 @@
 8937,Big C,Hyper,Coco Love,350,single,1,All,2026-10-01,2026-11-04,Multi-buy (N for ฿),nfor,2 For xx,multi,49.0,,,25.0,24.5,24.5,7.0,2.0,True,False,False,,,True,True,,True,Actual
 944,Big C,Hyper,Coco Max,350,single,1,All,2024-02-15,2024-03-06,Multi-buy (N for ฿),nfor,2 For xx,multi,45.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
 1175,Big C,Hyper,Coco Max,350,single,1,All,2024-03-28,2024-04-17,Multi-buy (N for ฿),nfor,2 For xx,multi,39.0,,,25.0,19.5,19.5,5.571,22.0,True,False,False,,,True,True,,True,Actual
-1176,Big C,Hyper,Coco Max,350,single,1,All,2024-03-28,2024-04-17,Other,other,Buy 10 get 1 ( Tourist ),nocut,10 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
-1174,Big C,Hyper,Coco Max,350,single,1,All,2024-04-18,2024-05-01,Other,other,Buy 10 get 1 ( Tourist ),nocut,10 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
-1345,Big C,Hyper,Coco Max,350,single,1,All,2024-05-02,2024-05-15,Other,other,Buy 10 get 1 ( Tourist ),nocut,10 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
+1176,Big C,Hyper,Coco Max,350,single,1,All,2024-03-28,2024-04-17,Buy X get Y,bxgy,Buy 10 get 1 ( Tourist ),multi,10 get 1,,,25.0,22.73,22.73,6.494,9.1,True,True,False,,,True,True,,False,Actual
+1174,Big C,Hyper,Coco Max,350,single,1,All,2024-04-18,2024-05-01,Buy X get Y,bxgy,Buy 10 get 1 ( Tourist ),multi,10 get 1,,,25.0,22.73,22.73,6.494,9.1,True,True,False,,,True,True,,False,Actual
+1345,Big C,Hyper,Coco Max,350,single,1,All,2024-05-02,2024-05-15,Buy X get Y,bxgy,Buy 10 get 1 ( Tourist ),multi,10 get 1,,,25.0,22.73,22.73,6.494,9.1,True,True,False,,,True,True,,False,Actual
 1346,Big C,Hyper,Coco Max,350,single,1,All,2024-05-16,2024-06-05,Multi-buy (N for ฿),nfor,2 For xx,multi,45.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
 1479,Big C,Hyper,Coco Max,350,single,1,All,2024-06-06,2024-06-26,Multi-buy (N for ฿),nfor,2 For xx,multi,45.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
 1884,Big C,Hyper,Coco Max,350,single,1,All,2024-08-29,2024-09-18,Multi-buy (N for ฿),nfor,2 For xx,multi,45.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
@@ -101,19 +101,19 @@
 955,Big C,Hyper,Malee,350,single,1,All,2024-02-15,2024-03-06,Multi-buy (N for ฿),nfor,3 For xx,multi,65.0,,,25.0,21.67,21.67,6.19,13.3,True,False,False,,,True,True,,True,Actual
 1185,Big C,Hyper,Malee,350,single,1,All,2024-04-18,2024-05-01,Multi-buy (N for ฿),nfor,2 For xx,multi,40.0,,,25.0,20.0,20.0,5.714,20.0,True,False,False,,,True,True,,True,Actual
 1483,Big C,Hyper,Malee,350,single,1,All,2024-06-06,2024-06-26,Buy X get Y,bxgy,Buy 2 get 1,multi,2 get 1,,,25.0,16.67,16.67,4.762,33.3,True,False,False,,,True,True,,True,Actual
-1612,Big C,Hyper,Malee,350,single,1,All,2024-06-27,2024-07-17,Other,other,Buy 4 get 1,nocut,4 get 1,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
-1613,Big C,Hyper,Malee,350,single,1,All,2024-06-27,2024-07-17,Other,other,Buy 4 get 1 ( Tourist ),nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
-1611,Big C,Hyper,Malee,350,single,1,All,2024-07-18,2024-08-07,Other,other,Buy 4 get 1 ( Tourist ),nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
-1754,Big C,Hyper,Malee,350,single,1,All,2024-08-08,2024-08-28,Other,other,Buy 4 get 1 ( Tourist ),nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
-1888,Big C,Hyper,Malee,350,single,1,All,2024-08-29,2024-09-18,Other,other,Buy 4 get 1 ( Tourist ),nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
+1612,Big C,Hyper,Malee,350,single,1,All,2024-06-27,2024-07-17,Buy X get Y,bxgy,Buy 4 get 1,multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,False,False,,,True,True,,True,Actual
+1613,Big C,Hyper,Malee,350,single,1,All,2024-06-27,2024-07-17,Buy X get Y,bxgy,Buy 4 get 1 ( Tourist ),multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
+1611,Big C,Hyper,Malee,350,single,1,All,2024-07-18,2024-08-07,Buy X get Y,bxgy,Buy 4 get 1 ( Tourist ),multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
+1754,Big C,Hyper,Malee,350,single,1,All,2024-08-08,2024-08-28,Buy X get Y,bxgy,Buy 4 get 1 ( Tourist ),multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
+1888,Big C,Hyper,Malee,350,single,1,All,2024-08-29,2024-09-18,Buy X get Y,bxgy,Buy 4 get 1 ( Tourist ),multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
 2302,Big C,Hyper,Malee,350,single,1,All,2024-11-21,2024-12-11,Multi-buy (N for ฿),nfor,2 For xx,multi,40.0,,,25.0,20.0,20.0,5.714,20.0,True,False,False,,,True,True,,True,Actual
-2485,Big C,Hyper,Malee,350,single,1,All,2025-01-02,2025-01-29,Other,other,Buy 4 get 1 ( Tourist ),nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
+2485,Big C,Hyper,Malee,350,single,1,All,2025-01-02,2025-01-29,Buy X get Y,bxgy,Buy 4 get 1 ( Tourist ),multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
 2486,Big C,Hyper,Malee,350,single,1,All,2025-01-02,2025-01-29,Price Off,price_off,Price Off,cut,20.0,,,25.0,20.0,20.0,5.714,20.0,False,False,False,,,True,True,,True,Actual
-2684,Big C,Hyper,Malee,350,single,1,All,2025-01-30,2025-02-26,Other,other,6 For xx,nocut,135.0,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
-2685,Big C,Hyper,Malee,350,single,1,All,2025-01-30,2025-02-26,Other,other,Buy 4 get 1 ( Tourist ),nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
-2892,Big C,Hyper,Malee,350,single,1,All,2025-02-27,2025-03-26,Other,other,6 For xx,nocut,135.0,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
+2684,Big C,Hyper,Malee,350,single,1,All,2025-01-30,2025-02-26,Multi-buy (N for ฿),nfor,6 For xx,multi,135.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
+2685,Big C,Hyper,Malee,350,single,1,All,2025-01-30,2025-02-26,Buy X get Y,bxgy,Buy 4 get 1 ( Tourist ),multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
+2892,Big C,Hyper,Malee,350,single,1,All,2025-02-27,2025-03-26,Multi-buy (N for ฿),nfor,6 For xx,multi,135.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
 3194,Big C,Hyper,Malee,350,single,1,All,2025-03-27,2025-04-30,Multi-buy (N for ฿),nfor,2 For xx,multi,45.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
-3605,Big C,Hyper,Malee,350,single,1,All,2025-05-01,2025-07-02,Other,other,Buy 4 get 1,nocut,4 get 1,,,25.0,,,,,False,True,False,,,True,True,,False,Actual
+3605,Big C,Hyper,Malee,350,single,1,All,2025-05-01,2025-07-02,Buy X get Y,bxgy,Buy 4 get 1,multi,4 get 1,,,25.0,20.0,20.0,5.714,20.0,True,True,False,,,True,True,,False,Actual
 3916,Big C,Hyper,Malee,350,single,1,All,2025-05-29,2025-06-25,Price Off,price_off,Price Off,cut,20.0,,,25.0,20.0,20.0,5.714,20.0,False,False,False,,,True,True,,True,Actual
 4207,Big C,Hyper,Malee,350,single,1,All,2025-06-26,2025-07-30,Premium,premium,Premium,nocut,ซื้อมาลีโคโค่350มล 2 ขวด รับฟรี Pretz 1 กล่อง มูลต่า12บาท,,,25.0,,,,,False,False,False,,,True,True,,True,Actual
 4515,Big C,Hyper,Malee,350,single,1,All,2025-07-31,2025-08-27,Multi-buy (N for ฿),nfor,2 For xx,multi,45.0,,,25.0,22.5,22.5,6.429,10.0,True,False,False,,,True,True,,True,Actual
@@ -337,8 +337,8 @@
 7021,Makro,Wholesale,Coco Max,350,x6,6,All,2026-03-18,2026-03-31,Price Off,price_off,Price Off,cut,132.0,,129.0,135.0,132.0,22.0,6.286,2.2,False,False,False,,,True,True,,True,Actual
 7641,Makro,Wholesale,Coco Max,350,x6,6,All,2026-04-29,2026-05-12,Price Off,price_off,Price Off,cut,132.0,,129.0,135.0,132.0,22.0,6.286,2.2,False,False,False,,,True,True,,True,Actual
 7893,Makro,Wholesale,Coco Max,350,x6,6,All,2026-06-10,2026-06-23,Price Off,price_off,Price Off,cut,132.0,,129.0,135.0,132.0,22.0,6.286,2.2,False,False,False,,,True,True,,True,Actual
-3046,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-03-05,2025-03-18,Other,other,Slab Price 4,nocut,290.0,,,291.0,,,,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
-3047,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-03-19,2025-04-01,Other,other,Slab Price 4,nocut,290.0,,,291.0,,,,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
+3046,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-03-05,2025-03-18,Slab price,slab,Slab Price 4,multi,290.0,,,291.0,290.0,8.06,3.356,,True,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
+3047,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-03-19,2025-04-01,Slab price,slab,Slab Price 4,multi,290.0,,,291.0,290.0,8.06,3.356,,True,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
 3411,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-04-02,2025-04-15,Price Off,price_off,Price Off,cut,279.0,,,291.0,279.0,7.75,3.229,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
 3781,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-04-30,2025-05-13,Other,other,ซื้อครบ xxx รับส่วนลด xxx,nocut,0.0,,,291.0,,,,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
 3780,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2025-05-14,2025-05-27,Price Off,price_off,Price Off,cut,279.0,,278.0,291.0,279.0,7.75,3.229,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
@@ -348,8 +348,8 @@
 8816,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2026-09-02,2026-09-15,Price Off,price_off,Price Off,cut,285.0,,,291.0,285.0,7.92,3.299,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
 8817,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x36,36,All,2026-09-16,2026-09-29,Price Off,price_off,Price Off,cut,285.0,,,291.0,285.0,7.92,3.299,,False,False,False,RSP 291 outside plausible band 475.2-993.6,rsp,False,True,,True,Actual
 3412,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-02-19,2025-03-04,Price Off,price_off,Price Off,cut,47.0,,,49.0,47.0,7.83,3.264,,False,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
-3048,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-03-05,2025-03-18,Other,other,Slab Price 4,nocut,48.0,,,49.0,,,,,False,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
-3049,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-03-19,2025-04-01,Other,other,Slab Price 4,nocut,48.0,,,49.0,,,,,False,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
+3048,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-03-05,2025-03-18,Slab price,slab,Slab Price 4,multi,48.0,,,49.0,48.0,8.0,3.333,,True,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
+3049,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-03-19,2025-04-01,Slab price,slab,Slab Price 4,multi,48.0,,,49.0,48.0,8.0,3.333,,True,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
 3783,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-04-30,2025-05-13,Other,other,ซื้อครบ xxx รับส่วนลด xxx,nocut,0.0,,,49.0,,,,,False,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
 3782,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-05-14,2025-05-27,Price Off,price_off,Price Off,cut,44.0,,43.0,49.0,44.0,7.33,3.056,,False,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
 4055,Makro,Wholesale,Magic Farm Fresh 240 ml,240,x6,6,All,2025-05-28,2025-06-10,Price Off,price_off,Price Off,cut,48.0,,,49.0,48.0,8.0,3.333,,False,False,False,RSP 49 outside plausible band 79.2-165.6,rsp,False,True,,True,Actual
